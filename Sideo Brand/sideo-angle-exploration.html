@@ -1,0 +1,1821 @@
+<title>Sideo — Angle Exploration</title>
+<style>
+:root {
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+  --callout: #F0EDE7;
+  --text: #2C2C2C;
+  --text-secondary: #5F6368;
+  --accent: #C4873B;
+  --accent-light: rgba(196,135,59,0.12);
+  --kta-bg: #1A3A2A;
+  --kta-text: #F0EDE7;
+  --kta-heading: #C4873B;
+  --border: rgba(0,0,0,0.08);
+  --tag-green: #2D7A4F;
+  --tag-blue: #3B6FA0;
+  --tag-yellow: #A68B2D;
+  --tag-red: #B44D3B;
+  --tag-purple: #7B5EA7;
+  --tag-green-bg: rgba(45,122,79,0.1);
+  --tag-blue-bg: rgba(59,111,160,0.1);
+  --tag-yellow-bg: rgba(166,139,45,0.1);
+  --tag-red-bg: rgba(180,77,59,0.1);
+  --tag-purple-bg: rgba(123,94,167,0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618;
+    --surface: #1E1E22;
+    --callout: #242428;
+    --text: #E4E2DC;
+    --text-secondary: #9A9DA2;
+    --accent: #D9A04E;
+    --accent-light: rgba(217,160,78,0.14);
+    --kta-bg: #0E261A;
+    --kta-text: #E4E2DC;
+    --kta-heading: #D9A04E;
+    --border: rgba(255,255,255,0.08);
+    --tag-green-bg: rgba(45,122,79,0.18);
+    --tag-blue-bg: rgba(59,111,160,0.18);
+    --tag-yellow-bg: rgba(166,139,45,0.18);
+    --tag-red-bg: rgba(180,77,59,0.18);
+    --tag-purple-bg: rgba(123,94,167,0.18);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161618;
+  --surface: #1E1E22;
+  --callout: #242428;
+  --text: #E4E2DC;
+  --text-secondary: #9A9DA2;
+  --accent: #D9A04E;
+  --accent-light: rgba(217,160,78,0.14);
+  --kta-bg: #0E261A;
+  --kta-text: #E4E2DC;
+  --kta-heading: #D9A04E;
+  --border: rgba(255,255,255,0.08);
+  --tag-green-bg: rgba(45,122,79,0.18);
+  --tag-blue-bg: rgba(59,111,160,0.18);
+  --tag-yellow-bg: rgba(166,139,45,0.18);
+  --tag-red-bg: rgba(180,77,59,0.18);
+  --tag-purple-bg: rgba(123,94,167,0.18);
+}
+:root[data-theme="light"] {
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+  --callout: #F0EDE7;
+  --text: #2C2C2C;
+  --text-secondary: #5F6368;
+  --accent: #C4873B;
+  --accent-light: rgba(196,135,59,0.12);
+  --kta-bg: #1A3A2A;
+  --kta-text: #F0EDE7;
+  --kta-heading: #C4873B;
+  --border: rgba(0,0,0,0.08);
+  --tag-green-bg: rgba(45,122,79,0.1);
+  --tag-blue-bg: rgba(59,111,160,0.1);
+  --tag-yellow-bg: rgba(166,139,45,0.1);
+  --tag-red-bg: rgba(180,77,59,0.1);
+  --tag-purple-bg: rgba(123,94,167,0.1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+.container{max-width:940px;margin:0 auto;padding:2rem 1.5rem}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.3;color:var(--text)}
+h1{font-size:2.4rem;margin-bottom:0.5rem;border-bottom:3px solid var(--accent);padding-bottom:0.75rem}
+.subtitle{font-size:1.1rem;color:var(--text-secondary);margin-bottom:2.5rem}
+h2{font-size:1.8rem;margin:3rem 0 1.2rem;padding-bottom:0.5rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1.35rem;margin:2rem 0 0.8rem;color:var(--accent)}
+h4{font-size:1.1rem;margin:1.5rem 0 0.6rem}
+
+.simple-explanation{background:var(--accent-light);border-left:4px solid var(--accent);padding:1rem 1.25rem;margin:1rem 0 1.5rem;border-radius:0 8px 8px 0;font-style:italic;color:var(--text-secondary);font-size:0.95rem}
+.kta{background:var(--kta-bg);border-radius:10px;padding:1.5rem 1.75rem;margin:1.5rem 0 2rem}
+.kta h4{color:var(--kta-heading);margin:0 0 0.75rem;font-size:1.05rem}
+.kta ul{list-style:none;padding:0}
+.kta li{color:var(--kta-text);padding:0.4rem 0;padding-left:1.2rem;position:relative;font-size:0.95rem}
+.kta li::before{content:">";position:absolute;left:0;color:var(--kta-heading);font-weight:700}
+
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.9rem}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.5rem}
+thead th{background:var(--callout);font-weight:700;text-align:left;padding:0.75rem;border-bottom:2px solid var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em}
+td{padding:0.65rem 0.75rem;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover{background:var(--accent-light)}
+
+.tag{display:inline-block;font-size:0.72rem;font-weight:600;padding:0.2rem 0.55rem;border-radius:4px;letter-spacing:0.02em;text-transform:uppercase;margin:0.15rem 0.2rem 0.15rem 0}
+.tag-green{color:var(--tag-green);background:var(--tag-green-bg)}
+.tag-blue{color:var(--tag-blue);background:var(--tag-blue-bg)}
+.tag-yellow{color:var(--tag-yellow);background:var(--tag-yellow-bg)}
+.tag-red{color:var(--tag-red);background:var(--tag-red-bg)}
+.tag-purple{color:var(--tag-purple);background:var(--tag-purple-bg)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center}
+.stat-card .number{font-size:2rem;font-weight:800;color:var(--accent);font-family:Georgia,serif}
+.stat-card .label{font-size:0.85rem;color:var(--text-secondary);margin-top:0.3rem}
+
+blockquote{border-left:4px solid var(--accent);padding:0.75rem 1rem;margin:1rem 0;background:var(--accent-light);border-radius:0 6px 6px 0;font-style:italic;font-size:0.95rem}
+
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:1rem 0;overflow:hidden}
+details summary{padding:1rem 1.25rem;cursor:pointer;font-weight:600;font-family:Georgia,serif;font-size:1.1rem;background:var(--callout)}
+details summary:hover{background:var(--accent-light)}
+details .inner{padding:1.25rem}
+
+ul,ol{padding-left:1.5rem;margin:0.5rem 0}
+li{margin:0.3rem 0}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem 2rem;margin:2rem 0}
+.toc h3{margin:0 0 1rem;color:var(--text)}
+.toc a{color:var(--accent);text-decoration:none;display:block;padding:0.25rem 0;font-size:0.95rem}
+.toc a:hover{text-decoration:underline}
+.toc .toc-sub{padding-left:1.2rem;font-size:0.9rem}
+
+.angle-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;margin:1rem 0}
+.angle-card h4{margin:0 0 0.5rem;font-size:1.05rem}
+.angle-card .card-meta{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem}
+.angle-card .hooks{background:var(--callout);border-radius:6px;padding:0.75rem 1rem;margin:0.75rem 0}
+.angle-card .hooks strong{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em;color:var(--text-secondary);display:block;margin-bottom:0.4rem}
+.angle-card .hooks ol{padding-left:1.2rem;margin:0}
+.angle-card .hooks li{font-size:0.9rem;margin:0.25rem 0}
+.angle-card .mechanism-tie{font-size:0.9rem;color:var(--text-secondary);margin:0.75rem 0;padding:0.5rem 0;border-top:1px solid var(--border)}
+.angle-card .prod-notes{font-size:0.85rem;color:var(--text-secondary);margin-top:0.5rem;padding:0.5rem 0.75rem;background:var(--accent-light);border-radius:6px}
+
+.cluster-header{background:var(--kta-bg);color:var(--kta-text);padding:1.25rem 1.5rem;border-radius:10px;margin:2.5rem 0 1rem}
+.cluster-header h3{color:var(--kta-heading);margin:0 0 0.3rem;font-size:1.3rem}
+.cluster-header p{color:var(--kta-text);margin:0;font-size:0.95rem;opacity:0.85}
+
+.matrix-cell-5{background:rgba(45,122,79,0.25);font-weight:700;color:var(--tag-green)}
+.matrix-cell-4{background:rgba(45,122,79,0.12);font-weight:600;color:var(--tag-green)}
+.matrix-cell-3{background:var(--accent-light)}
+.matrix-cell-2{background:transparent}
+.matrix-cell-1{background:transparent;color:var(--text-secondary)}
+
+.headline-grid{display:grid;grid-template-columns:1fr;gap:0.4rem;margin:0.75rem 0}
+.headline-item{padding:0.5rem 0.75rem;background:var(--callout);border-radius:6px;font-size:0.9rem;border-left:3px solid var(--accent)}
+
+.sources{background:var(--callout);border-radius:10px;padding:1.5rem;margin:2rem 0}
+.sources h3{margin:0 0 1rem}
+.sources li{font-size:0.9rem;color:var(--text-secondary)}
+</style>
+
+<div class="container">
+
+<h1>Sideo — Angle Exploration</h1>
+<p class="subtitle">50+ production-ready ad angles organized by pain point cluster, ICP, and Schwartz sophistication stage. Built from 230+ verbatim customer quotes, 114 competitor ads across 47 agencies, and the full DRIVE strategic framework. All angles follow Sideo's creative rules: native formats, CTA "Fill out the form below," answer "What's the catch?" and "What happens if I stop paying?" before the CTA, never use discounts or Albert's name/logo. July 2026.</p>
+
+<div class="stat-grid">
+<div class="stat-card"><div class="number">54</div><div class="label">Total Angle Cards</div></div>
+<div class="stat-card"><div class="number">6</div><div class="label">ICP Targets</div></div>
+<div class="stat-card"><div class="number">9</div><div class="label">Pain Point Clusters</div></div>
+<div class="stat-card"><div class="number">66</div><div class="label">Headlines</div></div>
+</div>
+
+<nav class="toc">
+<h3>Table of Contents</h3>
+<a href="#s1">Section 1: ICP x Pain Point Matrix</a>
+<a href="#s2">Section 2: Angle Cards by Pain Point Cluster</a>
+<div class="toc-sub">
+<a href="#c1">Cluster 1: Locked In & Losing Money (Binding/Billing Traps)</a>
+<a href="#c2">Cluster 2: Paid for Years, Got Nothing (Stale Template / Neglect)</a>
+<a href="#c3">Cluster 3: DIY Hell (Can't Finish / Overwhelm)</a>
+<a href="#c4">Cluster 4: Domain Hostage / Platform Lock-in</a>
+<a href="#c5">Cluster 5: Invisible on Google / Zero Leads</a>
+<a href="#c6">Cluster 6: Telefonselger Trauma / Scam Fear</a>
+<a href="#c7">Cluster 7: Overpaid Agency / Price Shock</a>
+<a href="#c8">Cluster 8: "Don't Need a Website" (Unaware)</a>
+<a href="#c9">Cluster 9: Needs Proof / Trust Deficit</a>
+</div>
+<a href="#s3">Section 3: Angles by Sophistication Stage</a>
+<a href="#s4">Section 4: Headline Library (66 Headlines)</a>
+<a href="#s5">Section 5: Appendix — Raw Research Quotes</a>
+</nav>
+
+<!-- ============================================ -->
+<!-- SECTION 1: ICP x PAIN POINT MATRIX           -->
+<!-- ============================================ -->
+
+<h2 id="s1">Section 1: ICP x Pain Point Matrix</h2>
+
+<div class="simple-explanation">
+This matrix maps every pain point against every ideal customer profile and scores the intersection 1-5. A score of 5 means the pain point is the #1 driver for that ICP — it's where their buying energy lives. High-scoring intersections (4-5) become the foundation of angle cards that actually convert, because they speak to the strongest emotional triggers for each audience.
+</div>
+
+<p>Pain point categories are adapted from 230+ verbatim customer quotes across Norwegian forums (r/norge, diskusjon.no), Trustpilot reviews (Hjemmesidehuset, one.com, Uniweb), and English-language parallels (r/smallbusiness, BBB). ICPs are the 6 profiles from the DRIVE Strategy: 3 core (Morten, Camilla, Anders) + 3 underserved (Digital Immigrant, Invisible Professional, Platform Prisoner).</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Pain Point Category</th>
+<th>ICP 1: Morten (Tradesman, 44)</th>
+<th>ICP 2: Camilla (Local Owner, 37)</th>
+<th>ICP 3: Anders (Burned Owner, 51)</th>
+<th>ICP 4: Digital Immigrant (60+)</th>
+<th>ICP 5: Invisible Professional (30s)</th>
+<th>ICP 6: Platform Prisoner (Wix/one.com)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Locked in & losing money</strong> (binding, auto-renewal, after-billing)</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-2">2</td>
+<td class="matrix-cell-5">5</td>
+</tr>
+<tr>
+<td><strong>2. Paid for years, got nothing</strong> (stale template, never updated)</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-2">2</td>
+<td class="matrix-cell-4">4</td>
+</tr>
+<tr>
+<td><strong>3. DIY hell</strong> (can't finish, tech overwhelm, 10% completion)</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-2">2</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-4">4</td>
+</tr>
+<tr>
+<td><strong>4. Domain hostage</strong> (vendor owns domain, platform lock-in)</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-2">2</td>
+<td class="matrix-cell-5">5</td>
+</tr>
+<tr>
+<td><strong>5. Invisible on Google / zero leads</strong></td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-3">3</td>
+</tr>
+<tr>
+<td><strong>6. Telefonselger trauma / scam fear</strong></td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-2">2</td>
+<td class="matrix-cell-3">3</td>
+</tr>
+<tr>
+<td><strong>7. Overpaid agency / price shock</strong></td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-2">2</td>
+</tr>
+<tr>
+<td><strong>8. "Don't need a website"</strong> (unaware, Facebook-only)</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-2">2</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-1">1</td>
+</tr>
+<tr>
+<td><strong>9. Trust deficit / needs proof</strong> (no references, skepticism)</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-4">4</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-5">5</td>
+<td class="matrix-cell-3">3</td>
+<td class="matrix-cell-4">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Top 6 High-Leverage Clusters (Score 4-5 across multiple ICPs)</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>#</th><th>Cluster</th><th>ICPs with 4-5 Score</th><th>Total 4-5 Hits</th><th>Opportunity Note</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><strong>Invisible on Google / zero leads</strong></td><td>Morten, Camilla, Anders, Invisible Pro</td><td>4</td><td>Universal pain. No competitor owns "phone rings" as the outcome metric.</td></tr>
+<tr><td>2</td><td><strong>Locked in & losing money</strong></td><td>Camilla, Anders, Platform Prisoner</td><td>3 (two 5s)</td><td>Strongest emotional charge. Anger + regret = action. No competitor says "no binding."</td></tr>
+<tr><td>3</td><td><strong>DIY hell / can't finish</strong></td><td>Morten, Camilla, Digital Immigrant, Platform Prisoner</td><td>4</td><td>10% completion rate stat is devastating. "Ferdig Først" is the direct antidote.</td></tr>
+<tr><td>4</td><td><strong>Domain hostage / platform lock-in</strong></td><td>Anders, Digital Immigrant, Platform Prisoner</td><td>3 (two 5s)</td><td>No competitor in Norway claims "domain in your name from day one."</td></tr>
+<tr><td>5</td><td><strong>Telefonselger trauma / scam fear</strong></td><td>Morten, Anders, Digital Immigrant</td><td>3 (two 5s)</td><td>Deep emotional wound. Sideo's inbound-only + "never cold call" is unique.</td></tr>
+<tr><td>6</td><td><strong>Trust deficit / needs proof</strong></td><td>Anders, Digital Immigrant, Camilla, Platform Prisoner</td><td>4</td><td>Biggest operational gap for Sideo — needs reference collection first.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Key Takeaways — Matrix</h4>
+<ul>
+<li>The "Invisible on Google" cluster hits 4 of 6 ICPs at intensity 4-5 — it's the universal entry point for problem-aware traffic</li>
+<li>"Locked in & losing money" and "Domain hostage" produce the highest emotional intensity (multiple 5-scores) — these are anger-driven angles that demand immediate action</li>
+<li>ICP 3 (Anders, burned owner) and ICP 4 (Digital Immigrant) score 4-5 on the most clusters — they are the most pain-rich audiences</li>
+<li>ICP 5 (Invisible Professional) scores low on most pain clusters but high on "Invisible on Google" — target them narrowly with one specific angle</li>
+<li>Cluster 9 (trust deficit) is high-scoring but operationally blocked until Sideo collects named Norwegian references — prioritize collection</li>
+</ul>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 2: ANGLE CARDS BY CLUSTER             -->
+<!-- ============================================ -->
+
+<h2 id="s2">Section 2: Angle Cards by Pain Point Cluster</h2>
+
+<div class="simple-explanation">
+Each angle card is a complete brief for a single ad. It includes who the ad is for, what emotional doorway it opens, exactly how it connects to Sideo's mechanism, and production notes for the creative team. The hooks are written in customer language — the way real people describe their problem, not how marketers describe a product. Every angle must feel like a DIFFERENT ad, not a variation of the same pitch.
+</div>
+
+<!-- CLUSTER 1 -->
+<div class="cluster-header" id="c1">
+<h3>Cluster 1: Locked In & Losing Money</h3>
+<p>Binding contracts, auto-renewal traps, after-billing. Top ICPs: Anders (5), Platform Prisoner (5), Camilla (4). 7 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 1: "The Domain Hostage Story"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"He stopped paying. The agency kept his domain. Completely legal."</li>
+<li>"Your web designer probably owns your domain right now. Here's how to check."</li>
+<li>"I called to cancel my website. They said: 'Sure, but the domain stays with us.'"</li>
+<li>"The most expensive thing about a cheap website? Trying to leave."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo registers the domain in the customer's name from day one. If you leave, the domain, content, and files go with you. This is the direct answer to the #1 unaddressed fear in the market — and zero competitors in Norway make this claim in their ads.</div>
+<div class="prod-notes"><strong>Format:</strong> Post-it / Notes-app. <strong>Tone:</strong> Quiet anger, matter-of-fact. <strong>Length:</strong> 15-30s static or short text. <strong>Visual:</strong> Handwritten-style text on yellow background. <strong>Compliance:</strong> No specific competitors named. Story is composite from real Trustpilot reviews. Must include "What's the catch?" answer before CTA.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 2: "The 10-Year Customer"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"He paid for 10 years. The website was never updated. Not once."</li>
+<li>"120,000 kr. That's what a 'cheap' website costs over 10 years. Here's the math."</li>
+<li>"I've been a customer for 10 years. The website I paid for looks exactly the same."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Based on a real Hjemmesidehuset Trustpilot review. Sideo's model includes ongoing updates, design refreshes, and support — the 700 kr/month isn't parking fees, it's active maintenance. And there's no binding: if they stop delivering, you leave.</div>
+<div class="prod-notes"><strong>Format:</strong> News-callout / meme-style. <strong>Tone:</strong> Empathetic shock. <strong>Length:</strong> 30s static with calculation visual. <strong>Visual:</strong> Calculator showing 10 years x monthly fee = total. <strong>Compliance:</strong> Do not name the competitor directly — say "a major Norwegian website provider." Quote is verbatim from Trustpilot, attributed to source type only.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 3: "The Renewal Trap"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"I called to cancel. They said I missed the deadline by 3 days. Full year, billed."</li>
+<li>"Auto-renewal on a website you don't even use. Sound familiar?"</li>
+<li>"The worst part? I was paying for a website I hadn't logged into in 2 years."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo has no automatic renewal. No binding period. No cancellation deadline. You pay monthly (700 kr), and the day you stop is the day it ends. The domain stays yours. Amplifies the "Ferdig Først" mechanism by contrasting it against the industry-standard renewal trap.</div>
+<div class="prod-notes"><strong>Format:</strong> Text-on-screen static / two-button format. <strong>Tone:</strong> Frustrated recognition. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Screenshot-style of a cancellation email / billing notification. <strong>Compliance:</strong> Green — no competitor named, no fabricated quotes. Based on composite of real Trustpilot reviews from one.com and 123hjemmeside.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 4: "Exit Terms in Plain Norwegian"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Our exit terms: You stop paying. We stop. The domain is yours. That's it."</li>
+<li>"Read a website provider's cancellation policy lately? Now read ours."</li>
+<li>"No binding. No auto-renewal. No cancellation fee. No hidden clause. Period."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Directly showcases Sideo's guarantee stack layer 2 (no binding) and layer 3 (domain in your name). This angle works because every competitor either hides their exit terms or makes them painful. Sideo's transparency IS the mechanism.</div>
+<div class="prod-notes"><strong>Format:</strong> Side-by-side comparison (blurred "typical" terms vs. Sideo's clear terms). <strong>Tone:</strong> Calm confidence. <strong>Length:</strong> Static image. <strong>Visual:</strong> Clean white card with Sideo's terms in large readable text. <strong>Compliance:</strong> Do not reproduce actual competitor contracts — use generic "typical website provider" language.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 5: "The After-Billing Calculator"</h4>
+<div class="card-meta">
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-yellow">Compliance: Yellow</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"I canceled a year ago. I'm still being billed. Here's the email thread."</li>
+<li>"How much are you paying for a website you don't use? Do the math."</li>
+<li>"The subscription you forgot about is still running. Check your bank."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo flips the model — you see the finished site before you pay anything. No auto-renewal means no ghost billing. The 700 kr/month you pay is visible, predictable, and active.</div>
+<div class="prod-notes"><strong>Format:</strong> Whiteboard / calculator visual. <strong>Tone:</strong> Helpful urgency. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Bank statement style with highlighted recurring charge. <strong>Compliance:</strong> Yellow — "email thread" hook implies showing correspondence. Use composite/fictional thread, never real screenshots. Avoid implying fraud.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 6: "What Binding Actually Costs"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"'No binding' doesn't mean much until you've been bound."</li>
+<li>"Your website contract has a binding period. You just haven't found it yet."</li>
+<li>"She signed a 12-month contract for a website. It took 3 months to build. She paid for 9 months of nothing."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo builds the website BEFORE the clock starts. No binding period means the customer never pays for dead time between signing and launch. The "Ferdig Først" mechanism eliminates the gap between contract and delivery that agencies profit from.</div>
+<div class="prod-notes"><strong>Format:</strong> Notes-app list or timeline visual. <strong>Tone:</strong> Educational anger. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Timeline showing "signed contract → 3 months building → 9 months waiting → renewal." <strong>Compliance:</strong> Green — general industry criticism, no specific names.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 7: "The Day I Stopped Paying"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 5 — Identity</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"He stopped paying his website provider. Here's what he kept: nothing."</li>
+<li>"The day I stopped paying, the website vanished. The domain vanished. The emails vanished."</li>
+<li>"They deleted my website. I built it. They owned it."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> At Sideo, when you stop paying: the domain stays in your name, you keep the content, and the site stays live for 30 days while you decide. This is the identity play — "own your business's digital presence, don't rent it from someone else."</div>
+<div class="prod-notes"><strong>Format:</strong> Post-it / handwritten. <strong>Tone:</strong> Quiet devastation → relief. <strong>Length:</strong> 30-60s text narrative. <strong>Visual:</strong> Dark/serious opening, transition to Sideo's clean exit terms. <strong>Compliance:</strong> Green — composite story, no names.</div>
+</div>
+
+<!-- CLUSTER 2 -->
+<div class="cluster-header" id="c2">
+<h3>Cluster 2: Paid for Years, Got Nothing</h3>
+<p>Stale templates, zero updates, abandoned after sale. Top ICPs: Anders (5), Digital Immigrant (4), Camilla (4), Platform Prisoner (4). 6 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 8: "The Abandoned Website"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Once you sign up and they finish your website, you never hear from them again."</li>
+<li>"You get maybe 10 minutes of attention a month. If you're lucky."</li>
+<li>"Your website provider remembers you once a year. When the invoice arrives."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo's 700 kr/month includes ongoing support, design updates, and 24-hour human response time. The subscription isn't a parking fee — it's an active service relationship. The guarantee stack (24h response, real human) directly answers "abandoned after sale."</div>
+<div class="prod-notes"><strong>Format:</strong> Two-panel static (their inbox: silence / Sideo inbox: updates). <strong>Tone:</strong> Dry humor, recognition. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Email inbox comparison. <strong>Compliance:</strong> Green — hooks use real English-language BBB/Reddit quotes (Townsquare, r/smallbusiness).</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 9: "Template Prison"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Standardized templates with minimal individual customization.' That's a real review."</li>
+<li>"Your 'custom' website uses the same template as 400 other businesses."</li>
+<li>"They said 'tailored.' They meant 'template with your logo on it.'"</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo builds each site individually — the customer sees their actual finished website, with their content and their business, before paying. It's not a template with a logo swap. The "Ferdig Først" mechanism forces real customization because the customer evaluates the actual output.</div>
+<div class="prod-notes"><strong>Format:</strong> Screenshot collage of identical-looking websites. <strong>Tone:</strong> Reveal/exposé. <strong>Length:</strong> 30s carousel or static. <strong>Visual:</strong> Grid of 4-6 websites that look nearly identical, then Sideo's distinct design. <strong>Compliance:</strong> Green — first hook is a real Trustpilot quote (Hjemmesidehuset). Do not show identifiable competitor websites.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 10: "The SoMe-Button That Never Worked"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"The social media buttons on your website haven't worked in 3 years. Nobody told you."</li>
+<li>"Your contact form is broken. You won't find out until a customer tells you. If they bother."</li>
+<li>"When did you last check if your website actually works?"</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo actively maintains each website — it's part of the monthly subscription. Broken links, outdated info, non-functional forms get fixed because there's a human checking. The 24-hour response guarantee means issues get caught and resolved, not ignored for years.</div>
+<div class="prod-notes"><strong>Format:</strong> Screen recording style / native screenshot. <strong>Tone:</strong> Helpful alarm. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Close-up of a broken form / dead link with "last updated: 2021." <strong>Compliance:</strong> Green — based on real Trustpilot quote about SoMe buttons (Hjemmesidehuset). Use generic example, not a real business's broken site.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 11: "What 700 kr/Month Actually Buys"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"'Why pay monthly when nothing changes?' Here's everything that runs behind your website every month."</li>
+<li>"Domain. Hosting. SSL. Updates. Support. Design changes. A human who answers. 700 kr."</li>
+<li>"You're already paying monthly for something. The question is: what are you getting?"</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Directly addresses objection #6 from the research: "Why pay monthly when nothing changes?" Lists everything included in the 700 kr: domain registration, hosting, SSL, design updates, content changes, technical maintenance, 24h human support. Reframes monthly cost from "parking fee" to "active service."</div>
+<div class="prod-notes"><strong>Format:</strong> Checklist / itemized list on clean background. <strong>Tone:</strong> Transparent, educational. <strong>Length:</strong> Static image. <strong>Visual:</strong> Clean itemized receipt showing everything included. <strong>Compliance:</strong> Green — factual claims about own product.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 12: "The Update Request"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"I asked for a small text change. They quoted me 2,000 kr. It took 5 minutes."</li>
+<li>"'Changes are billed separately.' The four most expensive words in web design."</li>
+<li>"Every time you need something changed, it costs extra. Until now."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> At Sideo, changes are included in the monthly fee. No separate billing for updates, no hourly rates for "content management." Sideo's guarantee #5 (no price surprises) means the 700 kr covers everything — this year and next year.</div>
+<div class="prod-notes"><strong>Format:</strong> Chat screenshot / message thread style. <strong>Tone:</strong> Relatable frustration. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Fictional chat: "Can you change our phone number?" → "Sure, that'll be 1,500 kr." <strong>Compliance:</strong> Green — fictional but representative scenario. No real provider named.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 13: "Fikse Nettsiden 2019/2021/2023..."</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Fix the website — 2019. Fix the website — 2021. Fix the website — 2023. Fix the website — 2025."</li>
+<li>"That note on your to-do list? 'Update the website.' It's been there since 2020."</li>
+<li>"Year 1: 'I'll fix the website this summer.' Year 5: still there."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Procrastination humor meets "Ferdig Først." Sideo eliminates the to-do item by doing it FOR you — delivered finished within 24 hours. The customer's job is to look at it and say yes or no.</div>
+<div class="prod-notes"><strong>Format:</strong> Notes-app / to-do list. <strong>Tone:</strong> Self-deprecating humor. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Actual Notes-app screenshot with recurring "fix website" entries across years. <strong>Compliance:</strong> Green — pure humor, no competitor claims. Validated swipe concept from research (concept #8).</div>
+</div>
+
+<!-- CLUSTER 3 -->
+<div class="cluster-header" id="c3">
+<h3>Cluster 3: DIY Hell (Can't Finish / Overwhelm)</h3>
+<p>Tech overwhelm, 10% completion rate, lost evenings. Top ICPs: Morten (5), Digital Immigrant (5), Camilla (4), Platform Prisoner (4). 6 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 14: "The 10% Completion Rate"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Only 10% of people who start building their own website ever finish it."</li>
+<li>"You started a Wix site 6 months ago. It's still on page 1 of 7. You're normal."</li>
+<li>"The graveyard of unfinished websites is full of good intentions and YouTube tutorials."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> The 10% completion stat (from r/smallbusiness) is the strongest proof that DIY doesn't work. Sideo's "Ferdig Først" doesn't ask you to learn, build, or finish anything — you see the completed result within 24 hours. The hardest part (building) is already done.</div>
+<div class="prod-notes"><strong>Format:</strong> Stat-card / bold number visual. <strong>Tone:</strong> Sympathetic, no judgment. <strong>Length:</strong> 15-30s static. <strong>Visual:</strong> Large "10%" with progress bar stuck at the beginning. <strong>Compliance:</strong> Green — stat sourced from r/smallbusiness community discussion (not clinical study). Cite as "industry estimate" not "official statistic."</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 15: "The Nephew's Website"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"My nephew said he'd make my website. That was 2022."</li>
+<li>"'My daughter's boyfriend is good with computers.' Famous last words."</li>
+<li>"The nephew built it once. Then moved. Now nobody can update it."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Based on real diskusjon.no quote: "My dad asked for help making a simple website... the simpler the better since I don't need to help him every time." Sideo replaces the nephew — professional result with ongoing support. No family favors, no guilt, no dependency on one person.</div>
+<div class="prod-notes"><strong>Format:</strong> Story / conversational text. <strong>Tone:</strong> Warm humor, recognition. <strong>Length:</strong> 30s. <strong>Visual:</strong> Text message thread style. <strong>Compliance:</strong> Green — universal relatable scenario, no claims about competitors.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 16: "Sunday Night Wix"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"It's 11 PM on a Sunday. You're watching a YouTube tutorial on how to add a contact form. Is this what you started a business for?"</li>
+<li>"Your evenings are worth more than drag-and-drop."</li>
+<li>"You didn't start a plumbing business to learn CSS."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> "Ferdig Først" means the business owner's job is to run their business, not learn web design. Sideo delivers the finished website — the customer evaluates it, not builds it. Time reframe: your evenings building a website = lost revenue from your actual trade.</div>
+<div class="prod-notes"><strong>Format:</strong> Dark screen / late-night atmosphere. <strong>Tone:</strong> Empathetic reality check. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Dark room, laptop glow, Wix editor open. <strong>Compliance:</strong> Green — mentions Wix as a general category reference, not as a competitor to attack. Can substitute "website builder" if preferred.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 17: "Superkløne på PC"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"'I'm a total klutz on the computer, so it needs to be simple.' — That's most of our customers."</li>
+<li>"You don't need to know anything about websites. That's literally the point."</li>
+<li>"If you can send a text message, you can get a professional website. We do the rest."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Verbatim quote from Kvinneguiden. Sideo's model requires zero technical skill from the customer — fill out a form, answer a few questions, see the finished website. The barrier to entry is typing your business name and phone number.</div>
+<div class="prod-notes"><strong>Format:</strong> Quote card / testimonial-style. <strong>Tone:</strong> Warm, zero judgment. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Clean text on warm background, quote marks. <strong>Compliance:</strong> Green — uses real forum quote with source attribution. Positions Sideo as the answer, not a technical product.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 18: "The DNS Nightmare"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"DNS. CNAME. A-record. Nameserver. SSL. — If these words stress you out, we should talk."</li>
+<li>"'The hardest part is transferring the domain and pointing the DNS.' No it isn't. We do it."</li>
+<li>"You Googled 'how to connect domain to website.' 47 tabs later, you're still confused."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Based on r/norge quote about DNS being "the hardest part for anyone without technical knowledge." Sideo handles all technical setup — domain registration, DNS configuration, SSL, hosting. The customer never sees a control panel.</div>
+<div class="prod-notes"><strong>Format:</strong> Overwhelm visual — browser tabs stacking up. <strong>Tone:</strong> "We get it" empathy. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Screen with 20+ open tabs, all technical documentation. <strong>Compliance:</strong> Green — no competitor claims, general tech-overwhelm scenario.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 19: "Built It Beautiful, Nobody Came"</h4>
+<div class="card-meta">
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Built a beautiful website, pride and joy, on Wix. Now I'm chained to a rotating subscription."</li>
+<li>"The website looks great. Zero leads in 12 months. Sound familiar?"</li>
+<li>"A pretty website that nobody finds is just an expensive hobby."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo doesn't just build pretty — the website is built to be found on Google with local SEO fundamentals included. The success metric isn't "looks good" but "the phone rings." Reframes from aesthetic output to business result.</div>
+<div class="prod-notes"><strong>Format:</strong> Before/after or split-screen. <strong>Tone:</strong> Empathetic wake-up call. <strong>Length:</strong> 30s. <strong>Visual:</strong> Beautiful website screenshot + Google Analytics showing 0 visitors. <strong>Compliance:</strong> Green — first hook is a verbatim Reddit quote. Do not promise specific traffic numbers.</div>
+</div>
+
+<!-- CLUSTER 4 -->
+<div class="cluster-header" id="c4">
+<h3>Cluster 4: Domain Hostage / Platform Lock-in</h3>
+<p>Vendor owns domain, can't move, trapped. Top ICPs: Anders (5), Platform Prisoner (5), Digital Immigrant (4). 6 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 20: "Domenet Ditt. Punktum."</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Your domain. In your name. From day one. No one in Norway says this. We do."</li>
+<li>"Who actually owns your website's domain? Check. Right now."</li>
+<li>"Most web designers buy the domain in THEIR name. You find out when you try to leave."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo's guarantee #3: domain registered in the customer's name from day one. This is the #1 unaddressed fear in the market (gap priority #1 from competitor research) and zero competitors in Norway currently claim this in their advertising. The mechanism is both the differentiator and the trust-builder.</div>
+<div class="prod-notes"><strong>Format:</strong> Post-it / Notes-app (validated concept #6 from research). <strong>Tone:</strong> Firm, declarative. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Post-it note with handwritten text: "Your domain. Your name. Day 1." <strong>Compliance:</strong> Green — factual claim about own product. Strongest single-claim angle available.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 21: "The WHOIS Check"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-yellow">Compliance: Yellow</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Go to WHOIS. Type your domain. Is your name there? Or your web designer's?"</li>
+<li>"One search tells you who owns your business's website. Most owners are afraid to check."</li>
+<li>"I checked WHOIS. My web designer owns my domain. I've been paying for 6 years."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Actionable angle — gives the viewer something to DO (check WHOIS) that surfaces their own pain. When they discover the domain isn't in their name, Sideo's "domain in your name from day one" becomes immediately relevant.</div>
+<div class="prod-notes"><strong>Format:</strong> Tutorial / how-to style. <strong>Tone:</strong> Helpful detective. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Screen recording of WHOIS lookup (use a fictional domain). <strong>Compliance:</strong> Yellow — must use fictional domain examples, never real businesses. Don't imply illegality — domain registration in the provider's name is legal, just risky for the customer.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 22: "Locked Inside a System I Can't Use"</h4>
+<div class="card-meta">
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"'I'm locked inside a system I can't use, can't move the domain, can't make changes.' — Trustpilot, 1 star."</li>
+<li>"They built it on their platform. Now I can't leave without losing everything."</li>
+<li>"My website is technically mine. But only as long as I keep paying them."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo builds on standard, portable technology. The customer owns the domain, the content, and the files. If they leave, everything transfers with them. No proprietary CMS lock-in, no platform dependency.</div>
+<div class="prod-notes"><strong>Format:</strong> Quote card with Trustpilot styling. <strong>Tone:</strong> Empathetic recognition. <strong>Length:</strong> 15s static. <strong>Visual:</strong> 1-star review style card. <strong>Compliance:</strong> Green — verbatim quote from one.com Trustpilot (attributed to platform, not named in ad). Change to generic "website provider review" attribution.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 23: "Rented Space vs. Owned Land"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 5 — Identity</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Social media is powerful, but it's rented space, not your home."</li>
+<li>"You wouldn't build your workshop on someone else's land. Why build your business on someone else's platform?"</li>
+<li>"Instagram can change the algorithm tomorrow. Your website is yours forever."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Identity angle that positions website ownership as professional self-respect — aligned with Morten's pride in his craft and Anders's distrust of platforms. Sideo delivers owned digital real estate: your domain, your content, your presence.</div>
+<div class="prod-notes"><strong>Format:</strong> Bold text statement. <strong>Tone:</strong> Dignified, aspirational. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Split: rented apartment vs. owned house metaphor. <strong>Compliance:</strong> Green — no competitor claims. First hook is a real r/smallbusiness quote.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 24: "The .no Advantage"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">ICP 5: Invisible Pro</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"A .no domain tells customers you're serious. A Facebook page tells them you're not."</li>
+<li>"When did you last hire a tradesperson who didn't have a website? Exactly."</li>
+<li>"I recommend choosing a .no domain — it gives an extra hint of seriousness."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo registers the .no domain in the customer's name — the most credible Norwegian web address. Combined with "Ferdig Først," the customer gets a professional .no presence without navigating Norid's registration process themselves.</div>
+<div class="prod-notes"><strong>Format:</strong> Clean, professional static. <strong>Tone:</strong> Authoritative but warm. <strong>Length:</strong> 15s. <strong>Visual:</strong> Browser bar showing businessname.no. <strong>Compliance:</strong> Green — third hook is a real Kvinneguiden quote. Factual claim about .no credibility.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 25: "What Happens When You Leave"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Most website providers: 'You leave, we keep everything.' Us: 'You leave, you keep everything.'"</li>
+<li>"Here's what happens when you cancel Sideo: Domain = yours. Content = yours. Files = yours. Bill = zero."</li>
+<li>"The exit plan matters more than the entry plan. Ask what you keep before you ask what you get."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo's guarantee stack made into a single, clean comparison. The confidence to publish exit terms in an ad IS the mechanism — it proves the product stands on its own merit, not on contractual lock-in.</div>
+<div class="prod-notes"><strong>Format:</strong> Two-column comparison. <strong>Tone:</strong> Confident, clean. <strong>Length:</strong> Static. <strong>Visual:</strong> Left column (them, red) vs. right column (us, green). <strong>Compliance:</strong> Green — no specific competitor named. Use "most providers" as the contrast.</div>
+</div>
+
+<!-- CLUSTER 5 -->
+<div class="cluster-header" id="c5">
+<h3>Cluster 5: Invisible on Google / Zero Leads</h3>
+<p>No search presence, phone doesn't ring, customers can't find you. Top ICPs: Morten (5), Camilla (5), Invisible Pro (5), Anders (4). 7 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 26: "The Google Fear"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"When a new customer Googles your business, what do they find?"</li>
+<li>"Your customers Google you before they call. What do they see?"</li>
+<li>"Then they Google you. And... nothing. That's where interest quietly dies."</li>
+<li>"The plumber in Skien who never sees the jobs he's losing."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo builds websites that rank on Google for local search terms — the customer's trade + their city. The success metric is "the phone rings," not "the website looks nice." Already validated at 98 kr CPL in initial testing.</div>
+<div class="prod-notes"><strong>Format:</strong> Pain-narrative static / video 30s. <strong>Tone:</strong> Quiet revelation. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Google search bar → empty results / competitor showing up instead. <strong>Compliance:</strong> Green — third hook is verbatim from The Free Website Guys (136-day runner, proven pattern). Fourth hook is the validated Sideo variant. Do not promise #1 Google ranking.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 27: "The 3-Second Rule"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">ICP 5: Invisible Pro</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Do you know the 3-second rule for websites?"</li>
+<li>"How long does a customer spend deciding whether to call you or click away? 3 seconds."</li>
+<li>"A customer just Googled 'plumber [your city].' They had 3 seconds to decide. Your website lost."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Modeled on Cure design's 150-day runner (proven hook pattern: "Do you know the 3-second rule for websites?"). Sideo builds fast-loading, mobile-first websites designed to convert in those 3 seconds — clear contact info, immediate trust signals, professional design.</div>
+<div class="prod-notes"><strong>Format:</strong> Question-hook → explainer. <strong>Tone:</strong> Curious, educational. <strong>Length:</strong> 30-60s video or carousel. <strong>Visual:</strong> Timer counting down 3-2-1 over a website loading. <strong>Compliance:</strong> Green — "3-second rule" is common web UX principle, not a fabricated statistic. Validated hook pattern from competitor analysis.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 28: "The NOPE Pile"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-blue">ICP 5: Invisible Pro</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"If they don't have a website (or have a terrible one), I simply put them in my NOPE pile."</li>
+<li>"No website = no trust. Your customers think the same thing."</li>
+<li>"You're losing jobs to competitors with worse skills but better websites."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Consumer behavior quote — people eliminate businesses without websites before even considering them. Sideo gets you OUT of the NOPE pile with a professional website in 24 hours. The mechanism (Ferdig Først) means you're visible and credible by tomorrow, not next month.</div>
+<div class="prod-notes"><strong>Format:</strong> Bold quote card. <strong>Tone:</strong> Blunt truth. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Pile of business cards being sorted into YES/NOPE stacks. <strong>Compliance:</strong> Green — first hook is real consumer quote from Reddit. Consumer perspective, not competitor attack.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 29: "The Jungle Telegraph"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Word of mouth is great. Until your best customer retires."</li>
+<li>"The jungle telegraph has worked for 20 years. But the new homeowners Google first."</li>
+<li>"'I get enough work from referrals.' Sure. For now."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Addresses the #1 objection from tradespeople: "I get enough work without a website." Reframes the jungle telegraph as fragile — it works until it doesn't, and a website is insurance. Sideo's 700 kr/month is the cheapest insurance policy for your customer pipeline.</div>
+<div class="prod-notes"><strong>Format:</strong> Conversational / van-talk style. <strong>Tone:</strong> Respectful challenge. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Tradesperson in work van, relaxed setting. <strong>Compliance:</strong> Green — no competitor claims. Addresses real objection documented in customer research.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 30: "And It's Making My Phone Ring"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"And it's making my phone ring. All in less than 30 days."</li>
+<li>"We get leads weekly now. We didn't before we had a proper website."</li>
+<li>"The phone rang twice this week. Both from Google. I didn't have a website 6 weeks ago."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Result-focused angle. "Phone rings" is the only success metric that matters to SMB owners. Sideo's website is built for local Google visibility — the outcome is calls and inquiries, not just a pretty page. First two hooks are real quotes from Footbridge and r/smallbusiness customers.</div>
+<div class="prod-notes"><strong>Format:</strong> Testimonial / result card. <strong>Tone:</strong> Genuine excitement. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Phone screen showing incoming calls. <strong>Compliance:</strong> Green — results claims based on real user quotes (English-language, used as patterns for Norwegian ad copy). Do not guarantee specific call volumes.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 31: "Your Competitor Has a Website. You Don't."</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 5: Invisible Pro</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"The electrician down the road has a website. You don't. He's getting your jobs."</li>
+<li>"Same skills. Same prices. Same area. One has a website. Guess who gets the call."</li>
+<li>"You're better at your job. They're better at being found. Who wins?"</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Competitive fear angle — the customer's direct competitor is more visible online. Sideo's 24-hour delivery means this gap closes fast. The 700 kr/month is the price of not losing jobs to less skilled but more visible competitors.</div>
+<div class="prod-notes"><strong>Format:</strong> Split-screen / side-by-side. <strong>Tone:</strong> Competitive urgency (not pushy). <strong>Length:</strong> 15s static. <strong>Visual:</strong> Two identical vans — one has a Google listing, one doesn't. <strong>Compliance:</strong> Green — generic competitor reference, no specific names. Category: tradespeople.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 32: "The Website That Works While You Work"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"A website that works while you work. It doesn't need to be complex — just correct."</li>
+<li>"It doesn't need to be complex or hundreds of pages. A simple one-pager goes a lot further than most people think."</li>
+<li>"Your website answers the phone when you're on a roof."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Reframes the website from a project to a tool. Sideo's finished site functions as a 24/7 salesperson — answering questions, building trust, collecting contact forms while the owner does their actual job. The 700 kr/month is cheaper than a part-time assistant.</div>
+<div class="prod-notes"><strong>Format:</strong> Aspirational / work-life visual. <strong>Tone:</strong> Calm, confident. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Split: owner working on a job / phone receiving inquiry from website. <strong>Compliance:</strong> Green — second hook is real r/smallbusiness quote. Positive framing, no competitor attack.</div>
+</div>
+
+<!-- CLUSTER 6 -->
+<div class="cluster-header" id="c6">
+<h3>Cluster 6: Telefonselger Trauma / Scam Fear</h3>
+<p>Cold calls, high-pressure sales, feeling scammed. Top ICPs: Anders (5), Digital Immigrant (5), Morten (4). 6 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 33: "We Will Never Call You"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Sorry, we will never call you to sell you anything. You'll have to find us yourself."</li>
+<li>"No cold calls. No sales pitch. No 'limited time offer.' You come to us when you're ready."</li>
+<li>"The difference between us and the last website company that called you? We didn't call you."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo is inbound-only. The anti-telefonselger position is unique in the Norwegian website market where cold-calling is the dominant acquisition channel. "Ferdig Først" reinforces this — the product sells itself because the customer sees it before deciding.</div>
+<div class="prod-notes"><strong>Format:</strong> Apology-letter / formal note format. <strong>Tone:</strong> Dry, apologetic humor. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Formal letter style: "Dear business owner, We apologize that we will never call you..." <strong>Compliance:</strong> Green — validated concept #7 from swipe brief research. Strongest anti-telefonselger angle.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 34: "The Knot in Your Stomach"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"That feeling when a telefonselger calls and you realize a week later they signed you up for something."</li>
+<li>"'I felt a knot in my stomach afterwards. They'd had me sign before I even said yes.' — Shop owner, NRK interview"</li>
+<li>"They called. They talked fast. I signed. I regretted it the next morning."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo's "see it before you pay" model is the direct antithesis of pressure sales. You can't be pressured into buying because you literally see the finished product first, take your time, and decide when ready. No salesperson, no phone call, no deadline.</div>
+<div class="prod-notes"><strong>Format:</strong> Emotional text / dark background. <strong>Tone:</strong> Empathetic, serious. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Dark, quiet. Text appears slowly. <strong>Compliance:</strong> Green — second hook references real NRK interview about telefonselgere. Attribution: "NRK, business owner about telephone sales." General industry criticism, no specific company.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 35: "See It Before You Believe It"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"We build your entire website first. You see it. You click around. Then you decide. Not before."</li>
+<li>"'Vis meg tall.' OK. Here's your entire finished website. Judge it yourself."</li>
+<li>"Nobody else builds the whole thing first. Here's why we do."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Pure "Ferdig Først" mechanism reveal. Based on Anders's avatar soundbite: "Vis meg tall." The mechanism IS the proof — you don't need to trust promises because you can evaluate the actual product before spending anything.</div>
+<div class="prod-notes"><strong>Format:</strong> Product demo / reveal. <strong>Tone:</strong> Confident, simple. <strong>Length:</strong> 30-60s (show actual website being built → revealed). <strong>Visual:</strong> Screen recording of a real Sideo-built website being browsed. <strong>Compliance:</strong> Green — demonstrating own product. Need permission from the customer whose website is shown.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 36: "All Website Companies Are Scammers"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-yellow">Compliance: Yellow</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"'All website providers are scammers.' I get it. Here's why we built ours differently."</li>
+<li>"You think we're all the same. Fair enough. Here are 5 things we do that none of them do."</li>
+<li>"There are so many website companies that sell nothing more than generic templates... the skilled ones avoid phone sales like the plague."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Acknowledges the market's reputation problem head-on. Then uses the guarantee stack as proof of difference: see it first, no binding, domain yours, 24h response, no price surprises, 100% satisfied or delete. This IS what separates Sideo from the scammers — verifiable, concrete differences.</div>
+<div class="prod-notes"><strong>Format:</strong> Direct-to-camera or bold text. <strong>Tone:</strong> Empathetic acknowledgment → confident reframe. <strong>Length:</strong> 60-180s. <strong>Visual:</strong> Clean, honest, no flashy design. <strong>Compliance:</strong> Yellow — third hook is real r/norge quote. Do not claim competitors are actually scammers. Frame as: "We understand why you think that. Here's how we're different." Careful with defamation.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 37: "The Openness Model"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"What's the catch? No catch. We build it first because most people say yes when they see it."</li>
+<li>"Why do we build the entire website before you pay? Because 82% of people keep it. The math works."</li>
+<li>"We can afford to build first because the product speaks for itself."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Directly answers "What's the catch?" — the mandatory pre-CTA question from the creative rules. The openness about the business model (we build first because the conversion rate is high enough to justify it) is itself a trust mechanism. Modeled on The Free Website Guys approach (proven 298-day runner).</div>
+<div class="prod-notes"><strong>Format:</strong> FAQ-style / explainer. <strong>Tone:</strong> Radically transparent. <strong>Length:</strong> 60-180s. <strong>Visual:</strong> Clean text with the business model math. <strong>Compliance:</strong> Green — all claims about own model. The 82% figure is illustrative — replace with actual conversion data when available, or remove and say "most people."</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 38: "I Found Sideo Myself"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 5 — Identity</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Nobody called me. Nobody pitched me. I found them, I saw the website they made, and I said yes."</li>
+<li>"The best feeling? I chose this. Nobody tricked me into it."</li>
+<li>"I made my own decision. No sales call. No pressure. Just a finished website I could see for myself."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Identity/autonomy angle for the Digital Immigrant who has been pressured by telefonselgere before. The fact that they FOUND Sideo (inbound) rather than being FOUND (outbound) is the emotional core. Sideo's model = customer empowerment.</div>
+<div class="prod-notes"><strong>Format:</strong> Customer voice / testimonial. <strong>Tone:</strong> Proud, relieved. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Clean, warm. <strong>Compliance:</strong> Green — aspirational testimonial format. Must be clearly labeled as representative narrative, not attributed to a specific named customer (until references are collected).</div>
+</div>
+
+<!-- CLUSTER 7 -->
+<div class="cluster-header" id="c7">
+<h3>Cluster 7: Overpaid Agency / Price Shock</h3>
+<p>40,000 kr setup fees, hidden costs, agencies that charge per change. Top ICPs: Anders (5), Morten (4), Camilla (4), Invisible Pro (4). 6 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 39: "The Honest Price Comparison"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Agency: 40,000 kr + 1,299 kr/month. Year 1 = 55,588 kr. Sideo: 700 kr/month. Year 1 = 8,400 kr. Same result."</li>
+<li>"What does a website ACTUALLY cost the first year? Here's the math nobody shows you."</li>
+<li>"'9,990 kr for a website' sounds cheap until you add hosting, domain, SSL, maintenance, and changes."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> The "Regnestykket" (calculation) concept — validated swipe brief #8. Sideo's 8,400 kr/year all-inclusive vs. competitors' hidden-cost structures. The price anchors come directly from the research: agency average 40,000 + 1,299/mnd, "fastpris" actors at 9,990 + 590/mnd + 990/mnd maintenance = 28,950 first year.</div>
+<div class="prod-notes"><strong>Format:</strong> Whiteboard / handwritten calculation. <strong>Tone:</strong> Educational, matter-of-fact. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Hand-drawn math on whiteboard. <strong>Compliance:</strong> Green — uses category averages from research, not named competitors. Price anchors are from market research data. Never name specific companies.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 40: "What You Actually Pay Year 1"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">ICP 5: Invisible Pro</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Website: 9,990 kr. Hosting: 1,200 kr. Domain: 300 kr. SSL: 600 kr. One text change: 1,500 kr. Total: surprise."</li>
+<li>"The price on the ad is never the price you pay. Here's what they don't include."</li>
+<li>"'From 590 kr/month.' From. The most expensive word in web design."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Sideo's 700 kr/month includes EVERYTHING — domain, hosting, SSL, design, changes, support. No "from" pricing, no add-ons, no surprises. Guarantee #5: the price you see is the price you pay, this year and next year. The anti-fornyelse position (no price doubles at renewal).</div>
+<div class="prod-notes"><strong>Format:</strong> Receipt / itemized bill. <strong>Tone:</strong> Reveal / exposé. <strong>Length:</strong> 15-30s static. <strong>Visual:</strong> Receipt that keeps growing with line items. <strong>Compliance:</strong> Green — general industry practice criticism. Third hook references Uniweb's "from 590 kr" pricing structure (documented in competitor teardown) without naming them.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 41: "The Renewal Double"</h4>
+<div class="card-meta">
+<span class="tag tag-purple">ICP 6: Platform Prisoner</span>
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Year 1: 590 kr/month. Year 2: 1,190 kr/month. Same website. Same service. Double the price."</li>
+<li>"Your website provider's intro price expires this year. Ready for the real price?"</li>
+<li>"The price you see is the price you pay. This year. Next year. The year after that."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Based on research finding that Uniweb and one.com both double prices at renewal. Sideo's guarantee #5 explicitly promises no price changes — 700 kr/month from day one, forever. This is a direct competitive advantage that no other actor in the market currently claims.</div>
+<div class="prod-notes"><strong>Format:</strong> Price chart / bar graph. <strong>Tone:</strong> Warning → reassurance. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Simple bar chart: their price year 1 → year 2 (doubles) vs. Sideo (flat). <strong>Compliance:</strong> Green — uses category practice, not named companies. If showing a chart, label as "typical provider" not a named company.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 42: "4,000 kr for a Simple Website Is Insane"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"'4,000 kr per month for a simple website is pretty extreme.' — r/norge"</li>
+<li>"You shouldn't need a business loan to get a website."</li>
+<li>"A simple website that works, for what it actually costs. 700 kr/month. Everything included."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Price-value reframe. The market perception is that websites are either expensive (agencies) or free but terrible (DIY). Sideo occupies the gap: professional quality at a price any small business can justify. 700 kr/month = less than one customer acquisition cost in most trades.</div>
+<div class="prod-notes"><strong>Format:</strong> Quote card / bold number. <strong>Tone:</strong> Straightforward. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Large "700 kr/month" with "everything included" underneath. <strong>Compliance:</strong> Green — first hook is verbatim r/norge quote. Price comparison is general market context.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 43: "Difference: 47,188 kr"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Agency year 1: 55,588 kr. Sideo year 1: 8,400 kr. Difference: 47,188 kr. Same website."</li>
+<li>"What would you do with 47,000 kr? Because that's what you save by not using an agency."</li>
+<li>"The website isn't the expensive part. The middleman is."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Direct savings calculation from the research. Sideo's model cuts out the agency markup by standardizing the production process while keeping individual design. The 47,188 kr difference is real money that stays in the business owner's pocket.</div>
+<div class="prod-notes"><strong>Format:</strong> Calculator / savings visual. <strong>Tone:</strong> Concrete, factual. <strong>Length:</strong> 15-30s static. <strong>Visual:</strong> Calculator showing the subtraction. <strong>Compliance:</strong> Green — uses average agency pricing from market research. Not naming specific agencies.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 44: "Zero Kroner Upfront"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"0 kr to start. Your entire website, finished. You pay 700 kr/month only if you like it."</li>
+<li>"Most website providers want 5,000-40,000 kr before they start building. We want 0."</li>
+<li>"The price to see your finished website: free. The price to keep it: 700 kr/month."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Pure "Ferdig Først" economics — the zero upfront cost eliminates the biggest barrier to entry for price-sensitive SMBs. The risk sits entirely with Sideo (they invest build time before receiving payment), which IS the trust mechanism.</div>
+<div class="prod-notes"><strong>Format:</strong> Bold number / clean design. <strong>Tone:</strong> Simple, clear. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Large "0 kr" with context below. <strong>Compliance:</strong> Green — factual claim about own pricing model.</div>
+</div>
+
+<!-- CLUSTER 8 -->
+<div class="cluster-header" id="c8">
+<h3>Cluster 8: "Don't Need a Website" (Unaware)</h3>
+<p>Facebook-only, jungle telegraph dependent, digitally absent. Top ICPs: Morten (5), Digital Immigrant (5), Invisible Pro (4). 5 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 45: "A Facebook Page Is Not a Website"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 2 — Unaware → Problem Aware</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"A Facebook page is not a website. Your customers know it. Do you?"</li>
+<li>"'Honestly, I'd prefer no web presence at all over just a Facebook page.'"</li>
+<li>"Your Facebook page doesn't show up on Google. Your website does."</li>
+<li>"Customers choose businesses WITHOUT a Facebook page. They don't choose businesses WITHOUT a website."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Based on the "Facebook-side-skam" angle hypothesis (#10) from the research. Consumer data shows businesses without websites are eliminated from consideration. A Facebook page doesn't rank on Google, doesn't look professional, and can be changed by Meta at any time. Sideo gives you owned property.</div>
+<div class="prod-notes"><strong>Format:</strong> Bold statement / comparison. <strong>Tone:</strong> Direct but not condescending. <strong>Length:</strong> 15-30s static. <strong>Visual:</strong> Facebook page vs. professional website side by side. <strong>Compliance:</strong> Green — second hook is real Reddit quote. Consumer behavior fact, not competitor attack. Angle hypothesis #10 from research, validated with English-language consumer data.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 46: "The Algorithm Changed"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">ICP 5: Invisible Pro</span>
+<span class="tag tag-blue">Stage 2 — Unaware → Problem Aware</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Instagram changed the algorithm again. Your reach dropped 40%. Your website didn't move."</li>
+<li>"You're building your business on someone else's platform. What happens when they change the rules?"</li>
+<li>"Social media is for attention. A website is for trust. You need both."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Platform risk angle — social media reach is unpredictable and declining. A website is owned infrastructure that doesn't depend on algorithm changes. Sideo delivers a permanent, owned digital presence that works alongside social media, not instead of it.</div>
+<div class="prod-notes"><strong>Format:</strong> News-alert style. <strong>Tone:</strong> Informative urgency. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Graph showing social media reach declining. <strong>Compliance:</strong> Green — general social media trends, publicly known. No specific platform metrics claimed.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 47: "They Googled You. Then Called Someone Else."</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-blue">Stage 2 — Unaware → Problem Aware</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Someone needed a plumber today. They Googled. You weren't there. They called someone else."</li>
+<li>"How many customers Google your name, find nothing, and call a competitor?"</li>
+<li>"The jobs you never hear about are the ones that hurt the most."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Invisible loss angle — the customer never knows what they're missing because they can't see the jobs they didn't get. Sideo makes them visible on Google within 24 hours. The "Ferdig Først" speed means one day of inaction = more lost jobs.</div>
+<div class="prod-notes"><strong>Format:</strong> Pain-narrative / Google search visual. <strong>Tone:</strong> Quiet urgency. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Google Maps showing competitor pins, one empty spot. <strong>Compliance:</strong> Green — general consumer behavior, no specific claims. Trade-specific variant for each ICP.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 48: "A Simple Website That Just Works"</h4>
+<div class="card-meta">
+<span class="tag tag-blue">ICP 1: Morten</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 2 — Bigger Claim</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"It doesn't need to be fancy. Just a simple page that says who you are, what you do, and how to reach you."</li>
+<li>"A simple one-pager that's put together well goes a lot further than most people think."</li>
+<li>"All you need: your name, your trade, your area, and a phone number. We handle the rest."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> De-escalation angle — removes the intimidation factor by showing that a website doesn't need to be complex. Sideo's offering IS a simple, clean website that does the one job: gets found on Google, builds trust, generates contact. Perfect for unaware prospects who think "website" = massive project.</div>
+<div class="prod-notes"><strong>Format:</strong> Clean, minimal design. <strong>Tone:</strong> Reassuring, calm. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Simple, beautiful one-page website example. <strong>Compliance:</strong> Green — second hook is real r/smallbusiness quote. Positive framing, zero competitor mention.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 49: "Your Grandkids Google Everything"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 2 — Unaware → Problem Aware</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"Your generation built the business. The next generation finds it on Google."</li>
+<li>"Your customers' kids choose tradespeople by Googling. Are you there?"</li>
+<li>"The homeowner who called you for 20 years just sold the house. The new owner Googled 'plumber [city].' Were you there?"</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Generational shift angle — the customer base is changing from referral-driven to search-driven. Sideo bridges the gap by delivering a Google-visible website to business owners who built their reputation offline. The 24-hour delivery means they're visible to the next generation by tomorrow.</div>
+<div class="prod-notes"><strong>Format:</strong> Story / generational narrative. <strong>Tone:</strong> Respectful, forward-looking. <strong>Length:</strong> 30-60s. <strong>Visual:</strong> Older tradesperson with established business, younger homeowners searching on phones. <strong>Compliance:</strong> Green — consumer behavior trend, no claims. Respectful toward older audience, never condescending.</div>
+</div>
+
+<!-- CLUSTER 9 -->
+<div class="cluster-header" id="c9">
+<h3>Cluster 9: Needs Proof / Trust Deficit</h3>
+<p>No references, skepticism, "who else uses this?" Top ICPs: Anders (5), Digital Immigrant (5), Camilla (4), Platform Prisoner (4). 5 angles.</p>
+</div>
+
+<div class="angle-card">
+<h4>Angle 50: "The Guarantee Stack"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"6 guarantees. Zero risk. Here's exactly what we promise — and what happens if we break any of them."</li>
+<li>"See it first. No binding. Domain yours. 24h response. No price surprises. 100% satisfied or we delete it."</li>
+<li>"If any website provider gave you these 6 guarantees in writing, would you trust them? We do."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> The full guarantee stack — all 6 layers — presented as a single, overwhelming proof point. Each guarantee addresses a specific fear: (1) see before paying = scam fear, (2) no binding = lock-in fear, (3) domain yours = hostage fear, (4) 24h response = abandonment fear, (5) no price surprises = billing fear, (6) 100% or delete = quality fear.</div>
+<div class="prod-notes"><strong>Format:</strong> Checklist / numbered list, clean design. <strong>Tone:</strong> Confident, declarative. <strong>Length:</strong> 15-30s static or carousel. <strong>Visual:</strong> 6 checkmarks, each with one guarantee. <strong>Compliance:</strong> Green — all claims about own product. Must be verifiable — each guarantee should be documented in Sideo's terms.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 51: "Who Else Uses This?"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-yellow">Compliance: Yellow</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"[Trade] in [City] — here's the website we built for them."</li>
+<li>"Don't take our word for it. Here's what the website looks like for a [trade] in [city]."</li>
+<li>"You asked: 'Has anyone in my industry used this?' Yes. Here's proof."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Social proof angle — the most requested but currently weakest angle due to Sideo's lack of named references (research gap #1). Showing actual built websites (with permission) IS the proof mechanism. When the customer sees "plumber in Bergen" or "hair salon in Tromsø," they see themselves.</div>
+<div class="prod-notes"><strong>Format:</strong> Portfolio showcase / screenshot carousel. <strong>Tone:</strong> Proof, not pitch. <strong>Length:</strong> 30-60s carousel. <strong>Visual:</strong> Real Sideo-built websites, industry-specific. <strong>Compliance:</strong> Yellow — REQUIRES explicit customer permission for each website shown. This angle is BLOCKED until Sideo has named references. Priority: collect 5-10 reference customers across trades ASAP.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 52: "The Risk Reversal"</h4>
+<div class="card-meta">
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-blue">Stage 3 — New Mechanism</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"If you don't like it, we delete it. You owe nothing. That's the deal."</li>
+<li>"We take the risk. You take the website. Only if you want it."</li>
+<li>"What if the website is bad? Then we delete it and you've wasted 5 minutes of your time. That's the worst case."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Pure risk reversal — isolates and eliminates the prospect's fear of making a bad decision. Sideo's "Ferdig Først" model means the maximum downside for the customer is the time it takes to fill out the form and review the website. The financial risk is zero.</div>
+<div class="prod-notes"><strong>Format:</strong> Bold text / two-button format. <strong>Tone:</strong> Direct, no-pressure. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Two options: "Like it? 700 kr/month." and "Don't like it? We delete it. 0 kr." <strong>Compliance:</strong> Green — factual guarantee about own product.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 53: "A Real Human Answers"</h4>
+<div class="card-meta">
+<span class="tag tag-green">ICP 4: Digital Immigrant</span>
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"When you have a question, a real Norwegian person answers. Within 24 hours. Every time."</li>
+<li>"No chatbot. No ticket system. No 'we'll get back to you.' A human being who speaks Norwegian."</li>
+<li>"The trust isn't the website. The trust is the person behind it who actually answers when you call."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> Directly addresses the research finding: "They become middelmådige leverandører for one reason: a real Norwegian person who answers." The 24-hour human response guarantee is Sideo's emotional differentiator — it converts skeptics because it promises the one thing their previous provider didn't deliver: being heard.</div>
+<div class="prod-notes"><strong>Format:</strong> Warm, personal. <strong>Tone:</strong> Genuine, trustworthy. <strong>Length:</strong> 15-30s. <strong>Visual:</strong> Simple — chat window with real (fast) response times shown. <strong>Compliance:</strong> Green — factual claim about support model. "24 hours" must be operationally verified and maintained.</div>
+</div>
+
+<div class="angle-card">
+<h4>Angle 54: "What Happens If I Stop Paying?"</h4>
+<div class="card-meta">
+<span class="tag tag-red">ICP 3: Anders</span>
+<span class="tag tag-yellow">ICP 2: Camilla</span>
+<span class="tag tag-blue">Stage 4 — Mechanism Amplified</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<div class="hooks">
+<strong>Hook Variants</strong>
+<ol>
+<li>"What happens if I stop paying? The domain stays in your name. You keep the content. No hard feelings."</li>
+<li>"We answer 'what happens when I leave' BEFORE you join. Nobody else does."</li>
+<li>"The exit plan is on the front page, not the fine print."</li>
+</ol>
+</div>
+<div class="mechanism-tie"><strong>Mechanism tie-in:</strong> This angle IS the mandatory pre-CTA answer — "What happens if I stop paying?" — turned into the ad itself. Instead of answering it at the end, Sideo leads with it. The confidence to make the exit plan the headline IS the strongest trust signal in the market.</div>
+<div class="prod-notes"><strong>Format:</strong> FAQ-as-headline format. <strong>Tone:</strong> Radically transparent. <strong>Length:</strong> 15s static. <strong>Visual:</strong> Large question as headline, clean answer below. <strong>Compliance:</strong> Green — factual claim about own exit terms. This is the single strongest trust angle available — test first.</div>
+</div>
+
+<div class="kta">
+<h4>Key Takeaways — Angle Cards</h4>
+<ul>
+<li>54 angle cards across 9 clusters — each designed to feel like a fundamentally different ad</li>
+<li>Clusters 1 (locked in), 5 (invisible on Google), and 3 (DIY hell) have the most angles because they hit the most ICPs at high intensity</li>
+<li>Angle 51 (social proof) is the most important angle that is currently BLOCKED — collecting named references should be Sideo's top operational priority</li>
+<li>All angles follow the creative rules: CTA is "Fill out the form below," every ad answers "What's the catch?" and "What happens if I stop paying?" before the CTA, native formats preferred, never use discounts or Albert's name/logo</li>
+<li>14 angles are Stage 2 (bigger claims / unaware-to-problem-aware) — these are the widest-reach, cheapest-traffic angles for Meta</li>
+</ul>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 3: ANGLES BY SOPHISTICATION STAGE     -->
+<!-- ============================================ -->
+
+<h2 id="s3">Section 3: Angles by Sophistication Stage</h2>
+
+<div class="simple-explanation">
+Eugene Schwartz's market sophistication model describes how aware and jaded the audience is. Stage 2 audiences respond to bigger, bolder claims. Stage 3 audiences need a new mechanism. Stage 4 audiences need proof the mechanism works. Stage 5 audiences buy based on identity and belonging. Mapping angles to stages ensures the right message reaches the right mindset.
+</div>
+
+<h3>Stage 2 — Bigger Claims / Unaware to Problem-Aware (14 angles)</h3>
+<p>These angles work on the widest audience — people who either don't know they need a website or are just starting to consider it. They respond to bold, simple claims and emotional triggers.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Angle</th><th>Best Hook</th><th>ICP</th><th>Why This Stage</th></tr></thead>
+<tbody>
+<tr><td>#13: Fikse Nettsiden</td><td>"Fix the website — 2019/2021/2023/2025"</td><td>Camilla</td><td>Universal procrastination humor — no product knowledge needed</td></tr>
+<tr><td>#17: Superkløne</td><td>"I'm a total klutz on the computer"</td><td>Morten</td><td>Immediately relatable — no awareness of solutions needed</td></tr>
+<tr><td>#24: The .no Advantage</td><td>"A .no domain tells customers you're serious"</td><td>Digital Immigrant, Invisible Pro</td><td>Simple credibility claim — no mechanism explanation needed</td></tr>
+<tr><td>#26: Google Fear</td><td>"When a new customer Googles your business..."</td><td>Morten, Camilla</td><td>Problem revelation — makes the invisible loss visible</td></tr>
+<tr><td>#28: The NOPE Pile</td><td>"No website = NOPE pile"</td><td>Morten, Invisible Pro</td><td>Consumer behavior revelation — creates problem awareness</td></tr>
+<tr><td>#30: Phone Ring</td><td>"And it's making my phone ring"</td><td>Morten, Camilla</td><td>Result claim without mechanism explanation</td></tr>
+<tr><td>#31: Competitor Website</td><td>"Same skills. One has a website. Who gets the call?"</td><td>Invisible Pro</td><td>Competitive fear — simple, no product needed</td></tr>
+<tr><td>#32: Works While You Work</td><td>"A website that works while you work"</td><td>Morten, Camilla</td><td>Aspirational — requires zero category knowledge</td></tr>
+<tr><td>#42: 4,000 kr Insane</td><td>"4,000 kr/month for a simple website is extreme"</td><td>Morten</td><td>Price shock → simple counter-claim</td></tr>
+<tr><td>#44: Zero Upfront</td><td>"0 kr to start. Everything included."</td><td>Camilla, Digital Immigrant</td><td>Pure price claim — no mechanism needed</td></tr>
+<tr><td>#45: Facebook ≠ Website</td><td>"A Facebook page is not a website"</td><td>Morten, Digital Immigrant</td><td>Unaware → problem aware shift</td></tr>
+<tr><td>#46: Algorithm Changed</td><td>"Instagram changed the algorithm again"</td><td>Camilla, Invisible Pro</td><td>Platform risk — creates awareness of need</td></tr>
+<tr><td>#47: Googled, Called Else</td><td>"Someone needed a plumber. They Googled."</td><td>Morten</td><td>Invisible loss revelation — maximum reach</td></tr>
+<tr><td>#48: Simple Website</td><td>"Just a simple page that works"</td><td>Morten, Digital Immigrant</td><td>De-escalation — removes intimidation</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Stage 3 — New Mechanism (22 angles)</h3>
+<p>The core of Sideo's strategy. These prospects know they need a website but are skeptical of existing solutions. "Ferdig Først" is the new mechanism that differentiates Sideo from everything else in the market.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Angle</th><th>Best Hook</th><th>ICP</th><th>Why This Stage</th></tr></thead>
+<tbody>
+<tr><td>#1: Domain Hostage Story</td><td>"He stopped paying. They kept his domain."</td><td>Anders</td><td>New mechanism = domain ownership from day 1</td></tr>
+<tr><td>#2: 10-Year Customer</td><td>"He paid for 10 years. Never updated."</td><td>Anders, Platform Prisoner</td><td>New mechanism = active maintenance included</td></tr>
+<tr><td>#5: After-Billing Calculator</td><td>"I canceled a year ago. Still billed."</td><td>Platform Prisoner</td><td>New mechanism = no auto-renewal</td></tr>
+<tr><td>#8: Abandoned Website</td><td>"You never hear from them again"</td><td>Anders</td><td>New mechanism = ongoing support</td></tr>
+<tr><td>#9: Template Prison</td><td>"Your 'custom' site uses the same template"</td><td>Camilla, Platform Prisoner</td><td>New mechanism = individual builds</td></tr>
+<tr><td>#12: Update Request</td><td>"They quoted 2,000 kr for a text change"</td><td>Digital Immigrant, Platform Prisoner</td><td>New mechanism = changes included</td></tr>
+<tr><td>#14: 10% Completion</td><td>"Only 10% finish their DIY website"</td><td>Morten, Digital Immigrant</td><td>New mechanism = done-for-you</td></tr>
+<tr><td>#15: Nephew's Website</td><td>"My nephew said he'd make it. That was 2022."</td><td>Morten, Digital Immigrant</td><td>New mechanism = professional replacement for favors</td></tr>
+<tr><td>#16: Sunday Night Wix</td><td>"It's 11 PM. You're watching CSS tutorials."</td><td>Camilla, Platform Prisoner</td><td>New mechanism = time saved</td></tr>
+<tr><td>#18: DNS Nightmare</td><td>"DNS. CNAME. A-record. Stressed yet?"</td><td>Digital Immigrant, Platform Prisoner</td><td>New mechanism = tech handled for you</td></tr>
+<tr><td>#19: Built Beautiful, Nobody Came</td><td>"Beautiful website. Zero leads."</td><td>Platform Prisoner</td><td>New mechanism = built for Google, not just looks</td></tr>
+<tr><td>#20: Domenet Ditt</td><td>"Your domain. Your name. Day one."</td><td>Anders, Digital Immigrant</td><td>New mechanism = domain ownership claim</td></tr>
+<tr><td>#21: WHOIS Check</td><td>"Go to WHOIS. Is your name there?"</td><td>Anders, Platform Prisoner</td><td>New mechanism = verifiable ownership</td></tr>
+<tr><td>#27: 3-Second Rule</td><td>"Do you know the 3-second rule?"</td><td>Camilla, Invisible Pro</td><td>New mechanism = conversion-optimized design</td></tr>
+<tr><td>#29: Jungle Telegraph</td><td>"Word of mouth is great. Until it stops."</td><td>Morten</td><td>New mechanism = Google as supplement to referrals</td></tr>
+<tr><td>#33: Never Call You</td><td>"Sorry, we will never call you"</td><td>Anders, Digital Immigrant</td><td>New mechanism = inbound-only model</td></tr>
+<tr><td>#34: Knot in Stomach</td><td>"That knot in your stomach after signing"</td><td>Digital Immigrant</td><td>New mechanism = see before paying</td></tr>
+<tr><td>#35: See It Before</td><td>"We build it first. You decide after."</td><td>Anders</td><td>New mechanism = Ferdig Først reveal</td></tr>
+<tr><td>#36: All Scammers</td><td>"'All website companies are scammers.' Fair."</td><td>Morten, Anders</td><td>New mechanism = 5 verifiable differences</td></tr>
+<tr><td>#39: Honest Price</td><td>"Agency: 55,588 kr. Sideo: 8,400 kr."</td><td>Anders, Morten</td><td>New mechanism = all-inclusive pricing</td></tr>
+<tr><td>#40: What You Pay Year 1</td><td>"The price on the ad is never what you pay"</td><td>Camilla, Invisible Pro</td><td>New mechanism = transparent pricing</td></tr>
+<tr><td>#52: Risk Reversal</td><td>"Don't like it? We delete it. 0 kr."</td><td>Camilla, Digital Immigrant</td><td>New mechanism = zero-risk model</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Stage 4 — Mechanism Amplified (14 angles)</h3>
+<p>These prospects already understand the mechanism (done-for-you website, see before paying). They need the mechanism PROVEN — more detail, more proof, more specifics.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Angle</th><th>Best Hook</th><th>ICP</th><th>Why This Stage</th></tr></thead>
+<tbody>
+<tr><td>#3: Renewal Trap</td><td>"Missed deadline by 3 days. Full year billed."</td><td>Camilla, Platform Prisoner</td><td>Amplifies no-binding mechanism with specific scenario</td></tr>
+<tr><td>#4: Exit Terms</td><td>"Our exit terms: you stop, we stop, domain yours."</td><td>Anders</td><td>Amplifies ownership mechanism with specifics</td></tr>
+<tr><td>#6: What Binding Costs</td><td>"She paid 9 months for nothing"</td><td>Camilla, Anders</td><td>Amplifies no-binding with hidden-cost calculation</td></tr>
+<tr><td>#10: SoMe Button</td><td>"Social buttons haven't worked in 3 years"</td><td>Anders, Digital Immigrant</td><td>Amplifies active maintenance with failure example</td></tr>
+<tr><td>#11: 700 kr/Month Buys</td><td>"Here's everything running behind your site"</td><td>Camilla, Anders</td><td>Amplifies value with itemized breakdown</td></tr>
+<tr><td>#22: Locked in System</td><td>"Locked in a system I can't use"</td><td>Platform Prisoner</td><td>Amplifies portability mechanism</td></tr>
+<tr><td>#25: What Happens When Leave</td><td>"You leave, you keep everything"</td><td>Anders, Platform Prisoner</td><td>Amplifies exit mechanism with comparison</td></tr>
+<tr><td>#37: Openness Model</td><td>"No catch. Most people say yes when they see it."</td><td>Anders, Digital Immigrant</td><td>Amplifies Ferdig Først with business logic</td></tr>
+<tr><td>#41: Renewal Double</td><td>"Year 1: 590. Year 2: 1,190. Same website."</td><td>Platform Prisoner, Anders</td><td>Amplifies price stability with renewal data</td></tr>
+<tr><td>#43: Difference 47,188 kr</td><td>"Agency: 55,588. Sideo: 8,400. Difference."</td><td>Anders</td><td>Amplifies savings with exact number</td></tr>
+<tr><td>#50: Guarantee Stack</td><td>"6 guarantees. Zero risk."</td><td>Anders, Digital Immigrant</td><td>Amplifies all mechanisms simultaneously</td></tr>
+<tr><td>#51: Who Else Uses</td><td>"Here's what we built for [trade] in [city]"</td><td>Anders</td><td>Amplifies with portfolio proof</td></tr>
+<tr><td>#53: Real Human</td><td>"A real Norwegian person answers. 24 hours."</td><td>Digital Immigrant, Anders</td><td>Amplifies support mechanism with specifics</td></tr>
+<tr><td>#54: Stop Paying</td><td>"What happens if I stop paying?"</td><td>Anders, Camilla</td><td>Amplifies exit transparency as lead claim</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Stage 5 — Identity (4 angles)</h3>
+<p>These prospects have seen the mechanism and believe it works. They buy because it aligns with who they are — proud business owners who own their digital presence, not renters.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Angle</th><th>Best Hook</th><th>ICP</th><th>Why This Stage</th></tr></thead>
+<tbody>
+<tr><td>#7: Day I Stopped Paying</td><td>"They deleted my website. I built it."</td><td>Anders</td><td>Identity: business owners who own, not rent</td></tr>
+<tr><td>#23: Rented vs. Owned</td><td>"You wouldn't build on someone else's land"</td><td>Morten, Anders</td><td>Identity: craftsmen who own their tools</td></tr>
+<tr><td>#38: Found Sideo Myself</td><td>"Nobody called me. I chose this."</td><td>Digital Immigrant</td><td>Identity: autonomous decision-makers</td></tr>
+<tr><td>#49: Grandkids Google</td><td>"Your generation built it. Next generation finds it."</td><td>Digital Immigrant</td><td>Identity: legacy builders adapting to new world</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Testing Sequence Recommendation</h3>
+<ol>
+<li><strong>Week 1-2: Lead with Stage 3 (New Mechanism)</strong> — Test angles #20 (Domenet Ditt), #35 (See It Before), #33 (Never Call You), #39 (Honest Price). These directly introduce Sideo's unique mechanism. Target solution-aware audiences.</li>
+<li><strong>Week 2-3: Add Stage 2 (Bigger Claims)</strong> — Test angles #26 (Google Fear), #47 (Googled, Called Else), #48 (Simple Website), #45 (Facebook ≠ Website). These expand reach to problem-aware and unaware audiences. Widest targeting.</li>
+<li><strong>Week 3-4: Layer Stage 4 (Amplified)</strong> — Test angles #50 (Guarantee Stack), #54 (Stop Paying), #11 (700 kr Buys), #43 (47,188 kr Difference). These convert prospects who have seen Stage 3 ads. Retarget website visitors.</li>
+<li><strong>Week 4+: Test Stage 5 (Identity)</strong> — Test angles #23 (Rented vs. Owned), #7 (Day I Stopped Paying). These close prospects who have engaged with multiple ads. Retarget engaged audiences.</li>
+</ol>
+
+<div class="kta">
+<h4>Key Takeaways — Sophistication Mapping</h4>
+<ul>
+<li>Stage 3 (New Mechanism) has the most angles (22) because Sideo's primary lane IS mechanism differentiation — "Ferdig Først" is genuinely new in Norway</li>
+<li>Stage 2 has 14 angles — these are the widest-reach, cheapest-CPM angles for cold traffic on Meta</li>
+<li>Stage 5 has only 4 angles — identity advertising is powerful but narrow. Scale comes from Stages 2-3, depth from Stages 4-5</li>
+<li>Testing should follow the sequence: Stage 3 → Stage 2 → Stage 4 → Stage 5 — lead with differentiation, expand to awareness, then deepen with proof and identity</li>
+</ul>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 4: HEADLINE LIBRARY                   -->
+<!-- ============================================ -->
+
+<h2 id="s4">Section 4: Headline Library (66 Headlines)</h2>
+
+<div class="simple-explanation">
+A headline library is a bank of ready-to-use headlines organized by emotional doorway. Each doorway opens a different psychological entry point to the same product. Having 11+ headlines per doorway means the creative team can quickly pull headlines for different ad formats, audiences, and platforms without starting from scratch every time.
+</div>
+
+<h3>Fear (11 headlines)</h3>
+<div class="headline-grid">
+<div class="headline-item">1. "When a customer Googles your business, what do they find?"</div>
+<div class="headline-item">2. "He stopped paying. The agency kept his domain."</div>
+<div class="headline-item">3. "Your website is broken. Nobody told you. Customers just left."</div>
+<div class="headline-item">4. "The jobs you never hear about are the ones that hurt the most."</div>
+<div class="headline-item">5. "Someone needed a plumber today. They Googled. You weren't there."</div>
+<div class="headline-item">6. "Year 1: 590 kr/month. Year 2: 1,190 kr/month. Same website."</div>
+<div class="headline-item">7. "Your web designer probably owns your domain right now."</div>
+<div class="headline-item">8. "The most expensive thing about a cheap website? Trying to leave."</div>
+<div class="headline-item">9. "Auto-renewal on a website you haven't logged into in 2 years."</div>
+<div class="headline-item">10. "They deleted my website. I built it. They owned it."</div>
+<div class="headline-item">11. "The binding period you didn't know about starts now."</div>
+</div>
+
+<h3>Identity (11 headlines)</h3>
+<div class="headline-grid">
+<div class="headline-item">1. "You wouldn't build your workshop on someone else's land."</div>
+<div class="headline-item">2. "Your domain. Your name. From day one."</div>
+<div class="headline-item">3. "You didn't start a plumbing business to learn CSS."</div>
+<div class="headline-item">4. "Social media is rented space. Your website is your home."</div>
+<div class="headline-item">5. "A .no domain says you're serious. A Facebook page says you're not."</div>
+<div class="headline-item">6. "Own your digital presence. Don't rent it."</div>
+<div class="headline-item">7. "Nobody called me. Nobody pitched me. I chose this."</div>
+<div class="headline-item">8. "Your generation built the business. The next generation finds it on Google."</div>
+<div class="headline-item">9. "The electrician who does great work deserves a website that says so."</div>
+<div class="headline-item">10. "I'm a tradesman, not a web designer. That's the point."</div>
+<div class="headline-item">11. "Your business is professional. Your online presence should match."</div>
+</div>
+
+<h3>Aspiration (11 headlines)</h3>
+<div class="headline-grid">
+<div class="headline-item">1. "And it's making my phone ring. All in less than 30 days."</div>
+<div class="headline-item">2. "A website that works while you work."</div>
+<div class="headline-item">3. "Your website answers the phone when you're on a roof."</div>
+<div class="headline-item">4. "We get leads weekly now. We didn't before."</div>
+<div class="headline-item">5. "A simple one-pager goes a lot further than most people think."</div>
+<div class="headline-item">6. "Show up on Google. Get the call. That's the whole plan."</div>
+<div class="headline-item">7. "Tomorrow morning, your business is on Google."</div>
+<div class="headline-item">8. "The phone rang twice this week. Both from Google."</div>
+<div class="headline-item">9. "Mental relief — someone else handles the website now."</div>
+<div class="headline-item">10. "Zero technical knowledge needed. That's literally the point."</div>
+<div class="headline-item">11. "Finally, a website I don't have to think about."</div>
+</div>
+
+<h3>Curiosity (11 headlines)</h3>
+<div class="headline-grid">
+<div class="headline-item">1. "Do you know the 3-second rule for websites?"</div>
+<div class="headline-item">2. "What does a website ACTUALLY cost the first year?"</div>
+<div class="headline-item">3. "Only 10% of people who start building their own website ever finish it."</div>
+<div class="headline-item">4. "Go to WHOIS. Type your domain. Is your name there?"</div>
+<div class="headline-item">5. "Why do we build the entire website before you pay?"</div>
+<div class="headline-item">6. "What happens when you stop paying your website provider?"</div>
+<div class="headline-item">7. "How much are you paying for a website you don't use?"</div>
+<div class="headline-item">8. "The four most expensive words in web design."</div>
+<div class="headline-item">9. "How long does a customer spend deciding to call you? 3 seconds."</div>
+<div class="headline-item">10. "What would you do with 47,000 kr?"</div>
+<div class="headline-item">11. "Who actually owns your website's domain? Check."</div>
+</div>
+
+<h3>Social Proof (11 headlines)</h3>
+<div class="headline-grid">
+<div class="headline-item">1. "If they don't have a website, I put them in my NOPE pile."</div>
+<div class="headline-item">2. "'Standardized templates with minimal individual customization.' — 1-star review."</div>
+<div class="headline-item">3. "'I've been a customer for 10 years. The website looks exactly the same.'"</div>
+<div class="headline-item">4. "'Once you sign up, you never hear from them again.'"</div>
+<div class="headline-item">5. "'I'm a total klutz on the computer, so it needs to be simple.'"</div>
+<div class="headline-item">6. "'4,000 kr per month for a simple website is pretty extreme.'"</div>
+<div class="headline-item">7. "'That knot in my stomach — they'd had me sign before I said yes.'"</div>
+<div class="headline-item">8. "'Built a beautiful website on Wix. Now I'm chained to a subscription.'"</div>
+<div class="headline-item">9. "'Locked inside a system I can't use, can't move the domain.'"</div>
+<div class="headline-item">10. "'Every $2,500 WordPress site ends up around $7,000.'"</div>
+<div class="headline-item">11. "'I called to cancel. They said I missed the deadline by 3 days.'"</div>
+</div>
+
+<h3>Mechanism (11 headlines)</h3>
+<div class="headline-grid">
+<div class="headline-item">1. "We build it first. You see it. Then you decide."</div>
+<div class="headline-item">2. "0 kr to start. 700 kr/month if you like it. That's the deal."</div>
+<div class="headline-item">3. "No binding. No auto-renewal. No cancellation fee."</div>
+<div class="headline-item">4. "Domain in your name from day one. No one else says this."</div>
+<div class="headline-item">5. "6 guarantees. Zero risk. Here's the list."</div>
+<div class="headline-item">6. "Agency: 55,588 kr year 1. Us: 8,400 kr year 1. Same website."</div>
+<div class="headline-item">7. "Sorry, we will never call you to sell you anything."</div>
+<div class="headline-item">8. "A real Norwegian person answers. Within 24 hours. Every time."</div>
+<div class="headline-item">9. "Don't like it? We delete it. You owe nothing."</div>
+<div class="headline-item">10. "The price you see is the price you pay. This year. Next year. Always."</div>
+<div class="headline-item">11. "The whole thing is built and running before you pay a single krone."</div>
+</div>
+
+<div class="kta">
+<h4>Key Takeaways — Headline Library</h4>
+<ul>
+<li>66 headlines across 6 emotional doorways — 11 per doorway for maximum creative flexibility</li>
+<li>Social Proof headlines are the most immediately usable because they leverage real verbatim quotes — each one already validated by real customer/forum language</li>
+<li>Mechanism headlines directly present Sideo's unique claims — use these for retargeting and product-aware audiences</li>
+<li>Fear headlines should be used carefully — they create urgency but must always be followed by the solution (never leave on fear alone)</li>
+<li>Curiosity headlines are strongest as first-line hooks in carousel and video formats — they stop the scroll without revealing the answer</li>
+</ul>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 5: RAW RESEARCH QUOTES                -->
+<!-- ============================================ -->
+
+<h2 id="s5">Section 5: Appendix — Raw Research Quotes</h2>
+
+<div class="simple-explanation">
+These are real, verbatim quotes from actual customers, forum members, and review sites. They are the raw material that feeds every angle card and headline in this document. Real customer language converts better than marketing language because it sounds like what the prospect is already thinking. [EN] marks English-language sources used as pattern templates for Norwegian ad copy.
+</div>
+
+<details>
+<summary>Forum & Reddit Quotes (r/norge, r/smallbusiness, diskusjon.no)</summary>
+<div class="inner">
+<blockquote>"En helt enkel nettside. Ikkeno fancy greier... jeg har rett og slett ikke tid eller kompetanse." — r/norge (gründer thread)</blockquote>
+<blockquote>"Til å være 2024 er det overraskende vanskelig å lage en enkel hjemmeside." — r/norge</blockquote>
+<blockquote>"4000 kr i mnd for en enkel nettside er ganske ekstremt." — r/norge</blockquote>
+<blockquote>"Det er så mange av disse hjemmesidefirmaer, som ikke selger noe annet enn generiske templates til overpris... de dyktige og velrenommerte firmaer skyr telefonsalg som pesten." — r/norge</blockquote>
+<blockquote>"Alle disse nettsidebyggerne som folk refererer til her krever litt kompetanse." — r/norge</blockquote>
+<blockquote>"Den vanskeligste biten for noen uten peiling er å overføre domene / sette det opp så det funker." — r/norge</blockquote>
+<blockquote>"Faren min har spurt om hjelp til å lage en enkel hjemmeside... Jo enklere jo bedre for da trenger jeg ikke å hjelpe han hver eneste gang." — diskusjon.no</blockquote>
+<blockquote>"Om jeg er på nettsiden til et spesifikt firma så har jeg som regel googlet meg frem til en lokal bedrift for noe jeg trenger, f.eks. rørlegger, elektriker eller husvask." — r/norge</blockquote>
+<blockquote>[EN] "Even with DIY web builders like Wix, Squarespace etc, the overall completion rate is only around 10%." — r/smallbusiness</blockquote>
+<blockquote>[EN] "Then they Google you. And... nothing. That's where interest quietly dies." — The Free Website Guys ad (136-day runner)</blockquote>
+<blockquote>[EN] "If they don't have a website (or have a terrible one), I simply put them in my NOPE pile." — consumer, r/smallbusiness</blockquote>
+<blockquote>[EN] "A simple one pager that's put together well goes a lot further than most people think." — r/smallbusiness</blockquote>
+<blockquote>[EN] "Clients don't want to fuck around with their website. The roofers and cafe owners you're looking for? They're busy." — r/smallbusiness</blockquote>
+<blockquote>[EN] "Social media is powerful, but it's rented space, not your home." — r/smallbusiness</blockquote>
+<blockquote>[EN] "The people who made their own simple cheap website or hired someone for $300 got way more customers while the person who spent thousands... made them fail." — r/smallbusiness</blockquote>
+<blockquote>[EN] "I have a great website that I think adds legitimacy to any trades person. It separates you from the guy doing it out of the back of his car." — r/electricians</blockquote>
+</div>
+</details>
+
+<details>
+<summary>Customer Reviews — Product & Competitor (Trustpilot, one.com, Hjemmesidehuset)</summary>
+<div class="inner">
+<blockquote>"Jeg har vært kunde hos Hjemmesidehuset i omtrent 10 år... Nettsiden jeg har betalt for gjennom hele perioden har i svært liten grad blitt oppdatert eller fornyet... standardiserte maler med minimal individuell tilpasning." — Trustpilot (Hjemmesidehuset)</blockquote>
+<blockquote>"Samlet sett opplever jeg at tjenesten ikke har stått i forhold til det som er betalt over tid." — Trustpilot (Hjemmesidehuset)</blockquote>
+<blockquote>"Jeg ringte for å si opp abonnementet og fikk beskjed om å sende e-post. Den ble sendt, men litt for sent i forhold til fristen, og da fikk jeg beskjed om at jeg måtte betale fullt for neste år... null fleksibilitet eller vilje til å finne en løsning." — Trustpilot (Hjemmesidehuset, 1 star)</blockquote>
+<blockquote>"Jeg har betalt tusenvis av kroner over flere år på sider jeg ikke bruker." — Trustpilot (one.com)</blockquote>
+<blockquote>"I praksis er jeg låst inne i et system jeg ikke får brukt, uten mulighet til å opprette ny bruker, flytte domenet tilbake eller gjøre noen som helst endringer." — Trustpilot (one.com)</blockquote>
+<blockquote>"Jeg har avsluttet denne tjenesten før jeg begynte å bruke den, har sagt den opp... for ett år siden. Allikevel blir jeg trukket automatisk 1200,- dårlige greier." — Trustpilot (123hjemmeside)</blockquote>
+<blockquote>"Denne funksjonaliteten [SoMe-kobling] har ikke fungert over flere år." — Trustpilot (Hjemmesidehuset)</blockquote>
+<blockquote>"Prosessen gikk utrolig raskt fra bestilling til siden var live... supergøy å endre og justere ting uten å måtte kunne noe teknisk." — nettside.ai review (5 stars)</blockquote>
+<blockquote>"Her fikk jeg chat.hjelp og det hele tok kanskje 5 minutter så var domenenavn byttet." — Trustpilot (Uniweb)</blockquote>
+<blockquote>"Det var en utrolig enkel prosess og Hilde var der fra start til slutt." — Trustpilot (Uniweb)</blockquote>
+<blockquote>"Opplevelsen av å bli hørt og får rask kyndig hjelp, selv med banale småting, er veldig god og betryggende." — Trustpilot (Uniweb)</blockquote>
+<blockquote>"Om webdesigneren din har kjøpt domenet ditt i sitt navn, så er det i utgangspunktet hun/han som sitter på de juridiske rettighetene til domenet." — wpskolen.no</blockquote>
+</div>
+</details>
+
+<details>
+<summary>Competitor Ad Copy — Live Meta Library Sweep (July 2026)</summary>
+<div class="inner">
+<blockquote>"Hver bedrift er unik, det bør nettsiden din også være." — ONTO AS (8 months running)</blockquote>
+<blockquote>"Sniktitt på din fremtidige hjemmeside 👀" — Webaas (5.5 months running)</blockquote>
+<blockquote>"Trenger du en ny nettside? Vi lager profesjonelle, mobilvennlige nettsider til kun 4 990,-" — EnkelSide.no (2.5 months)</blockquote>
+<blockquote>"Ferdig nettside fra 590 kr i mnd. Enkelt og klar til bruk!" — Uniweb (active since June 2026)</blockquote>
+<blockquote>"Nettsiden din skal gjøre mer enn å se bra ut. Den skal bli funnet, og levere." — Sorentio AS (7 weeks)</blockquote>
+<blockquote>"Hvis alle i bransjen ser like ut digitalt, hvordan skal man skille seg ut og bli valgt?" — INCREO (video, 9 sec)</blockquote>
+<blockquote>"☀️ SOMMERTILBUD, 50 % RABATT! ... fra kun 249 kr/mnd (før 499 kr)" — Webaro (discount, July 2026)</blockquote>
+<blockquote>"Jeg tar inn 3 pilotkunder... Fastpris 14 900 kr (ord. 31 900)" — Vivr (scarcity angle, July 2026)</blockquote>
+<blockquote>"Vil du ha en høstklar nettside? Da starter den nå, ikke i september." — Wud (urgency, July 2026)</blockquote>
+<blockquote>[EN] "Free website + apply-framing (application, not purchase)" — The Free Website Guys (298-day runner, 8x duplicates)</blockquote>
+<blockquote>[DK] "...behøver ikke koste en bondegård" — Danish competitor (261-day runner, price-avdramatisering)</blockquote>
+<blockquote>[NO] "Kjenner du til 3-sekunders regelen for nettsider?" — Cure design (150-day runner)</blockquote>
+<blockquote>[Nordisk] "Du mister ikke kunder fordi du er dårlig" — Nordisk reframe ad (117-day runner)</blockquote>
+</div>
+</details>
+
+<details>
+<summary>Consumer Behavior & Industry Analysis</summary>
+<div class="inner">
+<blockquote>"Anbefaler du velger et .no domene da det gir et lite ekstra hint om seriøsitet." — Kvinneguiden</blockquote>
+<blockquote>"Er en superkløne på pc, så det må være enkelt." — Kvinneguiden</blockquote>
+<blockquote>"Uansett (sikkert mange teite) spørsmål fra en nybegynner." — Trustpilot (Uniweb customer)</blockquote>
+<blockquote>"I ukevis etterpå så går man rundt med en sånn klump i magen og føler seg ordentlig rundlurt." — NRK (business owner about telephone sales)</blockquote>
+<blockquote>"Jeg hadde lagt på uten å si no, før første setning var ferdig." — r/norge (about telefonselgere)</blockquote>
+<blockquote>[EN] "Once you sign up and they finish your website, you never hear from them again." — Townsquare, BBB</blockquote>
+<blockquote>[EN] "You get maybe 10 minutes of attention a month." — r/smallbusiness</blockquote>
+<blockquote>[EN] "And it's making my phone ring. All in less than 30 days." — Footbridge customer</blockquote>
+<blockquote>[EN] "We get leads in weekly now." — r/smallbusiness</blockquote>
+<blockquote>[EN] "It's also much easier to swallow a small, continuing costs than a large, upfront one." — r/smallbusiness</blockquote>
+<blockquote>[EN] "SEO is mainly a scam." — prevalent sentiment in target audience</blockquote>
+<blockquote>"Strukturell misconception: bedrifter har IKKE angrerett som forbrukere, og B2B er unntatt bindingstaket i digitalytelsesloven." — Research analysis note</blockquote>
+</div>
+</details>
+
+<div class="kta">
+<h4>Key Takeaways — Raw Research</h4>
+<ul>
+<li>Norwegian-language quotes are strongest for ad copy because they use the exact words the target audience uses — "superkløne," "rundlurt," "binding," "klump i magen"</li>
+<li>English-language quotes (marked [EN]) serve as PATTERNS — the emotional structure transfers to Norwegian, but the actual ad copy must be written in Norwegian</li>
+<li>Competitor ad copy analysis reveals that 56% of all 114 cataloged ads use Profit/Problem angles, 21% Social Proof, and only 6% Education/Tips — the education lane is almost empty</li>
+<li>The longest-running ads (150-298 days) consistently use either question hooks, pain narratives, or one-line reframes — not price claims or product descriptions</li>
+<li>Sources span Trustpilot, Reddit (r/norge, r/smallbusiness, r/electricians), diskusjon.no, Kvinneguiden, NRK, BBB, wpskolen.no — all publicly accessible, all verifiable</li>
+</ul>
+</div>
+
+<!-- SOURCES -->
+<div class="sources">
+<h3>Research Sources</h3>
+<ul>
+<li>Sideo Ad Research v2 (2026-07-17) — Full research document: customer research, competitor teardown, avatars, offer brief, necessary beliefs</li>
+<li>Customer Research v2 — 230+ verbatim quotes from Trustpilot (Hjemmesidehuset, one.com, Uniweb, 123hjemmeside), Reddit (r/norge, r/smallbusiness, r/electricians), diskusjon.no, Kvinneguiden</li>
+<li>Competitor Teardown — Live Meta Ad Library sweep (Norway, active ads, July 2026) + Airtable intel (47 agencies, 114 ads, 5 markets)</li>
+<li>Avatar Sheet — Morten (44), Camilla (37), Anders (51) buyer profiles with soundbites, triggers, format preferences</li>
+<li>Offer Brief — "Ferdig Først" mechanism, guarantee stack (6 layers), price anchors, CTA rules</li>
+<li>Necessary Beliefs Framework — 6 beliefs the customer must hold before purchasing, with funnel placement</li>
+<li>DRIVE Strategy Document (Phase 2) — ICP profiles (6 total), Schwartz sophistication map, LF8 trigger table, reframe chains, persuasion stack</li>
+<li>Brand Intelligence Report (Phase 1) — Brand overview, competitive landscape, market intelligence, ad intelligence</li>
+<li>NRK — Reporting on telefonselger practices in Norway (referenced in customer research)</li>
+<li>wpskolen.no — Domain ownership legal analysis (Norwegian web industry)</li>
+</ul>
+</div>
+
+</div>

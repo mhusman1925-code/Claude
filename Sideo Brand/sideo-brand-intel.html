@@ -1,0 +1,1041 @@
+<title>Sideo — Brand Intelligence Report</title>
+<style>
+:root {
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+  --callout: #F0EDE7;
+  --text: #2C2C2C;
+  --text-secondary: #5F6368;
+  --accent: #C4873B;
+  --accent-light: rgba(196,135,59,0.12);
+  --kta-bg: #1A3A2A;
+  --kta-text: #F0EDE7;
+  --kta-heading: #C4873B;
+  --border: rgba(0,0,0,0.08);
+  --tag-green: #2D7A4F;
+  --tag-blue: #3B6FA0;
+  --tag-yellow: #A68B2D;
+  --tag-red: #B44D3B;
+  --tag-purple: #7B5EA7;
+  --tag-green-bg: rgba(45,122,79,0.1);
+  --tag-blue-bg: rgba(59,111,160,0.1);
+  --tag-yellow-bg: rgba(166,139,45,0.1);
+  --tag-red-bg: rgba(180,77,59,0.1);
+  --tag-purple-bg: rgba(123,94,167,0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618;
+    --surface: #1E1E22;
+    --callout: #242428;
+    --text: #E4E2DC;
+    --text-secondary: #9A9DA2;
+    --accent: #D9A04E;
+    --accent-light: rgba(217,160,78,0.14);
+    --kta-bg: #0E261A;
+    --kta-text: #E4E2DC;
+    --kta-heading: #D9A04E;
+    --border: rgba(255,255,255,0.08);
+    --tag-green-bg: rgba(45,122,79,0.18);
+    --tag-blue-bg: rgba(59,111,160,0.18);
+    --tag-yellow-bg: rgba(166,139,45,0.18);
+    --tag-red-bg: rgba(180,77,59,0.18);
+    --tag-purple-bg: rgba(123,94,167,0.18);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161618;
+  --surface: #1E1E22;
+  --callout: #242428;
+  --text: #E4E2DC;
+  --text-secondary: #9A9DA2;
+  --accent: #D9A04E;
+  --accent-light: rgba(217,160,78,0.14);
+  --kta-bg: #0E261A;
+  --kta-text: #E4E2DC;
+  --kta-heading: #D9A04E;
+  --border: rgba(255,255,255,0.08);
+  --tag-green-bg: rgba(45,122,79,0.18);
+  --tag-blue-bg: rgba(59,111,160,0.18);
+  --tag-yellow-bg: rgba(166,139,45,0.18);
+  --tag-red-bg: rgba(180,77,59,0.18);
+  --tag-purple-bg: rgba(123,94,167,0.18);
+}
+:root[data-theme="light"] {
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+  --callout: #F0EDE7;
+  --text: #2C2C2C;
+  --text-secondary: #5F6368;
+  --accent: #C4873B;
+  --accent-light: rgba(196,135,59,0.12);
+  --kta-bg: #1A3A2A;
+  --kta-text: #F0EDE7;
+  --kta-heading: #C4873B;
+  --border: rgba(0,0,0,0.08);
+  --tag-green-bg: rgba(45,122,79,0.1);
+  --tag-blue-bg: rgba(59,111,160,0.1);
+  --tag-yellow-bg: rgba(166,139,45,0.1);
+  --tag-red-bg: rgba(180,77,59,0.1);
+  --tag-purple-bg: rgba(123,94,167,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+}
+.wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; text-wrap: balance; }
+h1 { font-size: 2.4rem; line-height: 1.2; margin: 0 0 0.3em; letter-spacing: -0.02em; }
+h2 { font-size: 1.65rem; line-height: 1.3; margin: 2.8em 0 0.6em; padding-bottom: 0.4em; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 0.5em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.header {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+.header .eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.header .subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0.6em 0 0;
+  max-width: 640px;
+}
+.header .meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.header .meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Simple Explanation box */
+.simple-box {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 6px 6px 0;
+}
+.simple-box p {
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* KTA box */
+.kta {
+  background: var(--kta-bg);
+  color: var(--kta-text);
+  padding: 24px 28px;
+  border-radius: 8px;
+  margin: 24px 0;
+}
+.kta h4 {
+  font-family: Georgia, serif;
+  color: var(--kta-heading);
+  margin: 0 0 12px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kta ul { margin: 0; padding-left: 18px; }
+.kta li { margin-bottom: 6px; font-size: 0.95rem; line-height: 1.5; }
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-card .num {
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  display: block;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+thead th {
+  background: var(--callout);
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--accent);
+}
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:hover { background: var(--accent-light); }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tag-green { background: var(--tag-green-bg); color: var(--tag-green); }
+.tag-blue { background: var(--tag-blue-bg); color: var(--tag-blue); }
+.tag-yellow { background: var(--tag-yellow-bg); color: var(--tag-yellow); }
+.tag-red { background: var(--tag-red-bg); color: var(--tag-red); }
+.tag-purple { background: var(--tag-purple-bg); color: var(--tag-purple); }
+
+/* Blockquotes */
+blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 16px 0;
+  padding: 8px 20px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+blockquote cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.82rem;
+  margin-top: 6px;
+  color: var(--accent);
+}
+
+/* Details */
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 12px 0;
+  padding: 0;
+}
+details summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+details summary:hover { background: var(--accent-light); }
+details[open] summary { border-bottom: 1px solid var(--border); }
+details .inner { padding: 18px; }
+
+/* TOC */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 32px 0;
+}
+.toc h3 { margin: 0 0 14px; font-size: 1rem; }
+.toc ol { margin: 0; padding-left: 20px; }
+.toc li { margin-bottom: 6px; font-size: 0.92rem; }
+.toc a { color: var(--text); font-weight: 500; }
+.toc a:hover { color: var(--accent); }
+
+.section { margin-bottom: 48px; }
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  margin-top: 48px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.35rem; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .header { padding: 36px 0 28px; }
+}
+</style>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="eyebrow">Brand Intelligence Report</div>
+  <h1>Sideo</h1>
+  <p class="subtitle">Complete brand, product, market, and competitive analysis for Norway's "Finished First" website service — the only Norwegian provider that builds your entire site before you pay.</p>
+  <div class="meta">
+    <span>Category: SaaS / Website Services</span>
+    <span>Market: Norway (SMB)</span>
+    <span>Date: July 2026</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#exec">Executive Summary</a></li>
+    <li><a href="#brand">Brand Overview</a></li>
+    <li><a href="#product">Product &amp; Service Deep-Dive</a></li>
+    <li><a href="#offer">Offer Architecture</a></li>
+    <li><a href="#competitors">Competitor Landscape</a></li>
+    <li><a href="#market">Market Intelligence</a></li>
+    <li><a href="#voice">Customer Voice</a></li>
+    <li><a href="#ads">Ad Intelligence</a></li>
+    <li><a href="#gaps">Strategic Gaps &amp; Opportunities</a></li>
+    <li><a href="#sources">Research Sources</a></li>
+  </ol>
+</nav>
+
+<!-- 1. EXECUTIVE SUMMARY -->
+<div class="section" id="exec">
+  <h2>1. Executive Summary</h2>
+  <div class="simple-box">
+    <p>This section gives you the complete picture in 60 seconds. If you read nothing else, read this — it tells you what Sideo is, what makes it different, and where the biggest opportunities lie.</p>
+  </div>
+
+  <p><strong>Sideo</strong> (sideo.no, advertising as "Hjemklart" on Meta) is a Norwegian website-as-a-service provider targeting small businesses — tradespeople, salon owners, local service providers — who need a professional web presence but lack the time, skill, or trust to get one.</p>
+
+  <p>The core promise is radical in its simplicity: <strong>"We build your entire website. You see it finished. Then you decide."</strong> At 700 kr/month (8,400 kr/year) with zero upfront cost, no binding contracts, and the domain registered in the customer's name from day one, Sideo attacks every pain point that has made Norwegian SMB owners skeptical of website vendors.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="num">700</span>
+      <span class="label">kr/month, all-in</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">24h</span>
+      <span class="label">Finished site delivered</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">0 kr</span>
+      <span class="label">Upfront cost</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">0</span>
+      <span class="label">Binding or lock-in</span>
+    </div>
+  </div>
+
+  <p>The Norwegian SMB website market (est. 334,000 active firms, ~27% without websites) is dominated by two extremes: expensive agencies (40,000+ kr upfront) and DIY platforms (Wix, one.com) that have ~10% completion rates. The middle ground — affordable, done-for-you, transparent — is wide open.</p>
+
+  <p>Sideo's biggest competitor, Hjemmesidehuset/Idium (historically ~900 Meta ads), has gone dark on Meta as of July 2026. The field is populated by small, fresh entrants. Uniweb launched at 590 kr/month in June 2026, undercutting Sideo's price but without the "finished first" mechanism. At least 4 competitors now offer "free drafts" — making that claim commoditized. Sideo's claim must be <strong>FINISHED site</strong>, not draft.</p>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li><strong>Unique mechanism:</strong> Only Norwegian provider delivering a finished website before payment. Competitors sell drafts, meetings, or DIY tools.</li>
+      <li><strong>Market window:</strong> The historically dominant Meta advertiser (Hjemmesidehuset) is offline. The field is small, fresh, and none own "finished before you pay."</li>
+      <li><strong>Price advantage:</strong> At 8,400 kr/year all-in, Sideo costs 70-85% less than agencies and undercuts "cheap" subscription competitors on honest total-cost comparison.</li>
+      <li><strong>Critical gap:</strong> Zero named Norwegian reference customers and zero third-party reviews (Trustpilot, Google). This blocks social proof angles and is the #1 research gap.</li>
+      <li><strong>Dominant buyer emotion:</strong> Skepticism, not excitement. Every ad must answer "What's the catch?" and "What happens when I stop paying?" before the CTA.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 2. BRAND OVERVIEW -->
+<div class="section" id="brand">
+  <h2>2. Brand Overview</h2>
+  <div class="simple-box">
+    <p>This section is the identity card — who Sideo is, how they present themselves, and what they stand for. Understanding the brand's DNA tells you what creative directions are on-brand and which would break character.</p>
+  </div>
+
+  <h3>What Sideo Sells</h3>
+  <p>Sideo sells <strong>done-for-you professional websites</strong> to Norwegian small businesses. Not a platform, not a builder, not a template — a finished product. The customer fills out a form, Sideo builds the site, and the customer sees the completed result before any payment.</p>
+
+  <h3>Core Promise</h3>
+  <p>The transformation Sideo sells is not "a website." It's the <strong>phone ringing</strong>. The customer's success metric is not design quality, page speed, or SEO rankings — it's whether customers can find them on Google and whether the phone rings more than it did before. Everything in the creative should ladder up to this single outcome.</p>
+
+  <h3>Brand Voice &amp; Positioning</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Sideo's Position</th></tr></thead>
+      <tbody>
+        <tr><td>Tone</td><td>Honest, direct, anti-corporate. "We build it, you see it, you decide." No marketing fluff.</td></tr>
+        <tr><td>Visual style</td><td>Native formats: post-it notes, handwritten, Notes-app screenshots, news callouts. Never polished/agency-feel.</td></tr>
+        <tr><td>Pricing stance</td><td>Radically transparent. Never discounts. Never inflated value anchors. Price is the price — this year and next year.</td></tr>
+        <tr><td>Trust mechanism</td><td>Total risk removal: see first, decide later, own everything, leave anytime.</td></tr>
+        <tr><td>Competitive stance</td><td>Never names competitors by name. Attacks the category's broken model, not specific brands.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Brand Rules (from internal guidelines)</h3>
+  <ul>
+    <li>Never use the Sideo logo in ads</li>
+    <li>Never use the founder's name (Albert) in ads</li>
+    <li>CTA is always "Fill out the form below" — never "Order now" or "Buy"</li>
+    <li>Every ad must answer: "What's the catch?" and "What happens if I stop paying?"</li>
+    <li>No discounts, no urgency tricks, no scarcity</li>
+    <li>Norwegian copy only — no English, no typos</li>
+  </ul>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li>Sideo's brand is built on <strong>radical transparency</strong> — the antithesis of the phone-selling, binding-contract website industry in Norway.</li>
+      <li>Creative formats should feel "ugly on purpose" — native, unpolished, the kind of thing a tradesperson would actually stop scrolling for.</li>
+      <li>The founder (Albert) stays invisible in marketing — the brand is the model, not a personality.</li>
+      <li>The CTA framework is soft-sell by design: "Fill out the form" removes purchase anxiety.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3. PRODUCT DEEP-DIVE -->
+<div class="section" id="product">
+  <h2>3. Product &amp; Service Deep-Dive</h2>
+  <div class="simple-box">
+    <p>This goes beyond "what they sell" into why the product works the way it does. The mechanism — the specific reason Sideo's approach produces better outcomes — is the raw material for every ad you'll ever write for them.</p>
+  </div>
+
+  <h3>The "Finished First" Mechanism</h3>
+  <p>Sideo's unique mechanism is a three-word concept: <strong>"Finished Before Payment."</strong> Here's how it works:</p>
+  <ol>
+    <li>Customer fills out a simple form (one question per page + disqualification question)</li>
+    <li>Sideo builds the <strong>entire finished website</strong> — not a draft, not a wireframe, not a sketch</li>
+    <li>Customer receives the completed site within 24 hours</li>
+    <li>Customer clicks around, reviews it, shows it to friends/spouse/employees</li>
+    <li>Customer decides: pay 700 kr/month, or walk away owing nothing</li>
+  </ol>
+
+  <p><strong>Why this mechanism is defensible:</strong> Competitors sell <em>drafts</em> (sketches), <em>meetings</em> (consultations), or <em>tools</em> (DIY platforms). Sideo is the only Norwegian actor that delivers the finished product before asking for money. The mechanism is also the answer to "What's the catch?" — "We can afford to build first because most people say yes when they see the finished site."</p>
+
+  <h3>Technical Stack</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Hosting</td><td>Vercel (IP: 76.76.21.21) — modern, fast, reliable CDN</td></tr>
+        <tr><td>Domain</td><td>Registered in the customer's name from day one — customer owns it outright</td></tr>
+        <tr><td>Lead pipeline</td><td>GHL (GoHighLevel) Nettside Pipe — lead form → qualification → build</td></tr>
+        <tr><td>Included</td><td>Domain, SSL, hosting, design, changes, support — all in the monthly fee</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What the Customer Actually Gets</h3>
+  <ul>
+    <li>A professional, mobile-responsive website</li>
+    <li>Domain in their own name (.no recommended for trust)</li>
+    <li>Ongoing hosting, maintenance, and technical support</li>
+    <li>Content changes included (no per-change fees)</li>
+    <li>Human support — response within 24 hours from a real Norwegian person</li>
+  </ul>
+
+  <h3>What Makes It Different from DIY</h3>
+  <p>The structural insight: DIY website builders (Wix, Squarespace, one.com) have an <strong>overall completion rate of only ~10%</strong>. Most small business owners start, get overwhelmed by technical decisions, and abandon. Sideo removes the entire "building" step. The customer's only job is to <em>look at the finished product and say yes or no</em>.</p>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li>The mechanism ("Finished Before Payment") is the single most important creative asset. Every angle should connect back to it.</li>
+      <li>Vercel hosting = fast, modern, reliable. This is a quality signal for anyone who understands web tech (rare in the target audience, but useful for SEO/trust).</li>
+      <li>Domain ownership is a genuine differentiator — most competitors register domains in their own name, creating vendor lock-in.</li>
+      <li>The 10% DIY completion rate is a powerful stat for ads targeting people considering Wix/Squarespace.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 4. OFFER ARCHITECTURE -->
+<div class="section" id="offer">
+  <h2>4. Offer Architecture</h2>
+  <div class="simple-box">
+    <p>The offer is everything the customer receives, how it's priced, what reduces their risk, and how the price is framed against alternatives. A strong offer makes the ad's job easier — a weak offer makes even perfect copy fail.</p>
+  </div>
+
+  <h3>Core Offer</h3>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="num">700 kr</span>
+      <span class="label">Per month</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">8,400 kr</span>
+      <span class="label">Per year (billed annually)</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">0 kr</span>
+      <span class="label">Setup fee</span>
+    </div>
+  </div>
+
+  <p><strong>What's included:</strong> Complete website build, domain registration in customer's name, hosting, SSL, ongoing maintenance, content changes, technical support — everything. One price, no add-ons, no surprises.</p>
+
+  <h3>Guarantee Stack (6 layers of risk removal)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Guarantee</th><th>What It Removes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>See the finished site before paying</td><td>Fear of paying for something unseen</td></tr>
+        <tr><td>2</td><td>No binding, no automatic renewal</td><td>Subscription trap / lock-in fear</td></tr>
+        <tr><td>3</td><td>Domain in your name from day one</td><td>Vendor hostage / platform lock-in</td></tr>
+        <tr><td>4</td><td>Human response within 24 hours</td><td>Abandonment after the sale</td></tr>
+        <tr><td>5</td><td>No price surprises (same price next year)</td><td>Renewal price inflation (one.com doubles)</td></tr>
+        <tr><td>6</td><td>100% satisfied or we delete it</td><td>Residual quality risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Price Anchoring (Honest Total-Cost Comparison)</h3>
+  <p>Sideo's price anchoring strategy is not inflated value anchors — it's <strong>honest math</strong> showing what alternatives actually cost in the first year:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Alternative</th><th>Year 1 True Cost</th><th>How It Breaks Down</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Traditional agency</strong></td><td>55,588 kr</td><td>40,000 kr setup + 1,299 kr/month maintenance</td></tr>
+        <tr><td><strong>"Cheap" fixed-price actor</strong></td><td>28,950 kr</td><td>9,990 kr setup + 590 kr/month hosting + 990 kr/month maintenance</td></tr>
+        <tr><td><strong>Fast-price agencies</strong></td><td>4,990–14,900 kr</td><td>One-time, but no ongoing support/changes</td></tr>
+        <tr><td style="color: var(--accent); font-weight: 700;">Sideo</td><td style="color: var(--accent); font-weight: 700;">8,400 kr</td><td style="font-weight: 600;">All included. Same price next year.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Difference vs. agency in year one: <strong>47,188 kr saved.</strong></p>
+
+  <h3>CTA Rules</h3>
+  <ul>
+    <li>CTA in ads: <strong>"Fill out the form below"</strong> — never "Buy now" or "Order"</li>
+    <li>Lead form: One question per page + one disqualification question</li>
+    <li>Leads route to GHL Nettside Pipe</li>
+  </ul>
+
+  <h3>Pricing Rules</h3>
+  <ul>
+    <li>Never discount — the price is the price</li>
+    <li>Never inflate value anchors (no "SSL worth 2,000 kr" padding)</li>
+    <li>Always show honest total-cost comparisons when competitors are referenced</li>
+  </ul>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li>The 6-layer guarantee stack is Sideo's most powerful conversion asset — it systematically removes every objection the market has.</li>
+      <li>The honest total-cost comparison (agency = 55,588 kr vs. Sideo = 8,400 kr) writes itself as ad copy.</li>
+      <li>The "never discount" rule protects long-term pricing integrity — don't break it in creative.</li>
+      <li>The soft CTA ("fill out the form") matches the buyer's dominant emotion: skepticism. Don't push harder than the audience is ready for.</li>
+      <li>Two separate offer tracks exist: the 700 kr/month Meta-ads track and a 14,900 kr outbound package. <strong>These must never be mixed in the same ad.</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5. COMPETITOR LANDSCAPE -->
+<div class="section" id="competitors">
+  <h2>5. Competitor Landscape</h2>
+  <div class="simple-box">
+    <p>Knowing who else is fighting for the same customer — and how they fight — tells you where the open space is. The best ads don't just sell Sideo; they make the alternative feel obviously worse without naming names.</p>
+  </div>
+
+  <h3>Competitive Overview (July 2026)</h3>
+  <p>The Norwegian SMB website market on Meta consists of <strong>47 cataloged agencies running 114 ads across 5 markets</strong>. The landscape has shifted dramatically: the historically dominant player (Hjemmesidehuset) is offline, and the field is populated by small, fresh entrants.</p>
+
+  <h3>Direct Competitors</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Competitor</th><th>Lead Angle</th><th>Price Visible?</th><th>Delivery</th><th>Risk Reversal</th><th>Meta Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hjemmesidehuset / Idium</strong></td>
+          <td>"Get visible and attract customers"</td>
+          <td>No (offer only)</td>
+          <td>~1 month</td>
+          <td>Partial (post-signing)</td>
+          <td><span class="tag tag-red">0 active ads</span></td>
+        </tr>
+        <tr>
+          <td><strong>Uniweb</strong></td>
+          <td>"Finished website from 590 kr/month"</td>
+          <td>Yes, but intro-traps</td>
+          <td>No (30 days on LP)</td>
+          <td>Free trial period</td>
+          <td><span class="tag tag-green">Active (Jun 2026)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Nettify</strong></td>
+          <td>"Free website / AI builder"</td>
+          <td>Yes (0/399/800)</td>
+          <td>Instant DIY</td>
+          <td>Free tier</td>
+          <td><span class="tag tag-red">0 active Meta ads</span></td>
+        </tr>
+        <tr>
+          <td><strong>one.com</strong></td>
+          <td>"Build your business with AI"</td>
+          <td>Partial, doubles at renewal</td>
+          <td>"A few minutes" (DIY)</td>
+          <td>Free trial</td>
+          <td><span class="tag tag-green">Active (generic)</span></td>
+        </tr>
+        <tr>
+          <td><strong>EnkelSide.no</strong></td>
+          <td>"New website for just 4,990 kr"</td>
+          <td>Yes</td>
+          <td>"Fast delivery" (48h on LP)</td>
+          <td>No</td>
+          <td><span class="tag tag-green">Active (Apr 2026)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Gratisutkast.no</strong></td>
+          <td>"Free draft within 24 hours"</td>
+          <td>No (end price hidden)</td>
+          <td>24h for DRAFT</td>
+          <td>Free draft</td>
+          <td><span class="tag tag-blue">Google player</span></td>
+        </tr>
+        <tr>
+          <td><strong>Nettsideforbedrift.no</strong></td>
+          <td>"See the result before you pay"</td>
+          <td>Partial (5,000 kr start)</td>
+          <td>Draft 24h, site ~1 week</td>
+          <td>See-before-you-pay, but no proof</td>
+          <td><span class="tag tag-yellow">Nearest model-clone</span></td>
+        </tr>
+        <tr>
+          <td><strong>Chillimedia [SE]</strong></td>
+          <td>"No risk. Just a great website!"</td>
+          <td>Yes (3,995 + 499 SEK/mo)</td>
+          <td>Vague</td>
+          <td>Full see-before-you-pay</td>
+          <td><span class="tag tag-purple">Swedish benchmark</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Indirect Competitors &amp; Alternatives</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Alternative</th><th>Why Customers Choose It</th><th>Why It Fails</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Wix / Squarespace (DIY)</strong></td><td>"I'll save money and do it myself"</td><td>~10% completion rate. Chained to a rotating subscription. No Google ranking.</td></tr>
+        <tr><td><strong>Nephew/son/friend</strong></td><td>"My daughter's friend knows computers"</td><td>Built once, never updated, breaks silently. Helper loses interest.</td></tr>
+        <tr><td><strong>Facebook page only</strong></td><td>"Everyone's on Facebook anyway"</td><td>Doesn't rank in Google. Customers who Google your business find nothing.</td></tr>
+        <tr><td><strong>Expensive agency</strong></td><td>"You get what you pay for"</td><td>40,000+ kr upfront. "Every $2,500 WordPress site ends up at around $7,000."</td></tr>
+        <tr><td><strong>SEO contracts</strong></td><td>"I need to rank first on Google"</td><td>"SEO is mainly a scam" — prevailing attitude in the target audience.</td></tr>
+        <tr><td><strong>Do nothing</strong></td><td>"Word of mouth works fine"</td><td>"If they don't have a website, I simply put them in my NOPE pile."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Competitive Position Map</h3>
+  <p><strong>No competitor holds more than two of Sideo's five claims simultaneously:</strong></p>
+  <ol>
+    <li>Finished site (not draft) before payment</li>
+    <li>See it before you pay</li>
+    <li>Transparent flat price</li>
+    <li>No binding / no auto-renewal</li>
+    <li>Domain in customer's name</li>
+  </ol>
+  <p>This five-claim stack is Sideo's moat. The creative must reinforce it relentlessly.</p>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li><strong>Hjemmesidehuset is dark on Meta</strong> — the biggest historical advertiser has zero active ads. This is a window of opportunity.</li>
+      <li><strong>Uniweb is the immediate price threat</strong> — active since June 2026 at 590 kr/month, directly undercutting Sideo. But Uniweb has intro-traps, quoted changes, and builds on their platform.</li>
+      <li><strong>"Free draft" is commoditized</strong> — at least 4 actors now offer it. Sideo's claim must be FINISHED site, not draft.</li>
+      <li><strong>Nettsideforbedrift.no is the nearest model-clone</strong> — see-before-pay positioning, but no proof and partial pricing. Monitor closely.</li>
+      <li><strong>No competitor owns the "domain in YOUR name" claim</strong> — this is uncontested territory.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 6. MARKET INTELLIGENCE -->
+<div class="section" id="market">
+  <h2>6. Market Intelligence</h2>
+  <div class="simple-box">
+    <p>The market context tells you how big the opportunity is, where it's growing, and what external forces shape buying behavior. Smart creative rides these forces rather than fighting them.</p>
+  </div>
+
+  <h3>Market Size &amp; Structure</h3>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="num">334K</span>
+      <span class="label">Active firms in Norway (2023)</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">~27%</span>
+      <span class="label">SMBs without a website (global avg)</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">98-99%</span>
+      <span class="label">Internet penetration (Norway)</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">18,097</span>
+      <span class="label">New enterprises Q1 2026</span>
+    </div>
+  </div>
+
+  <h3>Key Market Dynamics</h3>
+
+  <p><strong>1. The "Gratisutkast" (free draft) wave is commoditizing.</strong> In 2026, at least 4 actors (Gratisutkast.no, Nettsideforbedrift, Webaro, Hjemmesidehuset's legacy model) promise free drafts within 24 hours. When everyone offers a draft, a DRAFT is worthless. Sideo's "finished site" claim escalates the conversation.</p>
+
+  <p><strong>2. Binding contracts are the industry's open wound.</strong> Norwegian SMBs are NOT classified as consumers under the Digital Services Act (B2B exemption). This means subscription traps and renewal tricks that would be illegal for consumers are perfectly legal for businesses. The industry exploits this gap — and small business owners know it. Sideo positioning against binding is both ethical and strategic.</p>
+
+  <p><strong>3. The Meta ad field for Norwegian websites is small and fresh.</strong> July 2026: the field consists of small, new advertisers. No dominant player. Hjemmesidehuset/Idium (historically ~900 ads, the largest) has zero active Meta ads. The window for claiming category ownership on Meta is open NOW.</p>
+
+  <p><strong>4. Competitors almost exclusively target solution-aware and product-aware audiences</strong> ("Do you need a new website?"). Problem-aware and unaware segments are virtually untouched — and that's where the cheapest reach and biggest volume live.</p>
+
+  <h3>Seasonal Patterns</h3>
+  <p>Website purchase intent likely peaks in Q1 (New Year's resolutions / new business year) and late Q3 (fall planning, "get it done before the holidays"). Summer is typically slower but competitors like Wud are testing "autumn-ready" urgency angles in July.</p>
+
+  <h3>Regulatory Environment</h3>
+  <p>B2B website services in Norway are <strong>exempt from consumer protection laws</strong> that would restrict binding contracts and auto-renewal. This creates a structural misconception Sideo can exploit: small business owners <em>think</em> they're protected like consumers, but they're not. Sideo's "no binding" stance is both genuinely better and a powerful trust signal.</p>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li>The addressable market is massive: 334,000+ firms, with ~90,000 potentially without a website.</li>
+      <li>The "free draft" claim is dead as a differentiator — Sideo must always say "finished," never "draft."</li>
+      <li>Problem-aware and unaware audiences are virtually untouched by competitors = cheapest Meta reach.</li>
+      <li>The B2B regulatory gap is a storytelling asset: "You think you're protected. You're not. We protect you anyway."</li>
+      <li>The Hjemmesidehuset absence creates a once-in-a-cycle window to claim Meta category dominance.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 7. CUSTOMER VOICE -->
+<div class="section" id="voice">
+  <h2>7. Customer Voice</h2>
+  <div class="simple-box">
+    <p>The customer's own words — how they describe their problems, what they've tried, what they fear — are the most valuable raw material for ad copy. Great hooks come from forums and reviews, not brainstorming sessions.</p>
+  </div>
+
+  <h3>How the Target Audience Talks About Themselves</h3>
+  <blockquote>"I'm a total klutz on the computer, so it has to be simple."<cite>— Kvinneguiden</cite></blockquote>
+  <blockquote>"I don't know anything about this stuff."<cite>— Uniweb customer, Trustpilot</cite></blockquote>
+  <blockquote>"A completely simple website. Not fancy stuff… I just don't have the time or the skills."<cite>— r/norge</cite></blockquote>
+  <blockquote>"No matter how many stupid questions from a beginner…"<cite>— Uniweb, Trustpilot</cite></blockquote>
+  <blockquote>"By 2024 it's surprisingly difficult to make a simple homepage."<cite>— r/norge</cite></blockquote>
+
+  <p>They see themselves as "amateurs" and "beginners," are afraid of looking stupid, and the dominant emotion at the moment of purchase is <strong>NOT excitement but skepticism</strong> — they're trying to avoid a bad decision, not shopping for a website.</p>
+
+  <h3>Top 10 Pains (Ranked, with Verbatim Quotes)</h3>
+
+  <details>
+    <summary>1. Locked in and lost money (binding, post-billing, aftercharging)</summary>
+    <div class="inner">
+      <blockquote>"I called to cancel the subscription and was told to send an email. It was sent, but a bit late… and I was told I had to pay in full for next year… zero flexibility."<cite>— Hjemmesidehuset, Trustpilot, 1 star</cite></blockquote>
+      <blockquote>"I have paid thousands of kroner over several years on pages I don't use."<cite>— one.com, Trustpilot</cite></blockquote>
+      <blockquote>"I cancelled this service before I started using it. A year ago. Still being automatically charged 1,200 kr."<cite>— 123hjemmeside, Trustpilot</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>2. Paid for years, got a template that never changed</summary>
+    <div class="inner">
+      <blockquote>"I've been a customer at Hjemmesidehuset for about 10 years… The website I've paid for throughout that period has barely been updated or refreshed… standardized templates with minimal individual customization."<cite>— Trustpilot</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>3. Abandoned after the sale</summary>
+    <div class="inner">
+      <blockquote>"Once you sign up and they finish your website, you never hear from them again."<cite>— Townsquare, BBB [EN]</cite></blockquote>
+      <blockquote>"You get maybe 10 minutes of attention a month."<cite>— r/smallbusiness [EN]</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>4. Website exists but generates zero inquiries</summary>
+    <div class="inner">
+      <blockquote>"Our website isn't catching prospective clients and we've had no leads from it in over a year. The Kicker: I really like the design."<cite>— r/smallbusiness [EN]</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>5. DIY hell (never finished)</summary>
+    <div class="inner">
+      <blockquote>"I don't understand how I'm supposed to add images to the page I'm writing… I just want to delete everything and quit."<cite>— 123hjemmeside, Trustpilot</cite></blockquote>
+      <blockquote>"Even with DIY web builders like Wix, Squarespace etc, the overall completion rate is only around 10%."<cite>— r/smallbusiness [EN]</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>6. Held hostage (vendor owns the domain/platform)</summary>
+    <div class="inner">
+      <blockquote>"In practice I'm locked inside a system I can't break, without the option to create a new one, move the domain back, or make any changes."<cite>— one.com, Trustpilot</cite></blockquote>
+      <blockquote>"If your web designer bought your domain in their name, then it's they who hold the legal rights to the domain."<cite>— wpskolen.no</cite></blockquote>
+      <blockquote>"It was a fight to keep my domain hosted on my end."<cite>— Townsquare, BBB [EN]</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>7. Phone seller trauma / scam fatigue</summary>
+    <div class="inner">
+      <blockquote>"I feel uneasy afterwards — walking around with a knot in my stomach."<cite>— NRK, business owner on phone sales</cite></blockquote>
+      <blockquote>"I'd had it before I even said yes, they had put it on without asking."<cite>— r/norge</cite></blockquote>
+      <blockquote>"There are so many of these website firms that sell nothing but generic templates… the skilled and reputable firms avoid phone sales like the plague."<cite>— r/norge</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>8. Overwhelmed, can't evaluate quality</summary>
+    <div class="inner">
+      <blockquote>"When you're relatively new to web development and hosting, many things quickly feel both technical and a bit overwhelming."<cite>— one.com, Trustpilot</cite></blockquote>
+      <blockquote>"The SEO is a complete minefield to me."<cite>— r/smallbusiness [EN]</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>9. Paid expensive and still lost</summary>
+    <div class="inner">
+      <blockquote>"4,000 kr per month for a simple website is pretty extreme."<cite>— r/norge</cite></blockquote>
+      <blockquote>"The people who made their own simple cheap website or hired someone for $300 got way more customers while the person who spent thousands… made them fail."<cite>— r/smallbusiness [EN]</cite></blockquote>
+    </div>
+  </details>
+
+  <details>
+    <summary>10. Changes take forever or get billed separately</summary>
+    <div class="inner">
+      <blockquote>"This functionality [SoMe integration] hasn't worked for several years."<cite>— Hjemmesidehuset, Trustpilot</cite></blockquote>
+      <blockquote>"When you changed something in one place… unwanted changes happened elsewhere."<cite>— about Wix, diskusjon.no</cite></blockquote>
+    </div>
+  </details>
+
+  <h3>Top 10 Desires</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Desire</th><th>Verbatim Signal</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>The phone rings (leads)</strong></td><td>"And it's making my phone ring. All in less than 30 days." (Footbridge) / "We get leads in weekly now." (r/smallbusiness)</td></tr>
+        <tr><td>2</td><td><strong>Show up on Google</strong></td><td>"If I'm on the website of a specific firm, I've usually been googled there." (r/norge)</td></tr>
+        <tr><td>3</td><td><strong>Look professional / pass the trust check</strong></td><td>"A great website adds legitimacy to any trades person. It separates you from the guy doing it out of the back of his car." (r/electricians)</td></tr>
+        <tr><td>4</td><td><strong>Mental relief (don't think about it)</strong></td><td>"It's nice to not have to keep up with it all the time." (Footbridge) / "Clients don't want to f*** around with their website." (r/smallbusiness)</td></tr>
+        <tr><td>5</td><td><strong>Fast, no technical skills needed</strong></td><td>"The process was incredibly fast from order to the site being live… super easy to change and adjust things without needing any technical skill." (nettside.ai, 5 stars)</td></tr>
+        <tr><td>6</td><td><strong>A real human who responds</strong></td><td>"It says a lot about meeting patient, helpful customer service people who are genuinely helpful." (one.com, Trustpilot)</td></tr>
+        <tr><td>7</td><td><strong>Small predictable cost</strong></td><td>"It's also much easier to swallow a small, continuing cost than a large, upfront one." (r/smallbusiness)</td></tr>
+        <tr><td>8</td><td><strong>Own their digital identity</strong></td><td>"Social media is powerful, but it's rented space, not your home." (r/smallbusiness)</td></tr>
+        <tr><td>9</td><td><strong>See before deciding</strong></td><td>"We believe so much in what we do that we build you a website… and you only pay if you want it." (Chillimedia.se)</td></tr>
+        <tr><td>10</td><td><strong>A simple site that just works</strong></td><td>"It doesn't need to be complex or hundreds of pages. A simple one pager goes a lot further than most people think." (r/smallbusiness)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li><strong>Pain #1 (locked in/lost money) and Pain #6 (held hostage)</strong> are the most emotionally charged — and Sideo's guarantee stack addresses both directly.</li>
+      <li><strong>Desire #1 (phone rings)</strong> is the customer's real success metric, not "a beautiful website." All creative should ladder to phone calls / customer inquiries.</li>
+      <li>The audience speaks in <strong>plain, frustrated, non-technical language</strong>. Ad copy must match this register — no marketing jargon.</li>
+      <li>The verbatim quotes above are <strong>direct hook raw material</strong>. The best hooks come from these exact phrases.</li>
+      <li>The dominant purchase emotion is <strong>skepticism/fear of being scammed</strong>, not aspiration. Trust beats inspiration in this market.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 8. AD INTELLIGENCE -->
+<div class="section" id="ads">
+  <h2>8. Ad Intelligence</h2>
+  <div class="simple-box">
+    <p>This section maps what's actually running in paid media right now — which ads have been running longest (likely winners), what hooks and formats dominate, and where the gaps are that Sideo can exploit.</p>
+  </div>
+
+  <h3>Live Meta Ad Sweep (Norway, July 2026)</h3>
+  <p>Across all Norwegian website service advertisers on Meta, <strong>114 ads cataloged from 47 agencies across 5 markets.</strong></p>
+
+  <h3>Proven Ads (Longest Running = Proven Profitable)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Advertiser</th><th>Runtime</th><th>Hook / Angle</th></tr></thead>
+      <tbody>
+        <tr><td>The Free Website Guys [US]</td><td>298 days (x8 duplicates)</td><td>"Free website" + apply-framing (application, not purchase)</td></tr>
+        <tr><td>The Free Website Guys [US]</td><td>136 days (x3)</td><td>"Then they Google you. And… nothing. That's where interest quietly dies."</td></tr>
+        <tr><td>Cure design- og digitalbyrå [NO]</td><td>150 days</td><td>"Do you know the 3-second rule for websites?" (question hook)</td></tr>
+        <tr><td>"…it doesn't need to cost a fortune" [DK]</td><td>261 days</td><td>Price de-dramatization, one line</td></tr>
+        <tr><td>"You don't lose customers because you're bad" [Nordisk]</td><td>117 days</td><td>Reframe of loss, one line</td></tr>
+        <tr><td>Lukas from Aluva [DK]</td><td>63 days</td><td>Founder on camera: "We look at 3 things: Do people trust you? Do they understand what you offer? Does the page load fast enough?"</td></tr>
+        <tr><td>SnowVolt [NO]</td><td>56 days</td><td>"Free website for your business!" (risk reversal, long body text)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Hook Pattern Categories</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th><th>Dominance Among Long-Runners</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Question hooks</strong></td><td>"Need a new website?", "Know the 3-second rule?", "What do they find?"</td><td><span class="tag tag-green">HIGH</span> — winner category, 150+ day runners</td></tr>
+        <tr><td><strong>Price claims</strong></td><td>"Just 4,990 kr", "from 590 kr/month", "from 9,900 kr"</td><td><span class="tag tag-yellow">GROWING</span> — 3 new actors in 3 months</td></tr>
+        <tr><td><strong>Pain narratives</strong></td><td>"Then they Google you. And… nothing"</td><td><span class="tag tag-green">HIGH</span> — TFWG at 136 days</td></tr>
+        <tr><td><strong>One-line reframes</strong></td><td>"You don't lose customers because you're bad"</td><td><span class="tag tag-green">HIGH</span> — 117-261 day runners</td></tr>
+        <tr><td><strong>Founder-voice / callout</strong></td><td>Vivr "I'm taking 3 pilot customers", Lukas from Aluva</td><td><span class="tag tag-blue">MEDIUM</span> — high trust but shorter runs</td></tr>
+        <tr><td><strong>Discount / urgency</strong></td><td>Webaro "50% SUMMER SALE!", Wud "autumn-ready"</td><td><span class="tag tag-red">NEW / UNPROVEN</span> — breaks Sideo's no-discount rule</td></tr>
+        <tr><td><strong>Generic quality</strong></td><td>"The website your business deserves", "unique business"</td><td><span class="tag tag-yellow">LONG-LIVED (ONTO 8 mo) but low signal</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Angle Distribution Across 114 Competitor Ads</h3>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="num">56%</span>
+      <span class="label">Profit / Problem</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">21%</span>
+      <span class="label">Social Proof</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">9%</span>
+      <span class="label">Pain-to-Transformation</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">6%</span>
+      <span class="label">Tips / Education</span>
+    </div>
+  </div>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li><strong>Question hooks and pain narratives</strong> are the proven winners — longest-running ads across all markets use these formats.</li>
+      <li><strong>The Free Website Guys (US) is the global benchmark</strong> — 298-day runner with "free website" framing. Sideo's "Finished First" model mirrors this but with an explicit Norwegian positioning.</li>
+      <li><strong>"Then they Google you. And… nothing"</strong> is a validated 136-day pain narrative — Sideo has already tested a Google-fear variant at 98 kr CPL.</li>
+      <li><strong>Almost no one targets problem-aware or unaware audiences.</strong> Competitors universally shout "Need a new website?" at solution-aware buyers. The cheap, uncontested audience is one layer deeper.</li>
+      <li><strong>Price claims are growing fast</strong> — 3 new price-leading actors in 3 months. The commoditization of "cheap" means Sideo's value claim must be total-cost honesty, not just a low number.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 9. STRATEGIC GAPS & OPPORTUNITIES -->
+<div class="section" id="gaps">
+  <h2>9. Strategic Gaps &amp; Opportunities</h2>
+  <div class="simple-box">
+    <p>This section identifies the specific openings where Sideo can win — things no competitor is saying, audiences no one is reaching, and weaknesses in the market that create unfair advantages.</p>
+  </div>
+
+  <h3>Opportunity 1: Own "Domain in YOUR Name"</h3>
+  <p>This is the strongest unaddressed fear in the market (Pain #6 — "held hostage"). Customer after customer describes being locked in a system they can't leave because the vendor owns their domain. <strong>No competitor is making this claim in their ads.</strong> Sideo should own this message outright.</p>
+
+  <h3>Opportunity 2: The Hjemmesidehuset Vacuum</h3>
+  <p>Hjemmesidehuset/Idium — historically the largest Meta advertiser in this space (~900 ads) — is running <strong>zero active Meta ads</strong> as of July 2026. Their absence leaves a massive impression vacuum. Sideo can fill it at relatively low CPMs, establishing category presence while the dominant player is dark.</p>
+
+  <h3>Opportunity 3: Problem-Aware &amp; Unaware Audiences</h3>
+  <p>Nearly every competitor advertises to solution-aware and product-aware audiences ("Need a new website?"). Problem-aware ("Your customers Google you and find nothing") and unaware ("A Facebook page isn't a website") audiences are virtually untouched — and they're where the cheapest CPMs and biggest untapped volume exist.</p>
+
+  <h3>Opportunity 4: Anti-Renewal / Anti-Trap Positioning</h3>
+  <p>The structural misconception: businesses are NOT protected like consumers under Norway's digital services law. The industry exploits this with binding contracts and auto-renewal. Sideo can be the brand that says "We treat you like a person, even though the law doesn't require us to." This is both ethically strong and competitively defensible.</p>
+
+  <h3>Opportunity 5: Honest Total-Cost Math</h3>
+  <p>Nobody in the market does transparent year-one cost comparisons. Competitors either hide the price, use intro-funnels, or quote misleading monthly rates. Sideo's "Calculator" ad concept — showing agency = 28,950 kr, cheap = 28,950 kr, Sideo = 8,400 kr all-in — is a whiteboard/Notes-app format that writes itself.</p>
+
+  <h3>Critical Gap: Social Proof</h3>
+  <p><strong>This is the #1 weakness.</strong> Sideo currently has:</p>
+  <ul>
+    <li>Zero named Norwegian reference customers</li>
+    <li>Zero Trustpilot reviews</li>
+    <li>Zero Google reviews</li>
+    <li>No case studies, no before/after, no portfolio</li>
+  </ul>
+  <p>This blocks the entire social proof / bandwagon angle category (the "most aware" layer). Collecting named references — industry + location + result — should be the #1 operational priority. Until then, the creative must work harder on mechanism and risk-removal angles.</p>
+
+  <div class="kta">
+    <h4>Summary &amp; Key Takeaways</h4>
+    <ul>
+      <li><strong>"Domain in YOUR name"</strong> is uncontested — no competitor claims it. This should be a pillar message.</li>
+      <li><strong>The Hjemmesidehuset vacuum is temporary</strong> — they can return to Meta at any time. Move fast.</li>
+      <li><strong>Problem-aware audiences are the cheapest reach</strong> — already validated at 98 kr CPL with Google-fear angle.</li>
+      <li><strong>Social proof is the critical gap</strong> — this is a business operations problem, not a copy problem. Aggressively collect references.</li>
+      <li><strong>Honest total-cost math</strong> is a creative concept that needs no production budget — whiteboard or Notes-app format.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 10. SOURCES -->
+<div class="section" id="sources">
+  <h2>10. Research Sources</h2>
+  <div class="simple-box">
+    <p>Every claim in this document is sourced. This section lists all primary and secondary sources used, organized by type.</p>
+  </div>
+
+  <h3>Primary Research</h3>
+  <ul>
+    <li>Sideo Ad Research v2 (2026-07-17) — internal research document with 230+ verbatim quotes</li>
+    <li>Sideo Customer Research v2 — customer voice mining (review miner + forum miner + competitor analysis)</li>
+    <li>Sideo Competitor Teardown (Meta + Landing Pages) — live Meta Ad Library sweep (Norway, active ads), live LP analysis, Airtable intel (47 agencies / 114 ads, 5 markets)</li>
+    <li>Sideo Avatar Sheet (Mark Builds Brands template) — 3 buyer personas with 280+ verbatim quotes</li>
+    <li>Sideo Offer Brief ("Ferdig Først" ads/inbound track)</li>
+    <li>Sideo Necessary Beliefs document — 6 belief-shift requirements</li>
+  </ul>
+
+  <h3>Customer Voice Sources</h3>
+  <ul>
+    <li>Trustpilot: Hjemmesidehuset, Uniweb, one.com, 123hjemmeside, nettside.ai reviews</li>
+    <li>Reddit: r/norge, r/smallbusiness, r/electricians</li>
+    <li>Norwegian forums: diskusjon.no, Kvinneguiden</li>
+    <li>BBB (Better Business Bureau): Townsquare reviews [EN]</li>
+    <li>NRK: business owner coverage on phone sales</li>
+    <li>wpskolen.no: domain ownership analysis</li>
+  </ul>
+
+  <h3>Competitor Ad Sources</h3>
+  <ul>
+    <li>Meta Ad Library (Norway, active ads as of July 17, 2026)</li>
+    <li>Google Ads Transparency Center (sweep from July 13, 2026)</li>
+    <li>Airtable competitive intelligence database (47 agencies, 114 ads, 5 markets)</li>
+    <li>Individual competitor landing pages: Uniweb, Nettify, EnkelSide.no, Gratisutkast.no, Nettsideforbedrift.no, Chillimedia.se</li>
+  </ul>
+
+  <h3>Market Data Sources</h3>
+  <ul>
+    <li>Statistics Norway (SSB) — Enterprise statistics, 333,846 active firms (2023)</li>
+    <li>Brønnøysund Register Centre — Q1 2026 new enterprise registrations (18,097)</li>
+    <li>DataReportal — Digital 2026: Norway (98-99% internet penetration)</li>
+    <li>Mordor Intelligence — Norway E-commerce Market Report 2025-2031</li>
+    <li>NetworkSolutions / Review42 — Global small business website adoption statistics</li>
+    <li>Footbridge, The Free Website Guys — international model benchmarks</li>
+  </ul>
+</div>
+
+<div class="footer">
+  <p>Sideo Brand Intelligence Report — July 2026<br>
+  Research compiled from 230+ verbatim customer quotes, 114 competitor ads, and live market data.<br>
+  All claims sourced. No fabricated data.</p>
+</div>
+
+</div>

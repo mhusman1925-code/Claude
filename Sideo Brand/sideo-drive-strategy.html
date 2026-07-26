@@ -1,0 +1,2063 @@
+<title>Sideo — DRIVE Strategy Document</title>
+<style>
+:root {
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+  --callout: #F0EDE7;
+  --text: #2C2C2C;
+  --text-secondary: #5F6368;
+  --accent: #C4873B;
+  --accent-light: rgba(196,135,59,0.12);
+  --kta-bg: #1A3A2A;
+  --kta-text: #F0EDE7;
+  --kta-heading: #C4873B;
+  --border: rgba(0,0,0,0.08);
+  --tag-green: #2D7A4F;
+  --tag-blue: #3B6FA0;
+  --tag-yellow: #A68B2D;
+  --tag-red: #B44D3B;
+  --tag-purple: #7B5EA7;
+  --tag-green-bg: rgba(45,122,79,0.1);
+  --tag-blue-bg: rgba(59,111,160,0.1);
+  --tag-yellow-bg: rgba(166,139,45,0.1);
+  --tag-red-bg: rgba(180,77,59,0.1);
+  --tag-purple-bg: rgba(123,94,167,0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618;
+    --surface: #1E1E22;
+    --callout: #242428;
+    --text: #E4E2DC;
+    --text-secondary: #9A9DA2;
+    --accent: #D9A04E;
+    --accent-light: rgba(217,160,78,0.14);
+    --kta-bg: #0E261A;
+    --kta-text: #E4E2DC;
+    --kta-heading: #D9A04E;
+    --border: rgba(255,255,255,0.08);
+    --tag-green-bg: rgba(45,122,79,0.18);
+    --tag-blue-bg: rgba(59,111,160,0.18);
+    --tag-yellow-bg: rgba(166,139,45,0.18);
+    --tag-red-bg: rgba(180,77,59,0.18);
+    --tag-purple-bg: rgba(123,94,167,0.18);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161618;
+  --surface: #1E1E22;
+  --callout: #242428;
+  --text: #E4E2DC;
+  --text-secondary: #9A9DA2;
+  --accent: #D9A04E;
+  --accent-light: rgba(217,160,78,0.14);
+  --kta-bg: #0E261A;
+  --kta-text: #E4E2DC;
+  --kta-heading: #D9A04E;
+  --border: rgba(255,255,255,0.08);
+  --tag-green-bg: rgba(45,122,79,0.18);
+  --tag-blue-bg: rgba(59,111,160,0.18);
+  --tag-yellow-bg: rgba(166,139,45,0.18);
+  --tag-red-bg: rgba(180,77,59,0.18);
+  --tag-purple-bg: rgba(123,94,167,0.18);
+}
+:root[data-theme="light"] {
+  --bg: #F8F6F2;
+  --surface: #FFFFFF;
+  --callout: #F0EDE7;
+  --text: #2C2C2C;
+  --text-secondary: #5F6368;
+  --accent: #C4873B;
+  --accent-light: rgba(196,135,59,0.12);
+  --kta-bg: #1A3A2A;
+  --kta-text: #F0EDE7;
+  --kta-heading: #C4873B;
+  --border: rgba(0,0,0,0.08);
+  --tag-green-bg: rgba(45,122,79,0.1);
+  --tag-blue-bg: rgba(59,111,160,0.1);
+  --tag-yellow-bg: rgba(166,139,45,0.1);
+  --tag-red-bg: rgba(180,77,59,0.1);
+  --tag-purple-bg: rgba(123,94,167,0.1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+.container{max-width:940px;margin:0 auto;padding:2rem 1.5rem}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.3;color:var(--text)}
+h1{font-size:2.4rem;margin-bottom:0.5rem;border-bottom:3px solid var(--accent);padding-bottom:0.75rem}
+.subtitle{font-size:1.1rem;color:var(--text-secondary);margin-bottom:2.5rem}
+h2{font-size:1.8rem;margin:3rem 0 1.2rem;padding-bottom:0.5rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1.35rem;margin:2rem 0 0.8rem;color:var(--accent)}
+h4{font-size:1.1rem;margin:1.5rem 0 0.6rem}
+
+.simple-explanation{background:var(--accent-light);border-left:4px solid var(--accent);padding:1rem 1.25rem;margin:1rem 0 1.5rem;border-radius:0 8px 8px 0;font-style:italic;color:var(--text-secondary);font-size:0.95rem}
+.kta{background:var(--kta-bg);border-radius:10px;padding:1.5rem 1.75rem;margin:1.5rem 0 2rem}
+.kta h4{color:var(--kta-heading);margin:0 0 0.75rem;font-size:1.05rem}
+.kta ul{list-style:none;padding:0}
+.kta li{color:var(--kta-text);padding:0.4rem 0;padding-left:1.2rem;position:relative;font-size:0.95rem}
+.kta li::before{content:">";position:absolute;left:0;color:var(--kta-heading);font-weight:700}
+
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.9rem}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.5rem}
+thead th{background:var(--callout);font-weight:700;text-align:left;padding:0.75rem;border-bottom:2px solid var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em}
+td{padding:0.65rem 0.75rem;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover{background:var(--accent-light)}
+
+.tag{display:inline-block;font-size:0.75rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:4px;letter-spacing:0.02em;text-transform:uppercase}
+.tag-green{color:var(--tag-green);background:var(--tag-green-bg)}
+.tag-blue{color:var(--tag-blue);background:var(--tag-blue-bg)}
+.tag-yellow{color:var(--tag-yellow);background:var(--tag-yellow-bg)}
+.tag-red{color:var(--tag-red);background:var(--tag-red-bg)}
+.tag-purple{color:var(--tag-purple);background:var(--tag-purple-bg)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center}
+.stat-card .number{font-size:2rem;font-weight:800;color:var(--accent);font-family:Georgia,serif}
+.stat-card .label{font-size:0.85rem;color:var(--text-secondary);margin-top:0.3rem}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin:1rem 0}
+.card-header{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.card h4{margin:0;flex:1;min-width:200px}
+
+blockquote{border-left:4px solid var(--accent);padding:0.75rem 1rem;margin:1rem 0;background:var(--accent-light);border-radius:0 6px 6px 0;font-style:italic;font-size:0.95rem}
+
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:1rem 0;overflow:hidden}
+details summary{padding:1rem 1.25rem;cursor:pointer;font-weight:600;font-family:Georgia,serif;font-size:1.1rem;background:var(--callout)}
+details summary:hover{background:var(--accent-light)}
+details .inner{padding:1.25rem}
+
+ul,ol{padding-left:1.5rem;margin:0.5rem 0}
+li{margin:0.3rem 0}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem 2rem;margin:2rem 0}
+.toc h3{margin:0 0 1rem;color:var(--text)}
+.toc a{color:var(--accent);text-decoration:none;display:block;padding:0.25rem 0;font-size:0.95rem}
+.toc a:hover{text-decoration:underline}
+.toc .toc-sub{padding-left:1.2rem;font-size:0.9rem}
+
+.part-header{background:var(--kta-bg);color:var(--kta-text);padding:2rem;border-radius:12px;margin:3rem 0 1.5rem;text-align:center}
+.part-header h2{color:var(--kta-heading);border:none;margin:0;font-size:2rem}
+.part-header p{color:var(--kta-text);margin:0.5rem 0 0;font-size:1.05rem}
+
+.angle-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;margin:1rem 0}
+.angle-card h4{margin:0 0 0.75rem}
+
+.score-bar{height:8px;background:var(--callout);border-radius:4px;overflow:hidden;margin:0.3rem 0}
+.score-fill{height:100%;background:var(--accent);border-radius:4px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+.compliance-box{border:2px solid var(--tag-yellow);border-radius:10px;padding:1.25rem;margin:1.5rem 0;background:var(--tag-yellow-bg)}
+.compliance-box h4{color:var(--tag-yellow);margin:0 0 0.75rem}
+
+.reframe-chain{border-left:3px solid var(--accent);padding-left:1.25rem;margin:1rem 0}
+.reframe-chain .step{display:flex;gap:0.75rem;margin:0.5rem 0}
+.reframe-chain .step-num{background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;margin-top:0.15rem}
+.reframe-chain .step-text{flex:1}
+
+.persuasion-position{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin:1rem 0}
+.persuasion-position .pos-num{display:inline-block;background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-weight:700;font-size:0.85rem;margin-right:0.5rem}
+
+.sources{background:var(--callout);border-radius:10px;padding:1.5rem;margin:2rem 0}
+.sources h3{margin:0 0 1rem}
+.sources li{font-size:0.9rem;color:var(--text-secondary)}
+</style>
+
+<div class="container">
+
+<h1>Sideo — DRIVE Strategy Document</h1>
+<p class="subtitle">Full performance marketing strategic framework for Sideo (sideo.no) — the Norwegian done-for-you website service for SMBs. Built on Eugene Schwartz (market sophistication/awareness), Gary Halbert (RMBC), and Drew Eric Whitman (LF8). Based on 230+ verbatim customer quotes, live Meta Ad Library sweep of 114 ads across 47 agencies and 5 markets, and deep competitive analysis. July 2026.</p>
+
+<nav class="toc">
+<h3>Table of Contents</h3>
+<a href="#part1">Part 1: DISCOVER</a>
+<div class="toc-sub">
+<a href="#s1-1">1.1 Mass Desire Analysis</a>
+<a href="#s1-2">1.2 Schwartz Sophistication Map</a>
+<a href="#s1-3">1.3 LF8 Trigger Table</a>
+<a href="#s1-4">1.4 ICP Profiles (6 Total)</a>
+<a href="#s1-5">1.5 Big Idea Formulation</a>
+</div>
+<a href="#part2">Part 2: REFRAME</a>
+<div class="toc-sub">
+<a href="#s2-1">2.1 Problem Mechanism</a>
+<a href="#s2-2">2.2 "Why Other Products Fail" Table</a>
+<a href="#s2-3">2.3 Category Gap Analysis</a>
+<a href="#s2-4">2.4 Solution Mechanism (Three-Layer)</a>
+<a href="#s2-5">2.5 Four-Line Reframe Chain (3 Variations)</a>
+<a href="#s2-6">2.6 Visual Proof Architecture</a>
+<a href="#s2-7">2.7 Skepticism Pre-emption</a>
+</div>
+<a href="#part3">Part 3: IGNITE</a>
+<div class="toc-sub">
+<a href="#s3-1">3.1 Emotional Drivers per ICP</a>
+<a href="#s3-2">3.2 Conversion Amplifiers</a>
+<a href="#s3-3">3.3 Persuasion Stack</a>
+<a href="#s3-4">3.4 Humor Principles</a>
+</div>
+<a href="#part4">Part 4: VARIATE</a>
+<div class="toc-sub">
+<a href="#s4-1">4.1 Angle Cards (14 Total)</a>
+<a href="#s4-2">4.2 Format Assignment Matrix</a>
+<a href="#s4-3">4.3 Production Non-Negotiables</a>
+<a href="#s4-4">4.4 Recommended Launch Batch (Top 10)</a>
+</div>
+<a href="#part5">Part 5: EVOLVE</a>
+<div class="toc-sub">
+<a href="#s5-1">5.1 Diagnostic Framework</a>
+<a href="#s5-2">5.2 Pattern Extraction Questions</a>
+<a href="#s5-3">5.3 Four-Week Production Workflow</a>
+<a href="#s5-4">5.4 Creative Velocity Targets</a>
+</div>
+<a href="#appendices">Appendices</a>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PART 1: DISCOVER -->
+<!-- ============================================================ -->
+
+<div class="part-header" id="part1">
+<h2>Part 1: DISCOVER</h2>
+<p>Map the market's desire, sophistication, emotional triggers, and ideal customers</p>
+</div>
+
+<!-- 1.1 Mass Desire Analysis -->
+<h3 id="s1-1">1.1 Mass Desire Analysis</h3>
+
+<div class="simple-explanation">
+Mass desire is the pre-existing want that exists in your market BEFORE anyone hears of your brand. You don't create desire — you channel it. This section identifies what Norwegian SMB owners already desperately want, so every ad can ride that wave instead of fighting against it.
+</div>
+
+<h4>The Mass Desire</h4>
+<p><strong>"I want customers to find me and trust me online — without it becoming my second job."</strong></p>
+<p>Norwegian small business owners don't actually want a website. They want what a website gives them: the phone ringing, looking legitimate when someone Googles them, and never having to think about it again. The website is a means to an end they've been avoiding because every path to it has burned them — expensive agencies, confusing DIY builders, or sleazy phone salespeople.</p>
+
+<h4>Desire Intensity & Trend Direction</h4>
+<div class="stat-grid">
+<div class="stat-card">
+<div class="number">334K</div>
+<div class="label">Active firms in Norway (potential TAM)</div>
+</div>
+<div class="stat-card">
+<div class="number">~27%</div>
+<div class="label">SMBs globally without a website</div>
+</div>
+<div class="stat-card">
+<div class="number">98-99%</div>
+<div class="label">Norwegian internet penetration</div>
+</div>
+<div class="stat-card">
+<div class="number">10%</div>
+<div class="label">DIY website builder completion rate</div>
+</div>
+</div>
+
+<h4>Forces Making This Desire Stronger</h4>
+<ul>
+<li><strong>Google-first consumer behavior:</strong> "If they don't have a website (or have a terrible one), I simply put them in my NOPE pile" — real consumer sentiment from r/smallbusiness</li>
+<li><strong>Social media platform decay:</strong> "A Facebook page isn't going to rank in Google" — businesses realizing social isn't enough</li>
+<li><strong>Post-pandemic digitization:</strong> Norwegian government and industry pushing SMB digital transformation</li>
+<li><strong>Competitor fatigue:</strong> The existing market has conditioned customers to expect scams, binding contracts, and abandonment</li>
+</ul>
+
+<h4>The Gap Between Want and Available</h4>
+<p>The market offers two extremes: <strong>expensive agencies</strong> (40,000+ kr setup) that SMBs can't afford, or <strong>DIY builders</strong> (Wix, Squarespace) where only 10% ever finish. The middle ground — "cheap professional website" platforms — is plagued by binding contracts, hidden renewal fees, and template sites that never get updated. Nobody is saying: <em>"We'll build the whole thing, you see it finished, then you decide."</em></p>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>The desire is NOT for a website — it's for the phone to ring, Google visibility, and looking legitimate. Lead with outcomes, not deliverables.</li>
+<li>The desire is intensifying: consumers increasingly dismiss businesses without a proper web presence, while 27% of SMBs still don't have one.</li>
+<li>The gap is trust: every existing solution has betrayed the customer's trust through binding, abandonment, or complexity. Sideo's mechanism directly fills this gap.</li>
+<li>Problem-aware and unaware audiences are nearly untouched by competitors — the cheapest reach lives there.</li>
+<li>Frame Sideo as "the thing that finally makes this problem go away" — not another website vendor.</li>
+</ul>
+</div>
+
+<!-- 1.2 Schwartz Sophistication Map -->
+<h3 id="s1-2">1.2 Schwartz Sophistication Map</h3>
+
+<div class="simple-explanation">
+Market sophistication measures how many competing claims your audience has already seen. At Stage 1, you're the first to market. By Stage 5, everyone has heard every promise. Knowing which stage you're selling into determines whether you should lead with a big claim, a unique mechanism, or an identity play. Most Norwegian website service ads are stuck at Stage 2-3, leaving Stages 4 and 5 wide open.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Stage</th><th>Who's Here</th><th>What Kills Conversion</th><th>What Converts</th></tr></thead>
+<tbody>
+<tr>
+<td><span class="tag tag-blue">Stage 2</span><br>Bigger Claims</td>
+<td>Most Norwegian website agencies and "fastpris" actors. Gratisutkast.no, Webaro, Mustvedt, BisionWeb, NexifyHub, Salesup. They compete on price ("kun 4,990 kr"), speed ("24 timer"), and features ("mobilvennlig, SEO"). Hjemmesidehuset historically dominated here with ~900 ads.</td>
+<td>"Professional website" and "gratis utkast" are worn-out claims. 4+ actors now promise free drafts within 24 hours. Bigger numbers don't break through anymore.</td>
+<td>Only works for the most naive first-time buyers who haven't seen other ads yet. Even here, specificity beats generic — "4,990 kr" outperforms "affordable price".</td>
+</tr>
+<tr>
+<td><span class="tag tag-green">Stage 3</span><br>New Mechanism</td>
+<td><strong>Sideo's primary lane.</strong> "Ferdig Først" (Finished Before Payment) is a genuinely new mechanism in Norway. Nettsideforbedrift.no claims "see the result before you pay" but with weaker proof. Chillimedia proves the model in Sweden.</td>
+<td>Announcing the mechanism without proof. Saying "finished before payment" isn't enough — they need to SEE it. Also: if the mechanism sounds too good to be true, skepticism rises.</td>
+<td>Lead with HOW the mechanism works: "We build the whole site. You browse it. You decide." Visual proof (screen recordings, before/after). The mechanism IS the ad.</td>
+</tr>
+<tr>
+<td><span class="tag tag-yellow">Stage 4</span><br>Mechanism Amplified</td>
+<td>Almost nobody in Norway. This is open territory. Sideo should claim it by adding layers: "Ferdig Først + domain in your name + no binding + 24h response."</td>
+<td>Listing mechanism features without emotional context. "We also do X, Y, Z" feels like a bullet list, not a story.</td>
+<td>Stack the mechanism layers into a narrative: "Not only do we build it first, but the domain is already in YOUR name from day one, and if you ever leave, you take everything with you." Build the guarantee stack into the mechanism story.</td>
+</tr>
+<tr>
+<td><span class="tag tag-purple">Stage 5</span><br>Identity</td>
+<td>The Free Website Guys (US) does this at scale: "Apply for a free website" → identity play (you're the kind of business owner who invests in their future). No Norwegian actor operates here.</td>
+<td>Identity without specificity. "For businesses who care about quality" is meaningless.</td>
+<td>Trade-specific identity: "You're a roofer, not a web designer." "Your hands should be on pipes, not pixels." The identity is about what they ARE (a tradesman, a salon owner) — the website is beneath them, and someone should handle it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>Opportunity Gap</h4>
+<p><strong>Stage 3 (New Mechanism) has the most potential with the least competition.</strong> No Norwegian competitor leads with a completed-before-payment mechanism. The closest — Nettsideforbedrift.no — claims "see the result before you pay" but offers only a draft, not a finished site. Sideo's "Ferdig Først" is a genuine Stage 3 mechanism that no one else can credibly claim.</p>
+<p>The <strong>biggest untapped audience</strong> sits at the problem-aware and unaware levels. Nearly every competitor advertises to solution-aware ("need a new website?") and product-aware ("compare website services"). Running ads at problem-aware ("When customers Google you, what do they find?") reaches the cheapest, largest audience segment.</p>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Stage 2 is commoditized — "gratis utkast" and "professional website" are dead claims. Never lead with them.</li>
+<li>Stage 3 is Sideo's home turf — "Ferdig Først" is the only genuine new mechanism in Norwegian SMB websites. Own it aggressively.</li>
+<li>Stage 4 is wide open — stack the mechanism (finished first + domain yours + no binding + 24h human response) for devastating competitive separation.</li>
+<li>Stage 5 (identity) is untouched in Norway — trade-specific identity ads ("you're an electrician, not a web designer") can reach unaware audiences at the cheapest CPL.</li>
+<li>Problem-aware and unaware audiences are where the volume lives — competitors ignore them entirely.</li>
+</ul>
+</div>
+
+<!-- 1.3 LF8 Trigger Table -->
+<h3 id="s1-3">1.3 LF8 Trigger Table</h3>
+
+<div class="simple-explanation">
+The Life Force 8 (LF8) are the eight hardwired biological desires every human responds to. They're more powerful than any logical argument because they bypass rational thought. By mapping which LF8 drives are strongest in your market, you know which emotional buttons to press in every ad.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>LF8 Drive</th><th>Intensity</th><th>Application to Sideo's Market</th><th>Example Trigger</th></tr></thead>
+<tbody>
+<tr>
+<td>1. Survival / Life Extension</td>
+<td><span class="tag tag-yellow">Medium</span></td>
+<td>Business survival — "If customers can't find you online, you're invisible. Your competitors aren't." The business IS their livelihood.</td>
+<td>"Every day without a website is a customer who called your competitor instead."</td>
+</tr>
+<tr>
+<td>2. Food Enjoyment</td>
+<td><span class="tag tag-red">Low</span></td>
+<td>Minimal direct connection. Indirect at best — more customers = more income = better life.</td>
+<td>N/A — don't force this angle.</td>
+</tr>
+<tr>
+<td>3. Freedom from Fear, Pain, Danger</td>
+<td><span class="tag tag-green">HIGH</span></td>
+<td><strong>Dominant driver.</strong> Fear of binding contracts, fear of being scammed by phone sellers, fear of losing their domain, fear of looking unprofessional. The research shows the #1 emotion at purchase is SKEPTICISM — they're trying to avoid a bad decision, not make a good one.</td>
+<td>"No binding. No tricks. Domain in your name. See the finished site before you pay a single krone."</td>
+</tr>
+<tr>
+<td>4. Sexual Companionship</td>
+<td><span class="tag tag-red">Low</span></td>
+<td>Not directly applicable to B2B website services.</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>5. Comfortable Living</td>
+<td><span class="tag tag-green">HIGH</span></td>
+<td><strong>Core desire.</strong> "Stop thinking about it." Mental relief. They want the website problem to vanish so they can focus on their actual work. Desire #4: "mental offloading" — clients don't want to mess around with websites, they're busy.</td>
+<td>"You run your business. We build your website. You never have to touch it."</td>
+</tr>
+<tr>
+<td>6. Superiority / Winning</td>
+<td><span class="tag tag-yellow">Medium</span></td>
+<td>Looking more professional than competitors. "A website separates you from the guy doing it out of the back of his car." Pride in their trade, wanting the digital presence to match.</td>
+<td>"The roofer across town has a website. His phone rings. Yours doesn't. Same quality work — different first impression."</td>
+</tr>
+<tr>
+<td>7. Care for Loved Ones</td>
+<td><span class="tag tag-yellow">Medium</span></td>
+<td>Family business sustainability. "The son who was supposed to fix the website" is a real archetype from the research. Building something that lasts for the family business.</td>
+<td>"Your nephew said he'd build your website in 2019. It's 2026. Let someone who does this for a living handle it."</td>
+</tr>
+<tr>
+<td>8. Social Approval</td>
+<td><span class="tag tag-green">HIGH</span></td>
+<td><strong>Powerful driver.</strong> Passing the "trust check" — when customers Google the business, what they find determines whether they call. "A .no domain gives a little extra hint of seriousness." Looking legitimate in the community.</td>
+<td>"When a new customer Googles your business, what do they see? A professional website — or nothing?"</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h4>Top 3 LF8 Triggers for Sideo</h4>
+<ol>
+<li><strong>LF8 #3 — Freedom from Fear:</strong> The market is traumatized by binding contracts, phone scammers, and vendor hostage situations. Every ad must pre-empt this fear.</li>
+<li><strong>LF8 #5 — Comfortable Living:</strong> They want the problem to disappear. "Stop thinking about it" is more powerful than any feature list.</li>
+<li><strong>LF8 #8 — Social Approval:</strong> Passing the Google trust check. Looking professional. Not being the one business in the area without a website.</li>
+</ol>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Lead with FEAR REMOVAL (LF8 #3) — the 6-layer guarantee stack is the single most powerful sales tool because it directly addresses the dominant emotion.</li>
+<li>Follow with COMFORT (LF8 #5) — the "done-for-you" mechanism is a comfort play: "you never touch it."</li>
+<li>Close with SOCIAL APPROVAL (LF8 #8) — "what do customers see when they Google you?" is the ultimate conversion trigger.</li>
+<li>Avoid forcing LF8 #2 and #4 — they don't apply here. Don't waste creative on angles that don't connect.</li>
+<li>LF8 #6 (Superiority) is a potent secondary trigger for trade-specific ads: "your competitor has a website, you don't."</li>
+</ul>
+</div>
+
+<!-- 1.4 ICP Profiles -->
+<h3 id="s1-4">1.4 ICP Profiles (6 Total)</h3>
+
+<div class="simple-explanation">
+ICP (Ideal Customer Profile) mapping goes beyond demographics — it captures the trigger event that makes someone suddenly ready to buy, their mental state at that moment, what they've already tried, and the specific belief blocking the sale. Three obvious ICPs come from the research avatars; three underserved ICPs represent the biggest growth opportunities — people who need the product but aren't being spoken to by any competitor.
+</div>
+
+<h4>Obvious ICPs (From Research Avatars)</h4>
+
+<div class="card">
+<div class="card-header">
+<h4>ICP 1: "Morten" — The Proud Tradesman</h4>
+<span class="tag tag-blue">Age 40-55</span>
+<span class="tag tag-green">High Volume</span>
+</div>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr><td style="width:180px;font-weight:600">Trigger Event</td><td>Lost a job to a competitor who "looked more professional online." Or a customer asked "do you have a website?" and he didn't.</td></tr>
+<tr><td style="font-weight:600">Mental State</td><td>Proud of his trade, feels websites are beneath him. "I'm a plumber, not a web designer." Skeptical of anything digital. Doesn't want to learn.</td></tr>
+<tr><td style="font-weight:600">What They've Tried</td><td>Nothing, or a nephew/son built something in 2014 that's still frozen. Maybe a Facebook page.</td></tr>
+<tr><td style="font-weight:600">Awareness Stage</td><td><span class="tag tag-yellow">Problem-Aware</span> — Knows he's losing jobs, doesn't know the solution exists yet.</td></tr>
+<tr><td style="font-weight:600">Sophistication Stage</td><td>Stage 2/3 — Has seen "need a website?" ads but never acted because they all felt like scams.</td></tr>
+<tr><td style="font-weight:600">Dominant LF8</td><td>#8 Social Approval + #6 Superiority — wants to look as professional as he IS.</td></tr>
+<tr><td style="font-weight:600">Belief Blocking Sale</td><td>"A website is a project that requires my time, tech skills, and will probably be a headache."</td></tr>
+<tr><td style="font-weight:600">Emotional Doorway</td><td>Pride. He's proud of his work. The ad must say: "Your work speaks for itself — but only if people can FIND you."</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>"I'm a total klutz on a PC, so it has to be simple." — Kvinneguiden</blockquote>
+<blockquote>"I don't lose customers because I'm bad. I lose them because someone else looks more serious on Google." — paraphrased from r/norge customer research</blockquote>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h4>ICP 2: "Camilla" — The Busy Local Owner</h4>
+<span class="tag tag-purple">Age 30-45</span>
+<span class="tag tag-green">High Volume</span>
+</div>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr><td style="width:180px;font-weight:600">Trigger Event</td><td>Surprise on an invoice from current provider. Or realizes her half-built Wix site has sat unfinished for 2 years. Or customers ask about prices/booking on Messenger at 10pm and she can't keep up.</td></tr>
+<tr><td style="font-weight:600">Mental State</td><td>Overwhelmed. Does everything herself. The website is an eternal unfinished to-do. Feels technically incompetent. "I don't know anything about this stuff."</td></tr>
+<tr><td style="font-weight:600">What They've Tried</td><td>Wix or one.com — paid for it but never finished. Maybe Squarespace. "Built a beautiful website, pride and joy, on Wix. Now I'm chained to the damn thing on a rotating subscription."</td></tr>
+<tr><td style="font-weight:600">Awareness Stage</td><td><span class="tag tag-green">Solution-Aware</span> — Knows website services exist, just hasn't found one that doesn't feel like a trap.</td></tr>
+<tr><td style="font-weight:600">Sophistication Stage</td><td>Stage 3 — Has been burned by the "gratis utkast" promise and wants a new mechanism that feels safe.</td></tr>
+<tr><td style="font-weight:600">Dominant LF8</td><td>#5 Comfortable Living + #3 Freedom from Fear — wants the website problem to disappear without surprises.</td></tr>
+<tr><td style="font-weight:600">Belief Blocking Sale</td><td>"If I start this, I'll end up doing all the work myself again, or I'll be locked into another subscription I can't escape."</td></tr>
+<tr><td style="font-weight:600">Emotional Doorway</td><td>Relief. The ad must promise: "Someone else handles the ENTIRE thing. You just say yes or no."</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>"I don't have any skills with this stuff. It frustrating. I have no clue." — Uniweb customer, Trustpilot</blockquote>
+<blockquote>"I don't want to have surprise bills." — Sideo customer research</blockquote>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h4>ICP 3: "Anders" — The Burned Owner</h4>
+<span class="tag tag-red">Age 45-60</span>
+<span class="tag tag-yellow">Medium Volume</span>
+</div>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr><td style="width:180px;font-weight:600">Trigger Event</td><td>Renewal invoice arrives from current provider, or they realize their 10-year-old website hasn't been updated once. Or support ghosted them for the last time.</td></tr>
+<tr><td style="font-weight:600">Mental State</td><td>Angry and suspicious. "I've paid thousands of kroner on a site I don't even use." Has been burned by agencies, phone sellers, or platform lock-in. Never trusting another web vendor.</td></tr>
+<tr><td style="font-weight:600">What They've Tried</td><td>Expensive agency (40,000+ kr), or Hjemmesidehuset/one.com subscription for years. Got templates that never changed, support that never answered.</td></tr>
+<tr><td style="font-weight:600">Awareness Stage</td><td><span class="tag tag-blue">Product-Aware</span> — Knows what website services are, knows exactly what he hates about them. Needs proof this one is different.</td></tr>
+<tr><td style="font-weight:600">Sophistication Stage</td><td>Stage 4/5 — Has heard every promise. Only responds to stacked mechanism + proof, or identity.</td></tr>
+<tr><td style="font-weight:600">Dominant LF8</td><td>#3 Freedom from Fear — "show me it's not a scam" is his entire buying criteria.</td></tr>
+<tr><td style="font-weight:600">Belief Blocking Sale</td><td>"All website companies are scammers. They promise everything, deliver nothing, and make it impossible to leave."</td></tr>
+<tr><td style="font-weight:600">Emotional Doorway</td><td>Vindication. The ad must validate his anger: "You're RIGHT to be skeptical. That's exactly why we built this differently."</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>"I've been a customer at Hjemmesidehuset for about 10 years. The website I've paid for during the entire period has barely been updated." — Trustpilot</blockquote>
+<blockquote>"I've paid tens of thousands of kroner over several years on a site I don't even use." — one.com, Trustpilot</blockquote>
+</div>
+
+<h4>Underserved ICPs (Biggest Growth Opportunities)</h4>
+
+<div class="card">
+<div class="card-header">
+<h4>ICP 4: "The Digital Immigrant" — New Business Owner</h4>
+<span class="tag tag-purple">Age 25-40</span>
+<span class="tag tag-green">HIGH Potential</span>
+</div>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr><td style="width:180px;font-weight:600">Trigger Event</td><td>Just registered a new business (ENK/AS). Needs a website as part of getting started — it's on the checklist alongside business cards and insurance.</td></tr>
+<tr><td style="font-weight:600">Mental State</td><td>Excited but overwhelmed with everything that needs to happen. Website is one of 20 things on the startup list. Wants it done quickly so they can move on.</td></tr>
+<tr><td style="font-weight:600">What They've Tried</td><td>Nothing yet. Googling "how to make a website for my business" or asking in Facebook groups.</td></tr>
+<tr><td style="font-weight:600">Awareness Stage</td><td><span class="tag tag-yellow">Problem-Aware</span> — Knows they need a website but hasn't started evaluating options.</td></tr>
+<tr><td style="font-weight:600">Sophistication Stage</td><td>Stage 2 — No sophistication yet. A clear, simple claim with proof will convert.</td></tr>
+<tr><td style="font-weight:600">Dominant LF8</td><td>#5 Comfortable Living — wants to check "website" off the list and never think about it again.</td></tr>
+<tr><td style="font-weight:600">Belief Blocking Sale</td><td>"I should probably learn to build one myself — it'll be cheaper in the long run."</td></tr>
+<tr><td style="font-weight:600">Emotional Doorway</td><td>Momentum. "You have a business to launch. We'll handle the website so you can focus on customers."</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why underserved:</strong> No competitor targets business registration as a trigger event. Norway registers ~60,000 new businesses per year. This audience has zero brand loyalty and needs a website NOW.</p>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h4>ICP 5: "The Invisible Professional" — Service Provider with Zero Web Presence</h4>
+<span class="tag tag-blue">Age 35-55</span>
+<span class="tag tag-green">HIGH Potential</span>
+</div>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr><td style="width:180px;font-weight:600">Trigger Event</td><td>A customer tells them "I almost didn't call you because I couldn't find you online." Or they notice competitors showing up on Google while they rely entirely on word-of-mouth.</td></tr>
+<tr><td style="font-weight:600">Mental State</td><td>"I get enough work through word-of-mouth" — but starting to notice the word-of-mouth is slowing down. Still in denial that digital presence matters.</td></tr>
+<tr><td style="font-weight:600">What They've Tried</td><td>A Facebook page. Maybe a Google Business listing with no website link. "Honestly, I'd prefer no web presence at all over just a Facebook page."</td></tr>
+<tr><td style="font-weight:600">Awareness Stage</td><td><span class="tag tag-red">Unaware</span> — Doesn't think they have a "website problem." Thinks word-of-mouth is enough.</td></tr>
+<tr><td style="font-weight:600">Sophistication Stage</td><td>Stage 2 — Has never engaged with website ads. Blank slate.</td></tr>
+<tr><td style="font-weight:600">Dominant LF8</td><td>#1 Survival + #8 Social Approval — business survival (word-of-mouth drying up) + being found by new customers.</td></tr>
+<tr><td style="font-weight:600">Belief Blocking Sale</td><td>"Word-of-mouth has always worked. I don't need a website."</td></tr>
+<tr><td style="font-weight:600">Emotional Doorway</td><td>Wake-up call. "For every customer who finds you by word-of-mouth, three more Google your trade and call the first result. That's not you."</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why underserved:</strong> Every competitor targets people already searching for websites. This audience doesn't know they need one. Problem-aware/unaware ads targeting them have the cheapest CPM and zero competition.</p>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h4>ICP 6: "The Platform Prisoner" — Stuck on an Outdated Platform</h4>
+<span class="tag tag-yellow">Age 30-55</span>
+<span class="tag tag-yellow">Medium Potential</span>
+</div>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr><td style="width:180px;font-weight:600">Trigger Event</td><td>Realizes they can't move their domain, can't edit their own site, or discovers their "web designer" registered the domain in THEIR name, not the business owner's.</td></tr>
+<tr><td style="font-weight:600">Mental State</td><td>Trapped. Furious. "I'm locked into a system I can't use. If it breaks, I can't create a new user, move the domain, or make any changes." Feels like a hostage.</td></tr>
+<tr><td style="font-weight:600">What They've Tried</td><td>Current provider (one.com, Hjemmesidehuset, local agency). Paying monthly for something they can't control or change.</td></tr>
+<tr><td style="font-weight:600">Awareness Stage</td><td><span class="tag tag-blue">Product-Aware</span> — Actively looking for a way out. Will switch if they can see a clear exit path.</td></tr>
+<tr><td style="font-weight:600">Sophistication Stage</td><td>Stage 4 — Needs mechanism + proof. "Show me I won't just be trapped again."</td></tr>
+<tr><td style="font-weight:600">Dominant LF8</td><td>#3 Freedom from Fear + #5 Comfortable Living — escape the trap + peace of mind.</td></tr>
+<tr><td style="font-weight:600">Belief Blocking Sale</td><td>"Switching will be a nightmare. I'll lose my domain, my email, everything."</td></tr>
+<tr><td style="font-weight:600">Emotional Doorway</td><td>Liberation. "Your domain belongs to YOU. From day one. If you ever leave, you take everything with you."</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>"I'm locked into a system I can't use. If it breaks, I can't create a new user, move the domain back, or make any changes." — one.com, Trustpilot</blockquote>
+<p><strong>Why underserved:</strong> The "domain hostage" story is the #1 unaddressed fear in the research (ranked Priority 1 in the competitor gap analysis), and NO competitor addresses it in their ads. Sideo's "domain in your name from day one" is the perfect counter.</p>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>ICPs 1-3 (Morten, Camilla, Anders) are the core audience. Tailor creative by emotional doorway: Pride, Relief, Vindication.</li>
+<li>ICP 4 (New Business Owner) is the highest-volume growth play — target Norway's ~60,000 new business registrations per year with "check the website box" messaging.</li>
+<li>ICP 5 (Invisible Professional) is the cheapest reach — unaware audiences have near-zero ad competition. "When they Google you, what do they find?" is the wake-up hook.</li>
+<li>ICP 6 (Platform Prisoner) is the most conversion-ready — they already WANT to switch. The "domain hostage" angle has zero competitors using it.</li>
+<li>The underserved ICPs (4-6) represent more growth potential than the obvious ones. At minimum, 3-4 ad angles should target them directly.</li>
+</ul>
+</div>
+
+<!-- 1.5 Big Idea Formulation -->
+<h3 id="s1-5">1.5 Big Idea Formulation</h3>
+
+<div class="simple-explanation">
+The Big Idea is the single most powerful concept at the center of all creative. It's not a tagline — it's the underlying insight that makes every ad, landing page, and sales conversation work. A great Big Idea scores high on novelty, mechanism, emotional charge, scalability, and proof potential.
+</div>
+
+<h4>The Big Idea</h4>
+<p style="font-size:1.3rem;font-family:Georgia,serif;color:var(--accent);text-align:center;padding:1.5rem;border:2px solid var(--accent);border-radius:10px;margin:1.5rem 0"><strong>"Your website is finished before you pay a single krone — and the domain is already in your name."</strong></p>
+
+<h4>Scoring (1-5 each)</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Criterion</th><th>Score</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td>Novelty</td><td><strong>5/5</strong></td><td>No Norwegian competitor delivers a FINISHED site before payment. "Gratis utkast" is a sketch — Sideo delivers the real thing. Genuinely new mechanism.</td></tr>
+<tr><td>Mechanism</td><td><strong>5/5</strong></td><td>"Ferdig Først" is a clear, defensible mechanism: build → browse → decide. It directly addresses the #1 fear (getting trapped) by inverting the risk.</td></tr>
+<tr><td>Emotional Charge</td><td><strong>4/5</strong></td><td>Powerfully addresses fear (see it first), relief (no commitment), and trust (domain in your name). Loses a point because the emotional story needs proof to land — without testimonials, the claim sounds too good.</td></tr>
+<tr><td>Scalability</td><td><strong>4/5</strong></td><td>Works across all ICPs and sophistication stages. Can be adapted to any trade/industry. Slight limitation: requires visual proof (screenshots, recordings) that takes production effort.</td></tr>
+<tr><td>Proof Potential</td><td><strong>3/5</strong></td><td>Weakest link. Sideo currently has ZERO named Norwegian reference customers and ZERO public reviews (Trustpilot, Google). The mechanism is provable but unproven at scale. This is the #1 research gap.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="stat-grid">
+<div class="stat-card">
+<div class="number">21/25</div>
+<div class="label">Big Idea Score — Exceptional</div>
+</div>
+</div>
+
+<p><strong>Assessment:</strong> The Big Idea scores exceptionally well on novelty and mechanism — it's a genuine category-level innovation for Norway. The limiting factor is proof potential: without named customers, reviews, or third-party validation, the claim requires extra trust-building in creative. Priority action: aggressively collect named reference customers and public reviews.</p>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>The Big Idea — "Finished before you pay, domain in your name" — scores 21/25. It's the strongest positioning available in the Norwegian market.</li>
+<li>Proof is the bottleneck. Every creative should include some form of visual proof (screen recordings, before/after, process documentation) to compensate for the lack of third-party social proof.</li>
+<li>The Big Idea works at every funnel stage: unaware (wake-up call), problem-aware (mechanism reveal), solution-aware (comparison win), product-aware (guarantee stack), most-aware (testimonials).</li>
+<li>Urgent action: collect 5-10 named Norwegian customers with industry + location + result. This single operational change would raise the proof potential score from 3 to 5, pushing the Big Idea to 23/25.</li>
+</ul>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PART 2: REFRAME -->
+<!-- ============================================================ -->
+
+<div class="part-header" id="part2">
+<h2>Part 2: REFRAME</h2>
+<p>Redefine the problem, expose why alternatives fail, and position Sideo's mechanism as the only logical answer</p>
+</div>
+
+<!-- 2.1 Problem Mechanism -->
+<h3 id="s2-1">2.1 Problem Mechanism</h3>
+
+<div class="simple-explanation">
+The Problem Mechanism explains the REAL reason behind the customer's frustration — not the surface complaint, but the underlying structural flaw that causes it. When you can name the true cause of a problem better than the customer can, you earn instant authority.
+</div>
+
+<h4>Surface Problem vs. True Cause</h4>
+<div class="grid-2">
+<div class="card">
+<h4>Surface Problem</h4>
+<p>"I can't get a good website at a fair price without getting trapped or scammed."</p>
+<p>This is what the customer says. They think the problem is finding the right vendor. They compare prices, read reviews, ask friends — and still end up disappointed.</p>
+</div>
+<div class="card">
+<h4>True Cause</h4>
+<p><strong>The entire industry business model is designed to make you pay before you see anything.</strong> Agencies charge 40,000 kr upfront and deliver later (if at all). Platforms charge monthly from day one and give you an empty template. "Gratis utkast" actors give you a quick sketch to pressure you into signing. The universal pattern: money first, product second. This model guarantees that vendors have zero incentive to deliver quality after the sale.</p>
+</div>
+</div>
+
+<h4>Why This Matters</h4>
+<p>The customer thinks they need to find a "better" agency or a "cheaper" platform. But the problem isn't WHICH vendor — it's the fundamental model where payment precedes delivery. No amount of comparison shopping fixes a structural flaw. The customer needs a different model entirely.</p>
+
+<h4>The Knowledge Gap</h4>
+<p>The customer doesn't know that:</p>
+<ul>
+<li>It IS possible to have a website fully built before committing</li>
+<li>The domain CAN be in their name from day one (not the vendor's name)</li>
+<li>A subscription model CAN exist without binding contracts or automatic renewals</li>
+<li>The industry standard of "pay first, see later" is a choice, not a necessity</li>
+</ul>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>The surface problem is "bad vendors." The true cause is "the payment-before-delivery model." Name the model, not the vendors.</li>
+<li>Reframing the problem from "find a better vendor" to "find a better MODEL" immediately positions Sideo as the only logical choice.</li>
+<li>Every ad should educate: "The reason you've been disappointed is that everyone makes you pay before you see anything. We don't."</li>
+<li>The knowledge gap IS the ad angle: "Did you know it's possible to see your ENTIRE finished website before paying?" — most people genuinely don't know this.</li>
+</ul>
+</div>
+
+<!-- 2.2 Why Other Products Fail -->
+<h3 id="s2-2">2.2 "Why Other Products Fail" Table</h3>
+
+<div class="simple-explanation">
+Before a customer can trust your solution, they need to understand why everything else has failed them. This isn't about bashing competitors — it's about naming the structural reasons alternatives don't work, so the customer thinks "that's exactly what happened to me."
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Alternative</th><th>What People Believe</th><th>Why It Actually Fails</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Expensive Agency</strong><br>(40,000+ kr)</td>
+<td>"You get what you pay for. A professional agency will deliver a great website."</td>
+<td>Agencies front-load revenue (setup fee) and have no incentive for ongoing quality. After the sale, support vanishes. "Once you sign up and they finish your website, you never hear from them again." (Townsquare, BBB) First-year cost: 55,588 kr for what is often a template with a custom header.</td>
+</tr>
+<tr>
+<td><strong>DIY Builders</strong><br>(Wix, Squarespace)</td>
+<td>"I'll save money by building it myself. How hard can it be?"</td>
+<td>Overall DIY completion rate is ~10%. "Even with DIY web builders like Wix, Squarespace etc, the overall completion rate is only around 10%." The remaining 90% pay monthly for an empty or half-finished site. Domain transfer, SEO setup, and hosting configuration become a "complete minefield" for non-technical users.</td>
+</tr>
+<tr>
+<td><strong>"Gratis Utkast" Actors</strong><br>(Gratisutkast.no, etc.)</td>
+<td>"I'll get a free draft and decide from there."</td>
+<td>A draft is NOT a finished site. It's a pressure tool: "We already built something for you, don't let it go to waste." The draft is minimal, the real price is revealed later, and the quality is what you'd expect from something built in 24 hours to create urgency. Sideo's counter: "An utkast is a sketch. We deliver the whole finished site."</td>
+</tr>
+<tr>
+<td><strong>"Cheap Subscription" Platforms</strong><br>(one.com, 123hjemmeside)</td>
+<td>"Only 99 kr/month — affordable and easy."</td>
+<td>The intro price doubles at renewal. "Simplesite is an expensive side that underestimates users' competence." Features break ("this SoMe-linking feature hasn't worked for several years"). No real support. And the domain is often in the VENDOR'S name: "Your web designer bought the domain in THEIR name, so they're the legal owner."</td>
+</tr>
+<tr>
+<td><strong>Nephew/Friend/Son</strong><br>(The DIY-via-proxy)</td>
+<td>"My nephew is good with computers, he'll build it for free."</td>
+<td>"My nephew asked about building a simple website... but the easier it is, the less I need to help him every time." (diskusjon.no) The site gets built once and fossilizes. No updates, no maintenance, no ongoing support. The "free" website becomes the most expensive one — measured in years without leads.</td>
+</tr>
+<tr>
+<td><strong>Phone Sellers</strong><br>(Cold-call web agencies)</td>
+<td>"They called and offered a great deal — sounds professional."</td>
+<td>"You unconsciously go around with a knot in your stomach afterwards." (NRK, about phone sales) "They had started on the first sentence without asking me to say yes." Cold-call agencies are the reason the entire industry is tainted with scam-trauma. Binding contracts, auto-billing, and impossible-to-cancel subscriptions.</td>
+</tr>
+<tr>
+<td><strong>Do Nothing</strong><br>(Facebook page only)</td>
+<td>"My Facebook page is fine. People can find me there."</td>
+<td>"A Facebook page isn't going to rank in Google." "Social media is powerful, but it's rented space, not your home." A Facebook page means zero Google presence, zero credibility for new customers, and dependence on a platform that changes algorithms without warning.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Every alternative fails for the same structural reason: the customer pays before seeing results, or does the work themselves and never finishes.</li>
+<li>The "gratis utkast" reframe is critical: "A draft is a sketch. We deliver the finished site." This single distinction separates Sideo from the commodity wave.</li>
+<li>Phone-seller trauma is real and pervasive — Sideo must explicitly distance itself. "We never call. You find us."</li>
+<li>The "do nothing" alternative is the real competitor for ICPs 4-5 (unaware audiences). Ads must make inaction feel costly.</li>
+<li>Use these failure reasons in ads: name the alternative, name why it failed, then present Sideo's mechanism.</li>
+</ul>
+</div>
+
+<!-- 2.3 Category Gap Analysis -->
+<h3 id="s2-3">2.3 Category Gap Analysis</h3>
+
+<div class="simple-explanation">
+Gap analysis reveals what every competitor says (the commodity zone where your message gets lost) versus what nobody says (the opportunity zone where a single claim can dominate). The gap is where Sideo's messaging should live.
+</div>
+
+<div class="grid-2">
+<div class="card">
+<h4>What Everyone Says (Commodity Zone)</h4>
+<ul>
+<li>"Professional website"</li>
+<li>"Custom-made / tailored"</li>
+<li>"Affordable / fast price"</li>
+<li>"Visible on Google"</li>
+<li>"Non-binding offer"</li>
+<li>"Mobile-friendly / SEO / SSL"</li>
+<li>"Free draft"</li>
+<li>"Gratis utkast" (4+ actors now)</li>
+</ul>
+</div>
+<div class="card">
+<h4>What Nobody Says (Gap Zone)</h4>
+<ul>
+<li><strong>"FINISHED site before payment"</strong> — not a sketch, the whole thing</li>
+<li><strong>"Domain stands in YOUR name"</strong> — strongest unaddressed fear, zero competitors mention it</li>
+<li><strong>"Anti-renewal traps"</strong> — no auto-renewal, price transparency</li>
+<li><strong>"Honest total price year one"</strong> — actual comparison math (agency 55,588 vs Sideo 8,400)</li>
+<li><strong>"Delivery time as a promise"</strong> — measurable commitment (24h turnaround)</li>
+<li><strong>Industry-specific ads</strong> — "for plumbers" / "for salons" instead of generic "for businesses"</li>
+<li><strong>Anti-phone-seller positioning</strong> — "We never cold call. You find us."</li>
+</ul>
+</div>
+</div>
+
+<p><strong>Key insight from research:</strong> No competitor holds more than TWO of Sideo's five claims simultaneously (finished first / see before payment / transparent flat price / no binding / domain in your name). Sideo holds all five. The gap isn't one claim — it's the STACK.</p>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Never use commodity claims ("professional", "affordable", "SEO-optimized") as primary messaging. They're invisible.</li>
+<li>Lead with gap claims — "finished before payment" and "domain in your name" are the two strongest because nobody else says them.</li>
+<li>The five-claim stack is Sideo's moat. No competitor can match all five. Use this in comparison/math-based ads.</li>
+<li>Industry-specific messaging is an untapped gap — "website for electricians" has zero competition vs. "website for businesses."</li>
+</ul>
+</div>
+
+<!-- 2.4 Solution Mechanism -->
+<h3 id="s2-4">2.4 Solution Mechanism (Three-Layer)</h3>
+
+<div class="simple-explanation">
+The Solution Mechanism is the engine that makes Sideo work — explained in three layers, from the primary concept to the differentiating detail. Each layer adds credibility and makes the mechanism harder to copy. A proprietary name makes the mechanism memorable and ownable.
+</div>
+
+<h4>Proprietary Name: "Ferdig Først" (Finished First)</h4>
+
+<div class="card">
+<h4>Layer 1: Primary Method</h4>
+<p><strong>Complete website delivery before any payment or commitment.</strong></p>
+<p>Sideo builds the entire website — designed, written, optimized, hosted — and delivers it to the customer for review. The customer browses their live site, clicks around, shows it to people they trust, and THEN decides whether to keep it. No deposit, no commitment, no pressure.</p>
+<p><em>Why it works:</em> Inverts the industry-standard risk model. Instead of the customer trusting the vendor with money, the vendor trusts the customer with time. This makes the customer's decision frictionless — they're choosing to keep something they already have, not buying something they hope will be good.</p>
+</div>
+
+<div class="card">
+<h4>Layer 2: Ownership Architecture</h4>
+<p><strong>Domain registered in the customer's name from day one. No binding. Full content portability.</strong></p>
+<p>Unlike every other provider, Sideo registers the domain in the customer's legal name, not Sideo's. If the customer ever leaves, they take the domain, the content, and everything with it. No exit fees, no lock-in, no hostage scenarios.</p>
+<p><em>Why it works:</em> Directly addresses the #1 unaddressed fear (domain hostage) and the #6 pain point (held hostage by vendor). The guarantee makes leaving easy — which paradoxically makes staying more likely, because trust replaces lock-in.</p>
+</div>
+
+<div class="card">
+<h4>Layer 3: Human Accountability</h4>
+<p><strong>Real Norwegian human responds within 24 hours. 700 kr/month flat — the price you see is the price next year too.</strong></p>
+<p>Everything runs on human interaction, not chatbots or ticket systems. Changes, updates, support — all handled by real people who speak Norwegian. The flat monthly price includes domain, hosting, updates, changes, and support. No surprise fees, no price increases, no renewal traps.</p>
+<p><em>Why it works:</em> "They become mediocre vendors for one reason: a real Norwegian human who answers" is the trust differentiator from the research. In a market traumatized by phone scammers and chatbots, human accountability is the ultimate proof mechanism.</p>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>The three layers stack: "We build it first (Layer 1), the domain is yours (Layer 2), and a real person handles everything at a flat price (Layer 3)."</li>
+<li>"Ferdig Først" should become the ownable name for this mechanism in all creative. It's short, Norwegian, and descriptive.</li>
+<li>Layer 2 (domain ownership) is the most competitively defensible — it requires an operational commitment no competitor currently makes.</li>
+<li>Layer 3 (human accountability) compensates for the proof gap — even without testimonials, "a real person answers in 24 hours" builds trust through operational transparency.</li>
+</ul>
+</div>
+
+<!-- 2.5 Four-Line Reframe Chain -->
+<h3 id="s2-5">2.5 Four-Line Reframe Chain (3 Variations)</h3>
+
+<div class="simple-explanation">
+The Reframe Chain is a four-step narrative structure that takes the customer from their current (wrong) belief to understanding why Sideo is the answer. It's the backbone of every ad script: establish what they believe, reveal the true cause, show why others fail, and land on why Sideo works. Three variations cover different emotional doorways.
+</div>
+
+<h4>Variation 1: Logical / Educational</h4>
+<div class="reframe-chain">
+<div class="step"><div class="step-num">1</div><div class="step-text"><strong>Current Belief:</strong> "Getting a good website means finding the right agency or learning to build one yourself."</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-text"><strong>True Cause:</strong> "The problem isn't which vendor you pick — it's that every vendor makes you pay before you see anything. That's why 90% of DIY sites never get finished and agencies stop caring the day the invoice clears."</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-text"><strong>Why Others Fail:</strong> "Free drafts? A draft is a pressure tool, not a website. Cheap platforms? The price doubles at renewal. Agencies? 40,000 kr up front and then silence."</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-text"><strong>Why Sideo Works:</strong> "We build your entire website — finished, live, in your name — before you pay anything. You browse it. You decide. 700 kr/month, everything included, no binding. The model only works if we build something you actually want to keep."</div></div>
+</div>
+
+<h4>Variation 2: Emotional / Story-Based</h4>
+<div class="reframe-chain">
+<div class="step"><div class="step-num">1</div><div class="step-text"><strong>Current Belief:</strong> "I've been meaning to get a website for years. I know I should, but every time I start looking into it, I feel overwhelmed and put it off again."</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-text"><strong>True Cause:</strong> "It's not that you're lazy or technophobic. It's that every option demands something from you first — your time, your money, your technical skills — before you see anything in return. Of course you put it off."</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-text"><strong>Why Others Fail:</strong> "Your nephew was supposed to build it in 2019. The Wix site has sat half-finished since 2021. The agency wanted 40,000 kr before they'd even start. None of them respected your time."</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-text"><strong>Why Sideo Works:</strong> "We respect your time by doing ALL the work first. We build the whole site. You look at it on your phone during lunch. You like it? It goes live. You don't? It disappears. You never lifted a finger."</div></div>
+</div>
+
+<h4>Variation 3: Provocative / Pattern-Interrupt</h4>
+<div class="reframe-chain">
+<div class="step"><div class="step-num">1</div><div class="step-text"><strong>Current Belief:</strong> "All website companies are basically the same. They promise the world and deliver a template."</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-text"><strong>True Cause:</strong> "You're right. And they're the same for a reason: they all get paid BEFORE you see anything. When the money's already in their pocket, why would they try hard?"</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-text"><strong>Why Others Fail:</strong> "Every 'gratis utkast' is just a sketch to get you to sign. Every 'fastpris' is an intro price that doubles. Every contract has a binding clause hidden on page 3. You know this. You've lived it."</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-text"><strong>Why Sideo Works:</strong> "What if someone built your entire website — finished — and then asked if you wanted it? No payment. No commitment. No catch. What's the catch? There isn't one. We can afford to build it first because most people say yes when they see the finished site."</div></div>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Variation 1 (Logical) works best for solution-aware audiences comparing options — use in long-form Facebook ads and landing pages.</li>
+<li>Variation 2 (Emotional) works best for problem-aware audiences who've been putting it off — use in video ads and stories.</li>
+<li>Variation 3 (Provocative) works best for burned/skeptical audiences — use in pattern-interrupt formats (post-it notes, news callouts, one-line reframes).</li>
+<li>All three share the same structural insight: "the industry model is broken, and Sideo fixes it by inverting the risk." This is the message that should appear in every piece of creative.</li>
+</ul>
+</div>
+
+<!-- 2.6 Visual Proof Architecture -->
+<h3 id="s2-6">2.6 Visual Proof Architecture (5 Concepts)</h3>
+
+<div class="simple-explanation">
+Visual proof is anything the customer can SEE that proves the mechanism works. In a market with zero public reviews and no named reference customers, visual proof carries the entire burden of credibility. These five concepts are production-ready ideas for proving "Ferdig Først" without relying on testimonials that don't exist yet.
+</div>
+
+<div class="card">
+<h4>Concept 1: "The Build Reveal" — Screen Recording</h4>
+<p><strong>Why it works:</strong> Shows the mechanism in action. The customer sees a real website being built in real-time (sped up), then delivered to a real business owner's phone. Proves it's not vaporware.</p>
+<p><strong>Format:</strong> 30-60 second video. Split-screen: designer working on left, finished mobile view on right. End with the text message: "Your website is ready to review."</p>
+<p><strong>Production notes:</strong> Use a real trade business (plumber, electrician). Show industry-specific content being written. End with the CTA: "Want to see yours? Fill out the form below."</p>
+</div>
+
+<div class="card">
+<h4>Concept 2: "The Two-Price Comparison" — Whiteboard/Handwritten Math</h4>
+<p><strong>Why it works:</strong> Makes the price advantage undeniable through simple arithmetic. The research's proven winner: "Agency: 40,000 kr + 1,299 kr/mnd = 55,588 kr first year. Sideo: 8,400 kr/year. All included."</p>
+<p><strong>Format:</strong> Static image or short video. Whiteboard/Notes-app aesthetic. Handwritten numbers feel authentic, not polished.</p>
+<p><strong>Production notes:</strong> Never mention competitor names. Use categories: "Byrå" (Agency), "Fastpris-aktør" (Flat-price actor), Sideo. This ad concept has already been validated with 10/15 leads.</p>
+</div>
+
+<div class="card">
+<h4>Concept 3: "Before/After" — Real Business Transformation</h4>
+<p><strong>Why it works:</strong> Shows tangible result. "Before: Facebook page with a phone number. After: professional website with booking, prices, Google presence."</p>
+<p><strong>Format:</strong> Carousel or split-image. Left: screenshot of the business's old state (Facebook page, empty Google listing, or nothing). Right: finished Sideo website on mobile.</p>
+<p><strong>Production notes:</strong> REQUIRES real customer permission. This is currently blocked by the proof gap — prioritize collecting before/after permissions from early customers. Use blurred/anonymized versions in the interim.</p>
+</div>
+
+<div class="card">
+<h4>Concept 4: "The Guarantee Stack" — Visual Checklist</h4>
+<p><strong>Why it works:</strong> The 6-layer guarantee is Sideo's strongest sales asset. Visualizing it as a checklist makes it scannable and shareable.</p>
+<p><strong>Format:</strong> Static image. Clean checkmark list on a subtle background. Each guarantee on one line. "See it finished before you pay. No binding. Domain in your name. Response within 24h. No price surprises. 100% satisfied or we delete it."</p>
+<p><strong>Production notes:</strong> This can run as a standalone ad or as the second image in a carousel. Works at all sophistication stages because it pre-empts every common objection in one visual.</p>
+</div>
+
+<div class="card">
+<h4>Concept 5: "The Domain Proof" — Screenshot of Domain Registration</h4>
+<p><strong>Why it works:</strong> The "domain hostage" fear is the #1 unaddressed pain. A screenshot showing a domain registered in the CUSTOMER'S name (with Sideo as the service provider) is irrefutable proof that this is different.</p>
+<p><strong>Format:</strong> Static image or short video. Screenshot of a domain registration showing the customer's business name as the legal owner. Annotated with arrows pointing to "Registrant: Your Business Name" vs. the typical "Registrant: Some Agency AS."</p>
+<p><strong>Production notes:</strong> REQUIRES real customer domain registration. Can be created with the first customer who agrees. One of the most powerful potential proof points because no competitor can show this.</p>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Concepts 1, 2, and 4 can be produced immediately without customer permission — prioritize these for the launch batch.</li>
+<li>Concepts 3 and 5 require real customer data — these become available as the proof gap closes. They're the highest-impact visuals once available.</li>
+<li>The whiteboard math concept (#2) is already validated (10/15 leads). Scale it with multiple variants (different trades, different comparison angles).</li>
+<li>Visual proof compensates for the zero-review problem. Every ad should include at least one visual proof element.</li>
+</ul>
+</div>
+
+<!-- 2.7 Skepticism Pre-emption -->
+<h3 id="s2-7">2.7 Skepticism Pre-emption</h3>
+
+<div class="simple-explanation">
+The #1 emotion at purchase in this market is SKEPTICISM, not excitement. The customer isn't shopping for the best website — they're trying to avoid being scammed. Every objection must be anticipated and answered BEFORE the customer raises it, because once skepticism triggers, the sale is dead.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Objection</th><th>Why They Think This</th><th>The Reframe</th><th>Proof Point</th></tr></thead>
+<tbody>
+<tr>
+<td>"What's the catch? That's too cheap."</td>
+<td>Years of "free utkast" that turn out to be pressure-selling bait. Nothing is actually free/cheap.</td>
+<td>"We build it first because most people say yes when they see the finished site. The Free Website Guys (US) has proven the model for 298+ days — openness about the business model converts skeptics."</td>
+<td>Link to model explanation on landing page. Show the math: 18% higher close rate than traditional sales.</td>
+</tr>
+<tr>
+<td>"I'll be locked in / there are hidden binding terms"</td>
+<td>10+ years of industry abuse with auto-renewals, cancellation fees, and multi-year contracts.</td>
+<td>"No binding. That's in the contract — in plain text, not fine print. Cancel anytime. Domain in your name. If you leave, you take everything. We never hold anything hostage."</td>
+<td>Exit-terms as a feature: show the actual contract clause. "Read it with small print."</td>
+</tr>
+<tr>
+<td>"Will it get binding? Hidden costs?"</td>
+<td>"They always double the price at renewal" — one.com users' real experience.</td>
+<td>"The price you see is the price you pay. This year AND next year. 700 kr/month = 8,400 kr/year. Always."</td>
+<td>Price guarantee: "The price you see today is the same price in 12 months. We put that in writing."</td>
+</tr>
+<tr>
+<td>"I get enough work without a website"</td>
+<td>Word-of-mouth has worked so far. Why fix what isn't broken?</td>
+<td>"For every customer who finds you by word-of-mouth, three more Google your trade and call whoever shows up first. Right now, that's not you."</td>
+<td>Consumer behavior data: "If they don't have a website, I put them in my NOPE pile."</td>
+</tr>
+<tr>
+<td>"All website companies are scammers / cold callers"</td>
+<td>Real trauma from phone sales. NRK has covered the issue. "I feel a knot in my stomach" is a verbatim quote about phone sellers.</td>
+<td>"We never call you. We never ring. Inbound only. You found us, not the other way around. If that changes, run."</td>
+<td>Ad copy: "Sorry, we'll never call you." → Landing page emphasizes inbound-only model.</td>
+</tr>
+<tr>
+<td>"I can build it myself with Wix"</td>
+<td>DIY feels like the cheapest, most independent option.</td>
+<td>"You can. 10% of people who start a Wix site actually finish it. The hardest part isn't the building — it's the domain transfer, the hosting, the SEO setup. That's the minefield."</td>
+<td>The 10% completion stat. Customer quote: "These website builder services people refer to... they still require a bit of competence."</td>
+</tr>
+<tr>
+<td>"Why should I pay monthly when nothing changes?"</td>
+<td>Feels like paying for nothing. "Why pay monthly when nothing is being updated?"</td>
+<td>"Your monthly fee covers: domain, hosting, SSL, support, changes, and a real human who responds within 24 hours. The fee buys you peace of mind — not pixels."</td>
+<td>List everything included. Reframe from "website payment" to "business insurance for your digital presence."</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Every ad MUST answer "What's the catch?" and "What happens if I stop paying?" — the two questions every customer asks. The research calls these the questions every ad must address BEFORE the next step.</li>
+<li>Pre-empt phone-seller association aggressively: "We never call. Inbound only." This single line removes the #5 objection.</li>
+<li>Use contract transparency as a selling feature: show actual exit terms, not just claim "no binding."</li>
+<li>The monthly-fee objection needs a value-stack response, not a justification. List everything included; reframe as "peace of mind, not pixels."</li>
+<li>All seven objections come directly from verbatim customer quotes in the research — they're real, not hypothetical.</li>
+</ul>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PART 3: IGNITE -->
+<!-- ============================================================ -->
+
+<div class="part-header" id="part3">
+<h2>Part 3: IGNITE</h2>
+<p>Activate emotional triggers, build persuasion sequences, and design conversion amplifiers</p>
+</div>
+
+<!-- 3.1 Emotional Drivers per ICP -->
+<h3 id="s3-1">3.1 Emotional Drivers per ICP</h3>
+
+<div class="simple-explanation">
+Each ICP is driven by different fears, desires, and identity tensions. An ad that perfectly targets Morten's pride might completely miss Camilla's need for relief. This table maps the specific emotional levers for each ICP, so every ad can be precisely calibrated to its target.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>ICP</th><th>Primary Fear</th><th>Secret Desire</th><th>Identity Tension</th><th>Trigger Phrase</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>1. Morten</strong><br>Proud Tradesman</td>
+<td>Looking unprofessional despite doing excellent work. Losing jobs to less-skilled competitors who "look better online."</td>
+<td>Wants to be SEEN as professional as he actually IS. His hands build real things — his digital presence should match.</td>
+<td>"I'm great at my trade but useless with technology" — feels like admitting weakness in a world that judges you by your website.</td>
+<td>"Your work speaks for itself. But only if they can FIND you."</td>
+</tr>
+<tr>
+<td><strong>2. Camilla</strong><br>Busy Local Owner</td>
+<td>Another unfinished project. Another subscription she'll regret. Being made to feel stupid for not understanding tech.</td>
+<td>Someone to just TAKE IT OVER. Mental relief. "Can someone please just do this for me?"</td>
+<td>"I should be able to handle this myself" vs. "I literally don't have time for one more thing" — guilt for not doing it + exhaustion from trying.</td>
+<td>"Someone builds the whole thing. You just say yes or no."</td>
+</tr>
+<tr>
+<td><strong>3. Anders</strong><br>Burned Owner</td>
+<td>Being tricked again. Losing more money to empty promises. Looking like a fool for trusting another vendor.</td>
+<td>Finding ONE vendor he can actually trust. Not having to be suspicious of everything. Vindication for his past bad experiences.</td>
+<td>"I want to trust but I've been burned" — needs to protect himself but also knows he needs a website. Defensive skepticism vs. business necessity.</td>
+<td>"You're right to be skeptical. That's exactly why we show you everything first."</td>
+</tr>
+<tr>
+<td><strong>4. New Business Owner</strong><br>Digital Immigrant</td>
+<td>Making the wrong choice at the start. "What if I pick the wrong platform and have to redo everything later?"</td>
+<td>Check "website" off the startup list and never think about it again. Momentum — keep building the business, don't get stuck on the website.</td>
+<td>"I should probably learn this myself" vs. "I have a business to launch and 19 other things on my list."</td>
+<td>"You've got a business to build. Let someone else handle the website."</td>
+</tr>
+<tr>
+<td><strong>5. Invisible Professional</strong><br>Zero Web Presence</td>
+<td>Doesn't fear anything specific — doesn't think there's a problem yet. The underlying fear is word-of-mouth drying up without understanding why.</td>
+<td>More customers without changing how he works. "If a website made my phone ring more, I'd want that."</td>
+<td>"Word-of-mouth has always worked" vs. growing realization that fewer new customers are calling. Denial stage.</td>
+<td>"When someone Googles your trade in your area, who shows up? It's not you."</td>
+</tr>
+<tr>
+<td><strong>6. Platform Prisoner</strong><br>Stuck on Old Platform</td>
+<td>Losing the domain, email, and content during a switch. The transfer being a nightmare. Being stuck AGAIN.</td>
+<td>Freedom. Own his domain. Control his digital presence. Never be held hostage again.</td>
+<td>"I know I need to switch but I'm terrified of the migration" — the known bad vs. the unknown risk.</td>
+<td>"Your domain. Your content. Your name. From day one. And if you ever leave, it all goes with you."</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Match the trigger phrase to the ICP — never use a pride-based hook on someone who needs relief, or a liberation hook on someone in denial.</li>
+<li>The identity tension is where the real conversion lever lives. Ads that NAME the tension ("you're great at your trade but invisible online") break through because the customer feels understood.</li>
+<li>Anders (Burned Owner) requires the most proof — his fear of being tricked again is the highest barrier. Lead with guarantees, not promises.</li>
+<li>ICP 5 (Invisible Professional) requires a wake-up call, not a feature list. The ad must create awareness of a problem they don't yet feel.</li>
+</ul>
+</div>
+
+<!-- 3.2 Conversion Amplifiers -->
+<h3 id="s3-2">3.2 Conversion Amplifiers</h3>
+
+<div class="simple-explanation">
+Conversion amplifiers are the tools that turn interest into action: proof, urgency, risk removal, and offer architecture. In a high-skepticism market like Norwegian SMB websites, the hierarchy of proof and the way you remove risk matters more than the offer itself.
+</div>
+
+<h4>Proof Hierarchy (Strongest to Weakest for This Market)</h4>
+<ol>
+<li><strong>The Finished Website Itself</strong> — "See it before you pay" is the ultimate proof. The product IS the proof. (Currently available)</li>
+<li><strong>Named Customer References</strong> — "Ask Morten, the plumber in Skien" with industry + location + result. (NOT YET AVAILABLE — #1 priority gap)</li>
+<li><strong>Process Documentation</strong> — Screen recordings, build reveals, domain registration screenshots. Proves the mechanism works without requiring testimonials. (Available now)</li>
+<li><strong>Price Math / Comparison Tables</strong> — "Agency: 55,588 kr. Sideo: 8,400 kr." Numbers don't lie and are independently verifiable. (Available, validated)</li>
+<li><strong>Third-Party Reviews</strong> — Trustpilot, Google Reviews. (NOT AVAILABLE — no reviews exist. one.com has 24,597 reviews for comparison. Critical operational gap.)</li>
+</ol>
+
+<h4>Urgency Frames (Ethical, Not Manufactured)</h4>
+<ul>
+<li><strong>Opportunity cost urgency:</strong> "Every day without a website is a customer who called your competitor." — True, not manufactured.</li>
+<li><strong>Competitive window:</strong> "Hjemmesidehuset has 0 active ads right now. The Norwegian Meta feed for SMB websites is wide open. This window won't last." — True market timing.</li>
+<li><strong>Seasonal urgency:</strong> "Want your website ready before the autumn rush? Start now." — Category-appropriate, used by competitor Wud.</li>
+<li><strong>NEVER use:</strong> Discount urgency, fake scarcity ("only 3 spots left"), countdown timers. Sideo's rule: NEVER rabatt. Never inflated value anchors.</li>
+</ul>
+
+<h4>Risk Removal — The 6-Layer Guarantee Stack</h4>
+<ol>
+<li>See the finished site before paying</li>
+<li>No binding contract, no automatic renewal</li>
+<li>Domain in your name from day one</li>
+<li>Response within 24 hours from a real human</li>
+<li>No price surprises — the price you see is the price you pay, this year and next</li>
+<li>100% satisfied or we delete it</li>
+</ol>
+<p><strong>Stack deployment:</strong> Use 2-3 guarantees in ads (rotate which ones based on ICP). Use all 6 on the landing page. The full stack is the closer — it should appear after the mechanism reveal, before the CTA.</p>
+
+<h4>Offer Architecture (3 Tiers)</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tier</th><th>What</th><th>Price</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr>
+<td><span class="tag tag-green">Entry</span></td>
+<td>"Ferdig Først" — done-for-you website via Meta ads / inbound</td>
+<td>700 kr/month (8,400 kr/year, 0 kr upfront)</td>
+<td>Primary acquisition offer. High volume, low friction. All guarantees apply.</td>
+</tr>
+<tr>
+<td><span class="tag tag-yellow">Mid-Tier</span></td>
+<td>Outbound package — direct sales to larger businesses needing more pages/features</td>
+<td>14,900 kr one-time (separate track — NEVER mix with the 700 kr/mnd offer in the same ad)</td>
+<td>Higher-value customers who want more than a one-pager. Different funnel, different audience.</td>
+</tr>
+<tr>
+<td><span class="tag tag-purple">Premium</span></td>
+<td>Full digital presence package (website + booking + Google Business optimization)</td>
+<td>Custom pricing (not yet launched)</td>
+<td>Future expansion. Upsell path for existing 700 kr/mnd customers who want more.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>The product IS the proof — "see it before you pay" is the most powerful conversion amplifier. Every ad should anchor to this.</li>
+<li>Named customer references are the #1 missing proof element. Collecting 5-10 named references (industry + location + result) would transform conversion rates.</li>
+<li>Never use discount urgency — Sideo's rule is NEVER rabatt. Ethical urgency only: opportunity cost, competitive window, seasonal timing.</li>
+<li>The 700 kr/mnd and 14,900 kr offers MUST NEVER appear in the same ad. Different funnels, different audiences, different creative.</li>
+<li>Deploy 2-3 guarantees per ad (rotate), all 6 on the landing page. The guarantee stack is the closer, not the opener.</li>
+</ul>
+</div>
+
+<!-- 3.3 Persuasion Stack -->
+<h3 id="s3-3">3.3 Persuasion Stack (5 Positions)</h3>
+
+<div class="simple-explanation">
+The Persuasion Stack is a five-position sequence that builds conviction from attention to action. Each position serves a specific psychological function, and each has three length adaptations so the same structure works in a 15-second reel, a 60-second video, or a 5-minute explainer.
+</div>
+
+<div class="persuasion-position">
+<h4><span class="pos-num">1</span> Ego Activation</h4>
+<p><strong>Purpose:</strong> Hook attention by reflecting the customer's identity back at them. They should think: "This is about ME."</p>
+<div class="grid-2">
+<div>
+<p><strong>15-30s:</strong> "You're a plumber. Not a web designer. So why are you spending your evenings trying to figure out Wix?"</p>
+</div>
+<div>
+<p><strong>60-180s:</strong> "You built your business with your hands. You didn't learn your trade by watching YouTube tutorials — you apprenticed, you practiced, you earned it. So why does the internet make you feel like a beginner? Because the website industry was built by tech people FOR tech people. Nobody built it for tradespeople who just want their phone to ring."</p>
+</div>
+</div>
+<p><strong>3-5min:</strong> Open with a relatable character — "Let me tell you about Morten. 44, electrician in Skien, 6 employees. He's been in business since 2014, and his work is flawless. His Trustpilot? Perfect. His website? He doesn't have one. And that's not because he doesn't care. It's because every option he's looked at made him feel like a beginner at something he shouldn't have to be good at."</p>
+</div>
+
+<div class="persuasion-position">
+<h4><span class="pos-num">2</span> Identity Tension</h4>
+<p><strong>Purpose:</strong> Name the gap between who they ARE and how they APPEAR online. The tension creates discomfort — and discomfort creates urgency to resolve it.</p>
+<div class="grid-2">
+<div>
+<p><strong>15-30s:</strong> "Your work is professional. Your Google result isn't. That's costing you customers."</p>
+</div>
+<div>
+<p><strong>60-180s:</strong> "You know what happens when a potential customer Googles your business? If they find nothing — no website, no reviews, just a Facebook page with a phone number — they move on. They call whoever shows up first. And that competitor might do worse work than you. But they LOOK more professional. That's not fair. But that's how it works."</p>
+</div>
+</div>
+<p><strong>3-5min:</strong> Expand with the "NOPE pile" consumer insight: "Research shows that consumers who can't find a business website simply skip them. 'If they don't have a website, I put them in my NOPE pile.' That's a real quote from a real consumer. You're not losing customers because your work is bad. You're losing them because they never find you."</p>
+</div>
+
+<div class="persuasion-position">
+<h4><span class="pos-num">3</span> Mechanism Reveal</h4>
+<p><strong>Purpose:</strong> Introduce "Ferdig Først" as the solution to the tension. This is where the reframe lands: the industry model is broken, and Sideo fixes it.</p>
+<div class="grid-2">
+<div>
+<p><strong>15-30s:</strong> "We build your entire website. You see it finished. Then you decide. 700 kr/month. No catch."</p>
+</div>
+<div>
+<p><strong>60-180s:</strong> "Here's what nobody else does: we build your entire website first. Not a draft. Not a sketch. The real thing — designed, written, optimized, on a domain in YOUR name. You browse it. You show your wife. You show your employees. And then — only then — you decide. If you like it: 700 kr/month, everything included. If you don't: it disappears. You've paid nothing."</p>
+</div>
+</div>
+<p><strong>3-5min:</strong> Add the three-layer mechanism explanation (finished first + domain ownership + human support). Compare to industry standard. Include the whiteboard math: "Agency: 55,588 kr year one. Sideo: 8,400 kr year one. Same website. The difference? 47,188 kr — and you see ours before you pay."</p>
+</div>
+
+<div class="persuasion-position">
+<h4><span class="pos-num">4</span> Proof Stack</h4>
+<p><strong>Purpose:</strong> Overcome the skepticism that "this sounds too good to be true" with layered proof.</p>
+<div class="grid-2">
+<div>
+<p><strong>15-30s:</strong> "No binding. Domain in your name. See the site before you pay. What's the catch? There isn't one."</p>
+</div>
+<div>
+<p><strong>60-180s:</strong> Roll through the guarantee stack one by one. "First: you see the finished site before paying anything. Second: no binding — cancel anytime. Third: the domain is in YOUR name from day one. Fourth: a real person responds within 24 hours. Fifth: no price surprises — 700 kr this month, 700 kr next year. Sixth: 100% satisfied or we delete it."</p>
+</div>
+</div>
+<p><strong>3-5min:</strong> Add process proof (screen recording of a build), price comparison proof (whiteboard math), and if available, a customer reference. Address the top 2-3 objections directly.</p>
+</div>
+
+<div class="persuasion-position">
+<h4><span class="pos-num">5</span> Offer + Identity CTA</h4>
+<p><strong>Purpose:</strong> Close with an action that feels like an identity choice, not a purchase. They're not "buying a website" — they're becoming the kind of business owner who takes their online presence seriously.</p>
+<div class="grid-2">
+<div>
+<p><strong>15-30s:</strong> "Fill out the form below. We build it. You decide."</p>
+</div>
+<div>
+<p><strong>60-180s:</strong> "You're already good at what you do. Let's make sure the internet knows it. Fill out the form below — one question per page, takes 90 seconds. We build your site. You look at it. You decide. No one will call you. No one will pressure you. Your website. Your decision."</p>
+</div>
+</div>
+<p><strong>3-5min:</strong> End with the identity transformation: "A year from now, when someone Googles your business, they'll find a professional website that shows exactly who you are and what you do. And every time the phone rings with a new customer, you'll know: that's the website working. Fill out the form. Let's build it."</p>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>The 5-position stack works at any length — 15 seconds or 5 minutes. The structure stays the same; only the depth changes.</li>
+<li>Position 3 (Mechanism Reveal) is the most critical — it's the "a-ha" moment. Never skip it, even in the shortest format.</li>
+<li>Position 5 CTA MUST match Sideo's rules: "Fill out the form below" (never "Order now" or "Buy here"). One question per page on the lead form.</li>
+<li>The identity CTA ("become the kind of business owner who...") converts better than the transactional CTA ("get a website for...") for this audience.</li>
+</ul>
+</div>
+
+<!-- 3.4 Humor Principles -->
+<h3 id="s3-4">3.4 Humor Principles</h3>
+
+<div class="simple-explanation">
+Humor in performance marketing is a scalpel, not a sledgehammer. It can disarm skepticism and make ads memorable — but in a market traumatized by scams, the wrong joke reads as "they're not taking my money seriously." This section defines where humor works, what type, and what's off-limits.
+</div>
+
+<h4>Is Humor Appropriate?</h4>
+<p><strong>Yes, but carefully.</strong> The research explicitly approves "procrastination humor" and "native formats" (post-it notes, Notes-app lists, brakka-dialog). Humor works when it targets the SITUATION (the absurdity of DIY, the nephew who was supposed to build the website), never the PERSON.</p>
+
+<h4>What Type Works</h4>
+<ul>
+<li><strong>Self-deprecating procrastination humor:</strong> "Fix the website: 2019, 2021, 2023... maybe 2026?" (Notes-app format, validated angle concept)</li>
+<li><strong>Relatable absurdity:</strong> "Your nephew said he'd build your website 7 years ago. He's now 25, lives in Oslo, and the website still says 'Under Construction.'"</li>
+<li><strong>Dry Norwegian understatement:</strong> "We build your website. You look at it. You say 'that's fine.' Done." — matches the cultural tone</li>
+</ul>
+
+<h4>Off-Limits</h4>
+<ul>
+<li>Never mock the customer's technical incompetence — they're already ashamed of it</li>
+<li>Never joke about competitor scams — the trauma is too real</li>
+<li>Never use sarcasm about price ("Only 700 kr? What a bargain!") — they'll think you're hiding something</li>
+<li>Never use Albert's name, personal brand, or founder identity in humor — per brand guidelines</li>
+</ul>
+
+<h4>3 Example Humor Angles</h4>
+<ol>
+<li><strong>"The To-Do List"</strong> — Notes-app screenshot. Items crossed out: "Buy work van. Register AS. Get insurance." Items NOT crossed out: "Make website (2019)." "Make website (2021)." "Make website (2023)." New item: "Let someone else make the damn website (2026)."</li>
+<li><strong>"The Nephew"</strong> — Post-it note or text message format: "Hey, did you ever finish the website?" / "Uncle, I'm in a meeting." / "You've been in a meeting since 2019." Caption: "There's a faster way. We build it. You see it. You decide."</li>
+<li><strong>"The Electrician and the Internet"</strong> — Brakka-dialog (construction site banter): "So did you make a website?" / "Yeah, I Googled 'how to make a website.' Then I Googled 'how to give up on making a website.'" / "Should've just let someone build it for you." Caption: "700 kr/month. Finished before you pay."</li>
+</ol>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Humor works when it targets the SITUATION, never the person. Procrastination, DIY failure, and the nephew are all safe targets.</li>
+<li>Native formats (Notes-app, post-it, text messages) outperform polished formats for humor — they feel real.</li>
+<li>Keep humor in the hook (first 3 seconds). The mechanism and CTA should be played straight.</li>
+<li>Test humor angles against non-humor angles at the same awareness level — humor drives engagement but doesn't always drive conversion.</li>
+</ul>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PART 4: VARIATE -->
+<!-- ============================================================ -->
+
+<div class="part-header" id="part4">
+<h2>Part 4: VARIATE</h2>
+<p>Turn strategy into production-ready angle cards, format assignments, and a ranked launch batch</p>
+</div>
+
+<!-- 4.1 Angle Cards -->
+<h3 id="s4-1">4.1 Angle Cards (14 Total)</h3>
+
+<div class="simple-explanation">
+Each angle card is a production brief for ONE distinct ad concept. It specifies who the ad targets (ICP), what sophistication stage it operates at, the hook variants to test, how it connects to the Sideo mechanism, and compliance considerations. Fourteen angles give the creative team enough variety to test across audiences and sophistication levels while staying focused.
+</div>
+
+<!-- Angle Card 1 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 1: "The Domain Hostage"</h4>
+<span class="tag tag-blue">ICP 3 & 6</span>
+<span class="tag tag-yellow">Stage 3-4</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"He stopped paying. The agency shut down the site. And kept the domain. Totally legal."</li>
+<li>"Do you know whose name your domain is registered in? If you're not sure — that's the problem."</li>
+<li>"Your domain. Your content. Your name. From day one. Sound obvious? It's not — check who owns yours."</li>
+<li>"When you stop paying your current web provider, what happens to your domain?"</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Sideo registers every domain in the customer's legal name from day one. If they ever leave, the domain stays with them. This directly addresses the #1 unaddressed fear in the research — being held hostage by a vendor who owns your domain.</p>
+<p><strong>Production Notes:</strong> Post-it / Notes-app format. Story tone, not accusatory. 15-30s read. CTA: "Fill out the form below." Compliance: factual claims only — no naming competitors. The domain ownership claim must be verifiable.</p>
+</div>
+
+<!-- Angle Card 2 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 2: "The 10-Year Customer"</h4>
+<span class="tag tag-red">ICP 3</span>
+<span class="tag tag-yellow">Stage 3-4</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"He paid for 10 years. The website was never updated. Not once."</li>
+<li>"10 years. Same template. Same price. Same broken 'Contact Us' form."</li>
+<li>"How much have you paid your website provider over the last 5 years? Now look at your website. Was it worth it?"</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Based on real Trustpilot review: "I've been a customer at Hjemmesidehuset for about 10 years. The website I've paid for during the entire period has barely been updated." Sideo's mechanism: finished before payment + ongoing updates + real human support within 24 hours. The old model makes money from inertia; Sideo makes money from satisfaction.</p>
+<p><strong>Production Notes:</strong> News-callout / meme format. Does NOT name Hjemmesidehuset. Uses category language ("your web provider"). CTA: "Fill out the form below." Target: burned owners who recognize their own story.</p>
+</div>
+
+<!-- Angle Card 3 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 3: "Finished vs. Draft"</h4>
+<span class="tag tag-green">ICP 1 & 2</span>
+<span class="tag tag-blue">Stage 3</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Everyone offers you a free draft within 24 hours. We give you the whole finished website."</li>
+<li>"A draft is a sketch. A finished site is a website. Know the difference before you sign anything."</li>
+<li>"'Gratis utkast' means 'free sketch.' We don't do sketches. We build the real thing — and you see it before you pay."</li>
+<li>"Others promise a draft. We promise the finished product. Before you pay anything."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Direct differentiation against the "gratis utkast" commodity wave (4+ actors now claim free drafts). Sideo's mechanism delivers a complete, finished website — not a pressure-selling sketch. This distinction is the clearest competitive separator.</p>
+<p><strong>Production Notes:</strong> Side-by-side comparison visual. Left: "Draft" (wireframe/sketch). Right: "Finished" (polished mobile site). Static image format. CTA: "Fill out the form below." Compliance: can reference "others" generically, not by name.</p>
+</div>
+
+<!-- Angle Card 4 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 4: "The Google Fear"</h4>
+<span class="tag tag-blue">ICP 1 & 5</span>
+<span class="tag tag-yellow">Stage 2 (Problem Aware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"When a new customer Googles your business, what do they find?"</li>
+<li>"Your customers Google you before they call. What do they see?"</li>
+<li>"The plumber across town has a website. His phone rings. Yours doesn't. Same quality work."</li>
+<li>"If they don't have a website, I put them in my NOPE pile. — Real consumer, Reddit."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Connects the problem (invisibility on Google) to the solution (a finished website in 24 hours) without requiring technical knowledge from the customer. Validated at 98 kr CPL in previous testing.</p>
+<p><strong>Production Notes:</strong> Statisk ad, long body text. Pain-narrative style modeled on The Free Website Guys (136d runtime). Industry-specific variant: name a concrete trade ("the plumber in Skien who never sees the job"). CTA: "Fill out the form below."</p>
+</div>
+
+<!-- Angle Card 5 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 5: "Two Buttons / Price Math"</h4>
+<span class="tag tag-purple">ICP 2 & 3</span>
+<span class="tag tag-blue">Stage 3-4 (Product Aware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Agency: 40,000 kr + 1,299 kr/month. Sideo: 700 kr/month. Both build the whole website."</li>
+<li>"How much does a website REALLY cost the first year? We did the math."</li>
+<li>"28,950 kr vs. 8,400 kr. Same type of site. One includes everything."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Honest total-price comparison. Agency first year = 55,588 kr. "Cheap fastpris" first year = 28,950 kr. Sideo first year = 8,400 kr all included. The math is the mechanism — it sells itself. Validated: 10/15 leads in previous testing.</p>
+<p><strong>Production Notes:</strong> Whiteboard / Notes-app / handwritten math format. Never name specific competitors — use categories. CTA: "Fill out the form below." This is a proven winner — don't modify the core mechanic, just create new visual variants.</p>
+</div>
+
+<!-- Angle Card 6 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 6: "The Honest Total Price Table"</h4>
+<span class="tag tag-yellow">ICP 2 & 3</span>
+<span class="tag tag-blue">Stage 3-4 (Solution Aware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"What does a website ACTUALLY cost the first year? (With a table that doesn't lie.)"</li>
+<li>"Here's what nobody tells you: the '9,990 kr' website actually costs 28,950 kr the first year."</li>
+<li>"The price you see is the price you pay. This year AND next year. Wild concept, right?"</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Expands the two-button concept into a full comparison table. Columns: Provider type, Setup, Monthly, Add-ons, Year 1 Total. Sideo's row is clean: 0 kr setup, 700 kr/month, 0 kr add-ons, 8,400 kr total. No asterisks.</p>
+<p><strong>Production Notes:</strong> Whiteboard/Notes-app format. The ad literally writes itself — let the math do the talking. Self-researching: the ad notes say "regnestykket skriver annonsen selv" (the math writes the ad itself). CTA: "Fill out the form below."</p>
+</div>
+
+<!-- Angle Card 7 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 7: "Anti-Phone Seller"</h4>
+<span class="tag tag-red">ICP 3</span>
+<span class="tag tag-purple">Stage 4 (Unaware-ish)</span>
+<span class="tag tag-yellow">Compliance: Yellow</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Sorry, we'll never call you."</li>
+<li>"We don't ring. We don't cold call. If you want a website, you come to us."</li>
+<li>"Every other website company calls you at dinner. We wait for you to find us."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Targets pain #7 (phone-seller trauma / scam fatigue). Positions Sideo as the anti-phone-seller by leading with what they DON'T do. Then the mechanism: "When you do come to us, we build the whole thing first. You see it. You decide. No pressure."</p>
+<p><strong>Production Notes:</strong> Apology-letter format. Clean text, no images. "We'll never call you. We'll never ring. If you want to see what we can build for you, fill out the form below. We'll send you the finished site." Compliance: Yellow — avoid implying ALL competitors cold call (some do, not all). Use "many" or "some" qualifiers.</p>
+</div>
+
+<!-- Angle Card 8 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 8: "The Nephew / To-Do List"</h4>
+<span class="tag tag-green">ICP 1 & 2</span>
+<span class="tag tag-yellow">Stage 2 (Problem Aware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Fix the website: 2019. Fix the website: 2021. Fix the website: 2023. Let someone else fix the website: 2026."</li>
+<li>"Your nephew was supposed to build your website. He's now 25 and still hasn't."</li>
+<li>"Year 7 of 'I'll get around to the website eventually.'"</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Procrastination humor taps into the universal truth: they've been putting off the website for years because every option required THEIR time and effort. Sideo eliminates that barrier: "We build it. You see it. You decide."</p>
+<p><strong>Production Notes:</strong> Notes-app screenshot or post-it note format. Approved native format. Humor in hook, straight mechanism in body. CTA: "Fill out the form below." Target: problem-aware audiences who know they need a website but keep postponing.</p>
+</div>
+
+<!-- Angle Card 9 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 9: "The Catch Question"</h4>
+<span class="tag tag-purple">ICP 2 & 3</span>
+<span class="tag tag-blue">Stage 3-4 (Product Aware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"What's the catch? — The whole ad is the answer."</li>
+<li>"700 kr/month. Finished before you pay. No binding. 'What's the catch?' — Here's the truth."</li>
+<li>"You're going to ask 'what's the catch.' Good. Here it is."</li>
+<li>"Hva er haken? — La oss ta det."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> The research mandates that every ad must answer "what's the catch?" and "what happens if I stop paying?" This angle makes that answer the ENTIRE ad. Radical openness as a trust-building mechanism, modeled on The Free Website Guys (proven over 298 days).</p>
+<p><strong>Production Notes:</strong> Long-form text ad. The entire body answers the two questions in detail. Transparent tone. CTA: "Fill out the form below." This angle can also work as a video: founder (not Albert — use a relatable trade person) looking at camera, answering the questions directly.</p>
+</div>
+
+<!-- Angle Card 10 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 10: "The Facebook Page Isn't Enough"</h4>
+<span class="tag tag-blue">ICP 5</span>
+<span class="tag tag-red">Stage 2 (Unaware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"A Facebook page is not a website. And your customers know it."</li>
+<li>"Social media is rented space. Your website is your home."</li>
+<li>"Your Facebook page doesn't show up on Google. Your website does."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Targets ICP 5 (Invisible Professionals) who think a Facebook page is sufficient. Consumer quotes prove the point: "A Facebook page isn't going to rank in Google." The mechanism: "We build a real website that shows up when people Google your trade."</p>
+<p><strong>Production Notes:</strong> Side-by-side visual: Facebook page vs. Google search result showing a proper website. Static format. Norwegian-specific: use a real trade in a real city. CTA: "Fill out the form below."</p>
+</div>
+
+<!-- Angle Card 11 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 11: "The 3-Second Rule"</h4>
+<span class="tag tag-green">ICP 1 & 4</span>
+<span class="tag tag-yellow">Stage 2-3</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Do you know the 3-second rule for websites? How long a customer spends deciding whether to call you — or leave."</li>
+<li>"3 seconds. That's how long someone spends deciding if your business is worth calling."</li>
+<li>"The 3-second rule: if your website doesn't look professional in 3 seconds, they're gone."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Modeled on Cure design's 150-day proven hook ("Kjenner du til 3-sekunders regelen for nettsider?"). Connects to Sideo's mechanism: "We build sites that pass the 3-second test — and you see yours before you pay."</p>
+<p><strong>Production Notes:</strong> Question-hook format. Can be static or video. Works as a scroll-stopping opener. Body text explains the rule, then pivots to Sideo's mechanism. CTA: "Fill out the form below."</p>
+</div>
+
+<!-- Angle Card 12 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 12: "The Google Search" — Pain Narrative</h4>
+<span class="tag tag-blue">ICP 1 & 5</span>
+<span class="tag tag-yellow">Stage 2 (Problem Aware)</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Your customers Google you before they call. And... nothing."</li>
+<li>"Then they Google you. And nothing comes up. That's where interest quietly dies."</li>
+<li>"Customers Google the plumber before calling. What do they find for YOUR business?"</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Pain-narrative modeled on The Free Website Guys' proven 136-day ad: "Then they Google you. And... nothing. That's where interest quietly dies." Sideo variant: industry-specific (name a trade, name a city). The mechanism lands as the resolution: "We build you a site that shows up."</p>
+<p><strong>Production Notes:</strong> Static ad, long body text. Industry-specific variant: "The plumber in Skien who never sees the job he lost." CTA: "Fill out the form below." This pattern is proven at 98 kr CPL.</p>
+</div>
+
+<!-- Angle Card 13 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 13: "Founder Mechanism Video"</h4>
+<span class="tag tag-green">ICP 1 & 2</span>
+<span class="tag tag-blue">Stage 3</span>
+<span class="tag tag-yellow">Compliance: Yellow</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"We see 3 things when we look at a website: Does the customer trust you? Do they understand what you offer? Does the site load fast enough?"</li>
+<li>"I build websites for small businesses. Here's what most people get wrong."</li>
+<li>"Here's why most small business websites don't work — and it's not what you think."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> Modeled on Lukas from Aluva (63-day runtime, high trust). A relatable person (tradesperson-relatable, NOT Albert) on camera explains the 3 things that matter for a small business website, then reveals: "And you see the whole finished site before you pay anything."</p>
+<p><strong>Production Notes:</strong> Video, 60-180 seconds. Founder/employee on camera (NOT Albert per brand rules). Trade-relatable appearance. Shot in a work environment, not a studio. Compliance: Yellow — must not claim specific conversion results without data. Keep to general principles.</p>
+</div>
+
+<!-- Angle Card 14 -->
+<div class="angle-card">
+<div class="card-header">
+<h4>Angle 14: "The Draft Announcement"</h4>
+<span class="tag tag-green">ICP 1, 2, 4</span>
+<span class="tag tag-blue">Stage 2-3</span>
+<span class="tag tag-green">Compliance: Green</span>
+</div>
+<p><strong>Hook Variants:</strong></p>
+<ol>
+<li>"Everyone promises you a free draft in 24 hours. A draft is a sketch. We deliver the whole finished website — and you pay only if you want it."</li>
+<li>"Gratis utkast in 24 timer? An utkast is NOT a finished website. Here's the difference."</li>
+<li>"Stop settling for drafts. See your entire finished website before you pay."</li>
+</ol>
+<p><strong>Mechanism Tie-In:</strong> News-callout format. Multiple ad30 variants. Escalates the "gratis utkast" claim: "Everyone promises a draft. We deliver the real thing." The distinction between "utkast" (sketch) and "ferdig nettside" (finished website) is the clearest competitive separator in the market.</p>
+<p><strong>Production Notes:</strong> News-callout format (approved style). Create 3+ ad30 variants with different lengths. Static. CTA: "Fill out the form below." Can run alongside existing winners to replace existing variants.</p>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>14 angle cards cover all 6 ICPs and sophistication stages 2-5. Each angle feels like a DIFFERENT ad targeting a different emotional doorway.</li>
+<li>Angles 4, 5, and 12 are already validated (98 kr CPL, 10/15 leads) — scale these first with new visual variants.</li>
+<li>Angles 1 and 10 target the most underserved ICPs (Platform Prisoner, Invisible Professional) — test these for untapped audience expansion.</li>
+<li>All angles follow Sideo's CTA rules: "Fill out the form below," never "Order now." No logos, no Albert's name.</li>
+</ul>
+</div>
+
+<!-- 4.2 Format Assignment Matrix -->
+<h3 id="s4-2">4.2 Format Assignment Matrix</h3>
+
+<div class="simple-explanation">
+Different angle types work best in different formats. This matrix maps each format to the angles that suit it, along with length and production cost estimates — so the creative team knows exactly what to build.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Format</th><th>Best For Angles</th><th>Length</th><th>Cost Estimate</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Post-it / Notes-app (static)</td><td>1, 2, 5, 6, 8</td><td>1 image + caption</td><td>Low (30 min)</td><td>Top-performing native format. Feels real, not polished. Handwritten aesthetic.</td></tr>
+<tr><td>News-callout (static)</td><td>3, 7, 14</td><td>1 image + long body</td><td>Low (30 min)</td><td>Approved style. Multiple ad30 variants per concept.</td></tr>
+<tr><td>Whiteboard math (static/video)</td><td>5, 6</td><td>1 image or 15-30s video</td><td>Low-Med</td><td>Proven winner. Numbers sell themselves.</td></tr>
+<tr><td>Long-form text ad (static)</td><td>4, 9, 12</td><td>Image + 200-400 word body</td><td>Low</td><td>Pain-narrative style. Proven at 136d+ runtime (TFWG model).</td></tr>
+<tr><td>Side-by-side comparison (static)</td><td>3, 10</td><td>1 image</td><td>Low</td><td>Visual split: before/after, draft/finished, Facebook page/website.</td></tr>
+<tr><td>Founder/employee video</td><td>11, 13</td><td>60-180s</td><td>Medium</td><td>Relatable person on camera. NOT Albert. Trade-appropriate setting.</td></tr>
+<tr><td>Screen recording</td><td>Visual Proof Concept 1</td><td>30-60s</td><td>Medium</td><td>Shows the build process. Proves the mechanism visually.</td></tr>
+<tr><td>Carousel</td><td>Visual Proof Concept 3</td><td>3-5 images</td><td>Low-Med</td><td>Before/after transformation. Requires customer permission.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Native formats (post-it, Notes-app, whiteboard) outperform polished designs in this market — prioritize them.</li>
+<li>70% of the launch batch can be produced in under 1 hour per variant at low cost — no production bottleneck.</li>
+<li>Video formats (founder, screen recording) require more investment but build trust faster — plan 2-3 video assets for the first month.</li>
+<li>Every format must follow Sideo's rules: no logo, no Albert, CTA is "fill out the form below," native > polished.</li>
+</ul>
+</div>
+
+<!-- 4.3 Production Non-Negotiables -->
+<h3 id="s4-3">4.3 Production Non-Negotiables (4 Rules)</h3>
+
+<div class="simple-explanation">
+These are absolute rules for every piece of creative — no exceptions, no "just this once." They come directly from the brand research and Sideo's brand guidelines. Breaking any of them damages trust or violates the brand's positioning.
+</div>
+
+<ol>
+<li><strong>Never use logos, never use Albert's name or person.</strong> The brand is Sideo, not a founder. Ads should feel like they come from a service, not a personality. The research explicitly states: "Aldri logo, aldri Alberts navn/person."</li>
+<li><strong>CTA is ALWAYS "Fill out the form below." Never "Order now," "Buy here," or "Book a call."</strong> The form is one question per page + a DQ (disqualification) question, leading to GHL Nettside Pipe. This matches the "see it before you decide" positioning — the CTA is an invitation, not a commitment.</li>
+<li><strong>Every ad must answer "What's the catch?" and "What happens if I stop paying?" BEFORE the CTA.</strong> These are the two questions every prospect asks. Answer them in the ad body or as part of the guarantee stack. The research mandates this: "Hver annonse må svare på 'Hva er haken?' og 'Hva skjer hvis jeg slutter å betale?' FØR neste steg."</li>
+<li><strong>NEVER use discounts, inflated value anchors, or fake scarcity.</strong> No "50% off," no "was 14,900 kr now 700 kr," no countdown timers, no "only 3 spots left." The brand rule is absolute: "ALDRI rabatt. Aldri inflaterte verdianker-poster." This protects the brand from appearing like the scam operators the customer already fears.</li>
+</ol>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>These four rules are non-negotiable across ALL creative — print them and pin them above the production desk.</li>
+<li>Rule #3 (answer the two questions) is the most commonly skipped — audit every ad against it before publishing.</li>
+<li>Rule #4 (no discounts) differentiates Sideo from Webaro ("50% RABATT!") and every other player using urgency tactics.</li>
+</ul>
+</div>
+
+<!-- 4.4 Recommended Launch Batch -->
+<h3 id="s4-4">4.4 Recommended Launch Batch (Top 10)</h3>
+
+<div class="simple-explanation">
+Of the 14 angles, these 10 should launch first — ranked by potential impact, production feasibility, and testing value. The first batch should include proven winners (to generate immediate revenue) alongside new concepts (to expand the audience).
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rank</th><th>Angle</th><th>Format</th><th>Why First</th><th>Est. Production</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Angle 4:</strong> The Google Fear</td><td>Static, long body</td><td>Already validated at 98 kr CPL. Scale with industry-specific variants.</td><td>30 min / variant</td></tr>
+<tr><td>2</td><td><strong>Angle 5:</strong> Two Buttons / Price Math</td><td>Whiteboard static</td><td>Validated (10/15 leads). Create new visual variants only.</td><td>30 min / variant</td></tr>
+<tr><td>3</td><td><strong>Angle 12:</strong> The Google Search — Pain Narrative</td><td>Static, long body</td><td>Proven pattern (TFWG 136d). Norwegian trade-specific variant.</td><td>30 min</td></tr>
+<tr><td>4</td><td><strong>Angle 3:</strong> Finished vs. Draft</td><td>Side-by-side static</td><td>Direct counter to "gratis utkast" commodity wave. Clear differentiation.</td><td>45 min</td></tr>
+<tr><td>5</td><td><strong>Angle 1:</strong> The Domain Hostage</td><td>Post-it / Notes-app</td><td>#1 unaddressed fear. Zero competitors mention it. High-impact gap claim.</td><td>30 min</td></tr>
+<tr><td>6</td><td><strong>Angle 9:</strong> The Catch Question</td><td>Long-form text</td><td>Addresses the dominant buying emotion (skepticism) head-on.</td><td>45 min</td></tr>
+<tr><td>7</td><td><strong>Angle 8:</strong> The Nephew / To-Do List</td><td>Notes-app static</td><td>Procrastination humor — high engagement, problem-aware audience.</td><td>20 min</td></tr>
+<tr><td>8</td><td><strong>Angle 11:</strong> The 3-Second Rule</td><td>Static or short video</td><td>Proven hook pattern (Cure 150d). Question-format scroll-stopper.</td><td>30 min</td></tr>
+<tr><td>9</td><td><strong>Angle 6:</strong> Honest Total Price Table</td><td>Whiteboard/Notes-app</td><td>Expands proven price-math concept. Self-writing ad.</td><td>30 min</td></tr>
+<tr><td>10</td><td><strong>Angle 10:</strong> Facebook Page Isn't Enough</td><td>Side-by-side static</td><td>Targets unaware ICP 5 — untapped audience with cheapest CPM.</td><td>30 min</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Total estimated production time for launch batch:</strong> ~5.5 hours for 10 angles with variants. All can be produced in a single production day.</p>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Rank 1-3 are proven winners — scale these immediately with new variants. Don't reinvent, iterate.</li>
+<li>Rank 4-6 are strategic differentiators — they claim territory no competitor occupies. Test aggressively.</li>
+<li>Rank 7-10 expand the audience — humor and unaware-targeting ads bring new people into the funnel.</li>
+<li>Angles 2, 7, 13, and 14 are held back for Week 2-3 — introduce them after the first batch generates data on which ICPs and stages convert best.</li>
+</ul>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PART 5: EVOLVE -->
+<!-- ============================================================ -->
+
+<div class="part-header" id="part5">
+<h2>Part 5: EVOLVE</h2>
+<p>Diagnose performance, extract patterns, and build a sustainable creative production system</p>
+</div>
+
+<!-- 5.1 Diagnostic Framework -->
+<h3 id="s5-1">5.1 Diagnostic Framework</h3>
+
+<div class="simple-explanation">
+When an ad underperforms, the temptation is to "make a new one." But most performance problems have specific causes that can be diagnosed and fixed. This framework maps 8 common metric failures to their likely cause and the correct fix — so the team diagnoses BEFORE producing.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Metric Failure</th><th>Likely Cause</th><th>Diagnosis</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Low CTR (&lt;1%)</td><td>Hook isn't stopping the scroll</td><td>The first 3 seconds / first line aren't pattern-interrupting enough, or the ad looks too polished (not native).</td><td>Test new hook variants. Switch to native format (post-it, Notes-app). Make the opening more specific to the trade.</td></tr>
+<tr><td>High CTR, low conversion</td><td>Landing page disconnect</td><td>The ad promises something the landing page doesn't deliver. Or the landing page asks for too much too soon.</td><td>Ensure landing page mirrors ad language exactly. Reduce form friction (one question per page). Add guarantee stack above fold.</td></tr>
+<tr><td>High CPM</td><td>Audience too narrow or saturated</td><td>The targeting is too tight, or the audience has seen too many impressions (frequency fatigue).</td><td>Broaden targeting. Create new visual variants for the same angle. Expand to adjacent ICPs.</td></tr>
+<tr><td>High CPC but decent CTR</td><td>Audience quality issue</td><td>Clicks from curious but unqualified users. The ad is entertaining but not filtering.</td><td>Add qualifying language in the ad body: "For businesses in Norway with 1-20 employees." Add DQ question to form.</td></tr>
+<tr><td>Leads but no sales</td><td>Lead quality or follow-up gap</td><td>The leads are real but not ready to buy, or the follow-up sequence isn't matching the ad's tone/promise.</td><td>Add pre-qualification to the form. Ensure follow-up references the specific ad promise. Time follow-up within 24h (matching the guarantee).</td></tr>
+<tr><td>Great Week 1, drops Week 3+</td><td>Creative fatigue</td><td>The audience has saturated. Same people seeing the same ad.</td><td>Introduce the next angle from the launch batch. Keep the winning angle alive but with new visual variants.</td></tr>
+<tr><td>Good engagement, zero clicks</td><td>CTA weakness or missing CTA</td><td>People like the content but don't know what to do next.</td><td>Make CTA explicit and early: "Fill out the form below." Add urgency (opportunity cost, not fake scarcity).</td></tr>
+<tr><td>Low relevance score</td><td>Audience-message mismatch</td><td>The ad is reaching people who don't resonate with the angle.</td><td>Tighten audience targeting to match the ICP. Test same message with narrower interest/behavior targeting.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Diagnose BEFORE producing. Most underperformance has a specific cause that a new ad won't fix.</li>
+<li>"High CTR, low conversion" is the most common and most expensive failure — always check the landing page first.</li>
+<li>Creative fatigue (good Week 1, drops Week 3) is solved by introducing the NEXT angle, not modifying the current one.</li>
+<li>Follow-up timing must match the guarantee: "response within 24 hours." If the lead hears nothing for 48h, the guarantee is already broken.</li>
+</ul>
+</div>
+
+<!-- 5.2 Pattern Extraction Questions -->
+<h3 id="s5-2">5.2 Pattern Extraction Questions (10)</h3>
+
+<div class="simple-explanation">
+After 2-4 weeks of running ads, patterns emerge. These ten questions help the team extract insights from performance data — turning raw metrics into strategic decisions for the next creative cycle.
+</div>
+
+<ol>
+<li><strong>Which ICP is converting at the lowest CPL?</strong> Double down on their emotional doorway for the next batch.</li>
+<li><strong>Which hook pattern has the longest runtime before fatigue?</strong> This is the most sustainable creative — replicate its structure with new content.</li>
+<li><strong>Which format (static/video/carousel) generates the most qualified leads?</strong> Not just cheapest clicks — track which format produces leads that actually become customers.</li>
+<li><strong>Which sophistication stage is cheapest to reach?</strong> If Stage 2 (problem-aware) is cheapest, expand unaware-targeting. If Stage 3-4 is cheapest, deepen mechanism messaging.</li>
+<li><strong>Are industry-specific variants outperforming generic versions?</strong> If "the plumber in Skien" outperforms "your business," create more trade-specific variants.</li>
+<li><strong>Which of the two mandatory questions ("What's the catch?" / "What happens if I stop paying?") appears more in comments and messages?</strong> That's the objection to answer more prominently in the next batch.</li>
+<li><strong>Is humor outperforming or underperforming straight approaches?</strong> If humor has high engagement but low conversion, it's entertainment, not advertising. Adjust.</li>
+<li><strong>What's the average time from lead to sale?</strong> If it's longer than 48 hours, the follow-up sequence needs optimization — the "24h human response" guarantee is at risk.</li>
+<li><strong>Which competitor's ad style is getting the most runtime?</strong> Check the Airtable tracker monthly. If a competitor's pattern runs 100+ days, it's a proven concept worth adapting.</li>
+<li><strong>Are any ads generating negative comments about Sideo specifically?</strong> Negative comments about the INDUSTRY are fine (they validate the problem). Negative comments about SIDEO indicate a trust or positioning issue to address.</li>
+</ol>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Run these questions every 2 weeks against live data. The answers drive the next creative batch.</li>
+<li>Questions 1-4 are about EFFICIENCY — where to spend more/less budget.</li>
+<li>Questions 5-8 are about CREATIVE DIRECTION — what to build next.</li>
+<li>Questions 9-10 are about COMPETITIVE INTELLIGENCE — what's changing in the market.</li>
+</ul>
+</div>
+
+<!-- 5.3 Four-Week Production Workflow -->
+<h3 id="s5-3">5.3 Four-Week Production Workflow</h3>
+
+<div class="simple-explanation">
+A structured production workflow prevents the two most common creative team failures: producing too little (running out of fresh creative) and producing too much (burning resources on untested concepts). This four-week cycle balances production with testing and optimization.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Week</th><th>Activities</th><th>Output</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Week 1: Launch</strong></td>
+<td>Produce launch batch (Rank 1-10 from Section 4.4). Set up tracking. Launch all 10 angles with 2-3 hook variants each.</td>
+<td>20-30 ad variants live. Baseline metrics established.</td>
+</tr>
+<tr>
+<td><strong>Week 2: Monitor & Iterate</strong></td>
+<td>Review Week 1 performance. Kill underperformers (&lt;0.5% CTR after 1,000 impressions). Create new visual variants for top 3 performers. Introduce held-back angles (2, 7, 13, 14).</td>
+<td>5-8 new variants of winners. 4 new angle launches. First pattern data.</td>
+</tr>
+<tr>
+<td><strong>Week 3: Optimize & Expand</strong></td>
+<td>Run Pattern Extraction Questions. Create trade-specific variants for winning angles. Test new audience segments for winning hooks. Review landing page conversion.</td>
+<td>10-15 trade-specific variants. Audience expansion tests. Landing page optimization if needed.</td>
+</tr>
+<tr>
+<td><strong>Week 4: Analyze & Plan</strong></td>
+<td>Full performance review. Update competitor monitoring (check Meta Ad Library for new entrants). Plan next month's creative based on what worked. Identify new angles from customer feedback and comments.</td>
+<td>Month 2 creative brief. Competitor update. Customer feedback insights. Updated angle card priorities.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>Week 1 launches everything. Week 2 kills losers and doubles winners. Week 3 expands what works. Week 4 plans what's next.</li>
+<li>Kill threshold: &lt;0.5% CTR after 1,000 impressions. Don't let bad ads waste budget waiting for "more data."</li>
+<li>Competitor monitoring is a Week 4 task, not continuous. Check the Airtable tracker monthly — Uniweb's 590 kr/mnd ad is the primary threat to watch.</li>
+<li>The cycle repeats monthly. By Month 3, the creative library should have 50+ tested variants with clear performance data.</li>
+</ul>
+</div>
+
+<!-- 5.4 Creative Velocity Targets -->
+<h3 id="s5-4">5.4 Creative Velocity Targets</h3>
+
+<div class="simple-explanation">
+Creative velocity is how fast you produce and test new creative. Too slow and ads fatigue; too fast and you burn production resources without learning. These targets balance speed with learning.
+</div>
+
+<div class="stat-grid">
+<div class="stat-card">
+<div class="number">10</div>
+<div class="label">New angles per month (minimum)</div>
+</div>
+<div class="stat-card">
+<div class="number">2-3</div>
+<div class="label">Hook variants per angle</div>
+</div>
+<div class="stat-card">
+<div class="number">5</div>
+<div class="label">Hooks per script (video content)</div>
+</div>
+<div class="stat-card">
+<div class="number">50+</div>
+<div class="label">Active variants by Month 3</div>
+</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Metric</th><th>Target</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>New angle concepts / month</td><td>10 minimum</td><td>Prevents creative fatigue. Each angle has a ~3-week effective lifespan before CTR decays.</td></tr>
+<tr><td>Hook variants per angle</td><td>2-3</td><td>The hook determines 80% of ad performance. Testing 2-3 variants per angle finds the winner faster.</td></tr>
+<tr><td>Scripts per month (video)</td><td>2-4</td><td>Video is higher-production but builds trust faster. Aim for at least 2 new video scripts per month.</td></tr>
+<tr><td>Kill speed</td><td>&lt;72 hours for clear losers</td><td>An ad with &lt;0.5% CTR after 1,000 impressions is a loser. Kill it and reallocate budget within 72 hours.</td></tr>
+<tr><td>Scale speed</td><td>&lt;48 hours for clear winners</td><td>An ad with &gt;2% CTR and &gt;5% conversion in the first 500 impressions is a winner. Scale budget within 48 hours.</td></tr>
+<tr><td>Competitor check</td><td>Monthly</td><td>Check Meta Ad Library for new Norwegian entrants and monitor Uniweb's 590 kr/mnd ad performance.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="kta">
+<h4>Summary & Key Takeaways</h4>
+<ul>
+<li>10 new angles per month is the minimum to prevent fatigue. With 14 angle cards already defined, Month 1 is covered.</li>
+<li>Kill losers fast (&lt;72h), scale winners fast (&lt;48h). Speed of optimization matters more than volume of production.</li>
+<li>By Month 3, the active creative library should contain 50+ tested variants — enough to sustain campaigns indefinitely with ongoing refreshes.</li>
+<li>Video content should ramp up as the proof gap closes: customer testimonials, before/after reveals, and founder mechanism videos become possible once reference customers exist.</li>
+</ul>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- APPENDICES -->
+<!-- ============================================================ -->
+
+<h2 id="appendices">Appendices</h2>
+
+<!-- Appendix A: Headline Library -->
+<details>
+<summary>Appendix A: Headline Library (66 Headlines by 6 Emotional Doorways)</summary>
+<div class="inner">
+
+<h4>Fear (11 Headlines)</h4>
+<ol>
+<li>"When a new customer Googles your business, what do they find?"</li>
+<li>"If they don't have a website, I put them in my NOPE pile." — Real consumer</li>
+<li>"Your competitor has a website. You don't. Guess who gets the call."</li>
+<li>"Every day without a website is a customer who called someone else."</li>
+<li>"The plumber across town has a website. His phone rings. Yours doesn't."</li>
+<li>"Do you know whose name your domain is registered in?"</li>
+<li>"He stopped paying. They shut down the site. And kept the domain."</li>
+<li>"Your Facebook page doesn't rank on Google. Your customers know."</li>
+<li>"3 seconds. That's how long someone spends deciding if you're worth calling."</li>
+<li>"Word-of-mouth used to be enough. When did the phone stop ringing?"</li>
+<li>"The knot in your stomach after signing a web contract. We know."</li>
+</ol>
+
+<h4>Identity (11 Headlines)</h4>
+<ol>
+<li>"You're a plumber. Not a web designer."</li>
+<li>"Your hands build real things. Your website should match."</li>
+<li>"You didn't learn your trade from YouTube. Why should you learn web design?"</li>
+<li>"Your work speaks for itself. But only if they can FIND you."</li>
+<li>"You're an electrician who happens to need a website — not a web designer who happens to wire houses."</li>
+<li>"You run a salon, not a tech startup. Someone else should handle the website."</li>
+<li>"Business owners who take their work seriously have a website. The ones who don't, don't."</li>
+<li>"A professional website doesn't make you good at your trade. It makes sure people FIND OUT you're good."</li>
+<li>"Your work is flawless. Your Google listing? That's another story."</li>
+<li>"The guy doing it out of the back of his car doesn't have a website. You shouldn't look like him."</li>
+<li>"You built this business with your hands. Let someone else build the website."</li>
+</ol>
+
+<h4>Aspiration (11 Headlines)</h4>
+<ol>
+<li>"Imagine if every time someone Googled your trade in your area, YOUR name came up first."</li>
+<li>"What if the phone started ringing with customers you didn't have to chase?"</li>
+<li>"A year from now, you'll wish you'd done this today."</li>
+<li>"Your website, finished, in your name, before you pay anything."</li>
+<li>"What would 3 extra customer calls per week mean for your business?"</li>
+<li>"A simple one-pager that's put together well goes a lot further than most people think."</li>
+<li>"Customers who find you online trust you more before they even call."</li>
+<li>"Stop chasing word-of-mouth. Let Google do the work."</li>
+<li>"700 kr/month. Your own website. Your phone rings. Done."</li>
+<li>"Never think about your website again. That's the goal."</li>
+<li>"The roofer who got 3 new calls in the first month. He had the same question you do."</li>
+</ol>
+
+<h4>Curiosity (11 Headlines)</h4>
+<ol>
+<li>"What if someone built your entire website — and then asked if you wanted it?"</li>
+<li>"Do you know the 3-second rule for business websites?"</li>
+<li>"How much does a website REALLY cost the first year? We did the math."</li>
+<li>"What's the difference between a 'gratis utkast' and a finished website?"</li>
+<li>"What happens to your domain when you stop paying your web provider?"</li>
+<li>"Why do 90% of DIY websites never get finished?"</li>
+<li>"How does a 700 kr/month website compare to a 40,000 kr agency website?"</li>
+<li>"Why don't any website companies show you the finished site BEFORE payment?"</li>
+<li>"What would you do if you could see your entire website — finished — before paying?"</li>
+<li>"The one thing every website company hides in their contract."</li>
+<li>"Why does the '9,990 kr website' actually cost 28,950 kr the first year?"</li>
+</ol>
+
+<h4>Social Proof (11 Headlines)</h4>
+<ol>
+<li>"'The process was incredibly fast from order to live site — without needing any tech skills.'" — nettside.ai, 5 stars</li>
+<li>"'The whole thing took maybe 5 minutes — the domain name had been changed.'" — Uniweb, Trustpilot (competitor proof of done-for-you model)</li>
+<li>"'It was a genuinely simple process from start to finish.'" — Uniweb, Trustpilot</li>
+<li>"'Heard and got fast, knowledgeable help, even with trivial small stuff — feels really good and reassuring.'" — Uniweb, Trustpilot</li>
+<li>"A .no domain gives a little extra hint about the seriousness of the website." — Kvinneguiden</li>
+<li>"I have a great website and I think it adds legitimacy to any trades person." — r/electricians</li>
+<li>"A simple one pager that's put together well goes a lot further than most people think." — r/smallbusiness</li>
+<li>"It's also much easier to swallow a small, continuing cost than a large, upfront one." — r/smallbusiness</li>
+<li>"Clients don't want to mess around with their website. They're busy." — Footbridge customer</li>
+<li>"And it's making my phone ring. All in less than 30 days." — Footbridge customer</li>
+<li>"We get leads in weekly now." — r/smallbusiness</li>
+</ol>
+
+<h4>Mechanism (11 Headlines)</h4>
+<ol>
+<li>"We build it first. You see it finished. Then you decide."</li>
+<li>"Not a draft. Not a sketch. The whole finished website — before you pay."</li>
+<li>"Domain in your name. From day one. If you leave, it goes with you."</li>
+<li>"700 kr/month. Domain, hosting, updates, support, changes. Everything."</li>
+<li>"No binding. No auto-renewal. No fine print. No catch."</li>
+<li>"A real person responds within 24 hours. In Norwegian."</li>
+<li>"The price you see today is the same price next year. We put that in writing."</li>
+<li>"Agency: 55,588 kr year one. Sideo: 8,400 kr year one. We did the math."</li>
+<li>"Everyone else sells you a draft. We deliver the finished product."</li>
+<li>"See it. Browse it. Show it to your wife. Then decide. No pressure."</li>
+<li>"Cancel anytime. Take your domain. Take your content. No exit fee."</li>
+</ol>
+
+</div>
+</details>
+
+<!-- Appendix B: Master Script Templates -->
+<details>
+<summary>Appendix B: Master Script Templates (3 Lengths)</summary>
+<div class="inner">
+
+<h4>Template 1: Short-Form (15-30 seconds)</h4>
+<p><strong>Structure:</strong> Hook → Mechanism → CTA</p>
+<p><strong>Template:</strong></p>
+<blockquote>
+[HOOK — 3 seconds, trade-specific question or pain statement]<br>
+[MECHANISM — 10-15 seconds: "We build your entire website. You see it finished. Then you decide."]<br>
+[CTA — 5 seconds: "700 kr/month. Fill out the form below."]
+</blockquote>
+<p><strong>Example:</strong></p>
+<blockquote>
+"When a new customer Googles 'electrician [city],' do you show up?" [3s]<br>
+"We build your entire website — designed, optimized, ready to go — and you see it before you pay anything. 700 kr/month, everything included." [12s]<br>
+"Fill out the form below. We build it. You decide." [5s]
+</blockquote>
+
+<h4>Template 2: Mid-Form (60-180 seconds)</h4>
+<p><strong>Structure:</strong> Hook → Identity Tension → Reframe → Mechanism → Proof → CTA</p>
+<p><strong>Template:</strong></p>
+<blockquote>
+[HOOK — 5 seconds, ego activation or pattern interrupt]<br>
+[IDENTITY TENSION — 15-20 seconds, name the gap between who they are and how they appear]<br>
+[REFRAME — 15-20 seconds, reveal why alternatives fail (the industry model, not specific vendors)]<br>
+[MECHANISM — 20-30 seconds, three-layer Ferdig Først reveal]<br>
+[PROOF — 15-20 seconds, guarantee stack (2-3 guarantees) + price comparison]<br>
+[CTA — 10 seconds, identity CTA + form instruction]
+</blockquote>
+
+<h4>Template 3: Long-Form (3-5 minutes)</h4>
+<p><strong>Structure:</strong> Full Persuasion Stack (all 5 positions) + expanded proof</p>
+<p><strong>Template:</strong></p>
+<blockquote>
+[POSITION 1: EGO ACTIVATION — 30-45 seconds, relatable character intro]<br>
+[POSITION 2: IDENTITY TENSION — 45-60 seconds, the Google problem, consumer behavior data]<br>
+[POSITION 3: MECHANISM REVEAL — 60-90 seconds, full three-layer explanation with whiteboard math]<br>
+[POSITION 4: PROOF STACK — 45-60 seconds, all 6 guarantees, process proof, price comparison]<br>
+[POSITION 5: OFFER + IDENTITY CTA — 30-45 seconds, transformation vision + form instructions]
+</blockquote>
+
+</div>
+</details>
+
+<!-- Appendix C: Compliance Guardrails -->
+<details>
+<summary>Appendix C: Compliance Guardrails</summary>
+<div class="inner">
+
+<h4>Risk Matrix</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Claim Type</th><th>Risk Level</th><th>Guideline</th></tr></thead>
+<tbody>
+<tr><td>Price claims ("700 kr/month")</td><td><span class="tag tag-green">Green</span></td><td>Factual, verifiable. Always include "everything included" to prevent misleading by omission.</td></tr>
+<tr><td>Delivery speed ("finished in 24h")</td><td><span class="tag tag-yellow">Yellow</span></td><td>Must be operationally verifiable. If actual delivery time is longer, use "utkast within 24h, finished site within [X] days."</td></tr>
+<tr><td>Competitor price comparisons</td><td><span class="tag tag-yellow">Yellow</span></td><td>Use CATEGORIES ("agency," "fastpris-aktør"), never competitor names. Math must be verifiable and current.</td></tr>
+<tr><td>"No binding" claims</td><td><span class="tag tag-green">Green</span></td><td>Must match actual contract terms. "No binding" means cancel anytime with no penalty — verify contract reflects this.</td></tr>
+<tr><td>Domain ownership claims</td><td><span class="tag tag-green">Green</span></td><td>Must be operationally true: domain registrant is the customer's legal name/business. Verify registration process.</td></tr>
+<tr><td>Results claims ("your phone will ring")</td><td><span class="tag tag-red">Red</span></td><td>Cannot guarantee results. Use aspirational framing: "Customers who find you online are more likely to call." Never guarantee specific lead counts or revenue.</td></tr>
+<tr><td>Consumer quotes in ads</td><td><span class="tag tag-yellow">Yellow</span></td><td>Must be real, attributed quotes. Can use quotes from general market research (Reddit, Trustpilot about competitors) but must not imply they are about Sideo unless they are.</td></tr>
+<tr><td>"100% satisfied or we delete it"</td><td><span class="tag tag-yellow">Yellow</span></td><td>Must be a real policy. If the customer says "no," the site must actually be deleted. Verify operational process.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Operating Rules</h4>
+<ol>
+<li>Norwegian Marketing Control Act (Markedsføringsloven) applies — all claims must be truthful, verifiable, and not misleading.</li>
+<li>B2B is exempt from the Digital Services Act consumer provisions, but brand trust requires treating B2B customers with the same transparency as B2C.</li>
+<li>Comparative advertising is legal in Norway IF claims are factual and verifiable. Use category comparisons ("agency"), not named competitors.</li>
+<li>Always answer "What's the catch?" transparently in every ad. Omitting it is technically legal but operationally destructive in a high-skepticism market.</li>
+<li>Price claims must include ALL costs — "700 kr/month" must note "8,400 kr/year, billed annually" if that's the billing structure.</li>
+</ol>
+
+</div>
+</details>
+
+<!-- Appendix D: Metrics Dashboard -->
+<details>
+<summary>Appendix D: Metrics Dashboard (10 KPIs)</summary>
+<div class="inner">
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>KPI</th><th>Benchmark</th><th>Target</th><th>Measurement</th></tr></thead>
+<tbody>
+<tr><td>CPL (Cost Per Lead)</td><td>98 kr (validated)</td><td>&lt;120 kr</td><td>Meta Ads Manager → Lead form submissions</td></tr>
+<tr><td>CTR (Click-Through Rate)</td><td>1.0-1.5% (industry avg)</td><td>&gt;1.5%</td><td>Meta Ads Manager → unique link clicks / impressions</td></tr>
+<tr><td>Form Completion Rate</td><td>30-40% (multi-step forms)</td><td>&gt;40%</td><td>GHL Nettside Pipe → started vs. completed</td></tr>
+<tr><td>Lead-to-Sale Conversion</td><td>10-15% (service industry)</td><td>&gt;15%</td><td>GHL Nettside Pipe → leads vs. paying customers</td></tr>
+<tr><td>Cost Per Acquisition (CPA)</td><td>Variable</td><td>&lt;800 kr</td><td>CPL / conversion rate. At 98 kr CPL and 15% conversion: ~653 kr CPA.</td></tr>
+<tr><td>Ad Frequency</td><td>-</td><td>&lt;3.0 per 7 days</td><td>Meta Ads Manager. Above 3.0 = fatigue risk, introduce new creative.</td></tr>
+<tr><td>Hook Rate (video)</td><td>20-30% (3-second view rate)</td><td>&gt;30%</td><td>Meta Ads Manager → 3-second video views / impressions</td></tr>
+<tr><td>Average Time Lead → Sale</td><td>24-72 hours</td><td>&lt;48 hours</td><td>GHL Nettside Pipe → timestamp analysis</td></tr>
+<tr><td>MRR (Monthly Recurring Revenue) from Ads Channel</td><td>-</td><td>Track monthly</td><td>New customers × 700 kr/mnd. Track cumulative growth.</td></tr>
+<tr><td>Customer Satisfaction (NPS)</td><td>-</td><td>&gt;50</td><td>Post-delivery survey. Critical for closing the proof gap.</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</details>
+
+<!-- Appendix E: Competitive Watch -->
+<details>
+<summary>Appendix E: Competitive Watch</summary>
+<div class="inner">
+
+<h4>Primary Threats to Monitor</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Competitor</th><th>Threat Level</th><th>Watch For</th><th>Check Frequency</th></tr></thead>
+<tbody>
+<tr><td><strong>Uniweb</strong></td><td><span class="tag tag-red">High</span></td><td>"Ferdig nettside fra 590 kr/mnd" — first actor to price UNDER Sideo. Watch if they adopt the "finished before payment" model. Monitor monthly budget and variant count.</td><td>Weekly</td></tr>
+<tr><td><strong>Hjemmesidehuset / Idium</strong></td><td><span class="tag tag-yellow">Medium</span></td><td>Currently 0 active ads (dark on Meta). If they return with a new brand or rebrand, they have historical scale (~900 ads). Monitor page-id 143324909419665.</td><td>Monthly</td></tr>
+<tr><td><strong>Nettsideforbedrift.no</strong></td><td><span class="tag tag-yellow">Medium</span></td><td>Nearest model clone: "See the result before you pay." But weak proof (no domain ownership, no guarantee stack). Watch for improvements.</td><td>Monthly</td></tr>
+<tr><td><strong>Gratisutkast.no + copycat wave</strong></td><td><span class="tag tag-green">Low-Med</span></td><td>Commodity wave. More actors claiming "gratis utkast" dilutes the market but also makes Sideo's "finished site, not a draft" messaging stronger.</td><td>Monthly</td></tr>
+<tr><td><strong>Vivr</strong></td><td><span class="tag tag-green">Low</span></td><td>"3 pilotkunder" scarcity-plus-referral model at 14,900 kr. Smart outbound mechanic worth monitoring, not a direct competitor to the 700 kr/mnd offer.</td><td>Monthly</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Market Signals to Watch</h4>
+<ul>
+<li><strong>AI website builder adoption:</strong> If AI builders (Nettify, one.com's "build with AI") reduce website creation to zero effort, the "done-for-you" value proposition weakens. Counter: "AI builds a template. We build YOUR business's website with YOUR words, YOUR photos, YOUR brand."</li>
+<li><strong>Platform consolidation:</strong> If one.com or Wix launches a competitive done-for-you tier in Norway, the market shifts. Monitor their Norwegian-language landing pages quarterly.</li>
+<li><strong>Regulatory changes:</strong> Any Norwegian consumer protection changes around subscription services or digital contracts could affect Sideo's contract structure. B2B is currently exempt, but monitor.</li>
+</ul>
+
+</div>
+</details>
+
+<!-- Research Sources -->
+<div class="sources">
+<h3>Research Sources</h3>
+<ul>
+<li>Sideo Ad Research v2 (2026-07-17) — Full research document including customer research, competitor teardown, avatar sheets, offer brief, and necessary beliefs framework</li>
+<li>Sideo Customer Research v2 — 230+ verbatim quotes from Trustpilot, Reddit (r/norge, r/smallbusiness, r/electricians), Kvinneguiden, diskusjon.no, one.com reviews, BBB (US), Footbridge case studies</li>
+<li>Sideo Competitor Teardown — Live Meta Ad Library sweep (Norway, all active ads as of July 17, 2026), plus Airtable intelligence covering 47 agencies, 114 ads, 5 markets</li>
+<li>Sideo Avatar Sheet — Three buyer avatars (Morten/Camilla/Anders) with verbatim soundbites, triggers, and format preferences</li>
+<li>Sideo Offer Brief — "Ferdig Først" mechanism, 6-layer guarantee stack, pricing anchors, CTA rules, competitive positioning</li>
+<li>Necessary Beliefs: Sideo "Ferdig Først" — Six beliefs framework for funnel-stage ad placement</li>
+<li>Eugene Schwartz, "Breakthrough Advertising" — Market sophistication and awareness level frameworks</li>
+<li>Drew Eric Whitman, "Ca$hvertising" — Life Force 8 (LF8) desire framework</li>
+<li>Gary Halbert, RMBC Method — Reframe-Mechanism-Big Idea-Close structure</li>
+<li>The Free Website Guys (US) — Global benchmark for the "free website" done-for-you model (298-day ad runtime, 136-day pain narrative pattern)</li>
+<li>Chillimedia.se — Swedish benchmark for the "see before you pay" model ("Ingen risk. Bara en riktigt bra hemsida!")</li>
+<li>Statistics Norway (SSB) — 334,000 active firms, 98-99% internet penetration</li>
+</ul>
+</div>
+
+</div>
