@@ -20,3 +20,16 @@
 - What does JC Enterprise sell, and who is the customer?
 - Does the Gethookd plan show API Tokens in Settings?
 - Separate cloud environment for JC Enterprise?
+
+## Update (later in same chat)
+- Created `main` branch and user set it as default in GitHub. DONE
+- Repo rename to `jc-creative-hq`: NOT DONE (GitHub still shows `Claude`). Later idea: `dell-creative-main`.
+- Repo is PUBLIC. User should make it private. PENDING
+- Agreed design: one main brain (CLAUDE.md) + one brain per brand (BRAND.md in each brand folder). One brand per chat to avoid mixing.
+- Idea: "David" as Head Creative Strategist persona who sees all brands; brand strategists see only their brand. User prefers one MD file to start.
+- User is creating a separate GitHub and will connect it to Claude. Plan: transfer this repo or copy files over so work is not lost.
+
+## Open questions
+- Is "Dell" the company or agency name?
+- New GitHub: new account or new repo? Replace this one or run alongside?
+- JC Enterprise: products, customer, KPIs.
