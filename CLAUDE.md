@@ -22,7 +22,7 @@ Save to GitHub at the end of every chat, without being asked:
    - Decisions made
    - Status of each deliverable: `DRAFT`, `APPROVED` or `REJECTED`
    - Open questions and next steps
-3. Commit and push so the next session can read it.
+3. Commit and push to the `main` branch so the next session can read it. Always save to `main`, never only to a session branch. If a session starts on another branch, merge its work into `main` before ending.
 
 Only files marked `APPROVED` count as proven work. Never reuse a `REJECTED` angle without saying so.
 
